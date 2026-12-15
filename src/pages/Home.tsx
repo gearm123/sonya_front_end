@@ -1,6 +1,6 @@
 import { ArrowRight, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Head } from 'vite-react-ssg'
+import Seo from '../components/Seo'
 import { Container, LinkButton, Section, cardCls } from '../components/ui'
 import CtaBand from '../components/CtaBand'
 import FaqAccordion from '../components/FaqAccordion'
@@ -26,10 +26,7 @@ export default function Home() {
 
   return (
     <>
-      <Head>
-        <title>{h.metaTitle}</title>
-        <meta name="description" content={h.metaDescription} />
-      </Head>
+      <Seo title={h.metaTitle} description={h.metaDescription} />
 
       {/* Hero */}
       <section className="bg-offwhite py-14 md:py-20">

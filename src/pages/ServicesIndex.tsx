@@ -1,4 +1,4 @@
-import { Head } from 'vite-react-ssg'
+import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import ServiceCard from '../components/ServiceCard'
 import { Container } from '../components/ui'
@@ -10,10 +10,7 @@ export default function ServicesIndex() {
   const s = t.servicesIndex
   return (
     <>
-      <Head>
-        <title>{s.metaTitle}</title>
-        <meta name="description" content={s.metaDescription} />
-      </Head>
+      <Seo title={s.metaTitle} description={s.metaDescription} />
       <section className="bg-offwhite py-12 md:py-16">
         <Container>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-navy md:text-4xl">{s.h1}</h1>

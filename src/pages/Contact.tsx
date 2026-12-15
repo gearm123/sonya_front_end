@@ -1,5 +1,5 @@
 import { Clock, Mail, MapPin, Phone, Printer } from 'lucide-react'
-import { Head } from 'vite-react-ssg'
+import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
 import ServiceSelect from '../components/ServiceSelect'
@@ -36,10 +36,7 @@ export default function Contact() {
 
   return (
     <>
-      <Head>
-        <title>{p.metaTitle}</title>
-        <meta name="description" content={p.metaDescription} />
-      </Head>
+      <Seo title={p.metaTitle} description={p.metaDescription} />
       <PageHeader h1={p.h1} intro={p.intro} />
 
       <Section title={t.footer.contactTitle}>

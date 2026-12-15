@@ -1,4 +1,4 @@
-import { Head } from 'vite-react-ssg'
+import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import FaqAccordion from '../components/FaqAccordion'
 import PageHeader from '../components/PageHeader'
@@ -16,10 +16,7 @@ export default function AreaPage({ slug }: { slug: AreaSlug }) {
 
   return (
     <>
-      <Head>
-        <title>{c.metaTitle}</title>
-        <meta name="description" content={c.metaDescription} />
-      </Head>
+      <Seo title={c.metaTitle} description={c.metaDescription} />
       <PageHeader h1={c.h1} intro={c.intro} />
 
       <Section title={format(t.areaPage.servicesTitle, { place })}>

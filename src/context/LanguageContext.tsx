@@ -54,8 +54,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {/* Rendered into the prerendered HTML as well as updated on the client. */}
       <Head>
         <html lang={locale} dir={dir} />
-        <title>{translations[locale].meta.title}</title>
-        <meta name="description" content={translations[locale].meta.description} />
       </Head>
       {children}
     </LanguageContext.Provider>

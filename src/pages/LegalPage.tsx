@@ -1,4 +1,4 @@
-import { Head } from 'vite-react-ssg'
+import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
 import { telHref } from '../components/links'
 import { Container } from '../components/ui'
@@ -14,10 +14,7 @@ export default function LegalPage({ kind }: { kind: 'accessibility' | 'privacy' 
 
   return (
     <>
-      <Head>
-        <title>{page.metaTitle}</title>
-        <meta name="description" content={page.metaDescription} />
-      </Head>
+      <Seo title={page.metaTitle} description={page.metaDescription} />
       <PageHeader
         h1={page.h1}
         intro={

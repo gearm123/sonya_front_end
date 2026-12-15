@@ -1,4 +1,4 @@
-import { Head } from 'vite-react-ssg'
+import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import FaqAccordion from '../components/FaqAccordion'
 import PageHeader from '../components/PageHeader'
@@ -12,10 +12,7 @@ export default function FaqPage() {
   const p = FAQ_PAGE[locale]
   return (
     <>
-      <Head>
-        <title>{p.metaTitle}</title>
-        <meta name="description" content={p.metaDescription} />
-      </Head>
+      <Seo title={p.metaTitle} description={p.metaDescription} />
       <PageHeader h1={p.h1} intro={p.intro} />
       {FAQ_GROUPS.map((group, i) => (
         <Section key={group.id} title={group.title[locale]} tone={i % 2 === 0 ? 'white' : 'offwhite'}>

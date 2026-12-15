@@ -1,6 +1,6 @@
 import { Check, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Head } from 'vite-react-ssg'
+import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import FaqAccordion from '../components/FaqAccordion'
 import ServiceCard from '../components/ServiceCard'
@@ -35,10 +35,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
 
   return (
     <>
-      <Head>
-        <title>{content.metaTitle}</title>
-        <meta name="description" content={content.metaDescription} />
-      </Head>
+      <Seo title={content.metaTitle} description={content.metaDescription} />
 
       <section className="bg-offwhite py-10 md:py-14">
         <Container>

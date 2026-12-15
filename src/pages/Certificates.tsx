@@ -1,5 +1,5 @@
 import { FileText } from 'lucide-react'
-import { Head } from 'vite-react-ssg'
+import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
 import { Section } from '../components/ui'
@@ -24,10 +24,7 @@ export default function Certificates() {
 
   return (
     <>
-      <Head>
-        <title>{p.metaTitle}</title>
-        <meta name="description" content={p.metaDescription} />
-      </Head>
+      <Seo title={p.metaTitle} description={p.metaDescription} />
       <PageHeader h1={p.h1} intro={p.intro} />
       <Section title={p.h1} tone="white">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

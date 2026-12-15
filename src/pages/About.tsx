@@ -1,5 +1,5 @@
 import { ArrowRight, BadgeCheck } from 'lucide-react'
-import { Head } from 'vite-react-ssg'
+import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
 import { Container, LinkButton, Section, cardCls } from '../components/ui'
@@ -14,10 +14,7 @@ export default function About() {
 
   return (
     <>
-      <Head>
-        <title>{p.metaTitle}</title>
-        <meta name="description" content={p.metaDescription} />
-      </Head>
+      <Seo title={p.metaTitle} description={p.metaDescription} />
       <PageHeader h1={p.h1} />
 
       <section className="bg-white py-16">
