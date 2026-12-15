@@ -1,9 +1,12 @@
 import { ChevronDown } from 'lucide-react'
 import { useId, useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { ServiceFaq } from '../content/services'
 
+export type AccordionFaq = ServiceFaq & { link?: { to: string; label: string } }
+
 /** Answers stay in the HTML when collapsed (hidden attribute), so they are crawlable. */
-export default function FaqAccordion({ faqs }: { faqs: ServiceFaq[] }) {
+export default function FaqAccordion({ faqs }: { faqs: AccordionFaq[] }) {
   const baseId = useId()
   const [open, setOpen] = useState<number | null>(null)
   return (
@@ -31,7 +34,12 @@ export default function FaqAccordion({ faqs }: { faqs: ServiceFaq[] }) {
               </button>
             </h3>
             <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen} className="px-5 pb-5 text-ink/80">
-              {faq.a}
+              <p>{faq.a}</p>
+              {faq.link && (
+                <p className="mt-3">
+                  <Link className="font-medium text-navy underline hover:text-gold" to={faq.link.to}>{faq.link.label}</Link>
+                </p>
+              )}
             </div>
           </div>
         )

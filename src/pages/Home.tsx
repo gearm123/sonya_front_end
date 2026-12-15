@@ -1,15 +1,22 @@
 import { ArrowRight, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { Container, LinkButton, Section, cardCls } from '../components/ui'
 import CtaBand from '../components/CtaBand'
+import FaqAccordion from '../components/FaqAccordion'
+import { toAccordionFaqs } from '../components/faqUtils'
 import ServiceCard from '../components/ServiceCard'
 import { TRUST_ICONS, WHY_ICONS } from '../components/Icons'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { telHref, whatsappHref } from '../components/links'
+import { HOME_AREA_ORDER } from '../content/areas'
+import { FAQ_GROUPS, FAQ_PAGE, HOME_FAQ_IDS } from '../content/faq'
 import { SERVICES } from '../content/services'
 import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
 import { pathFor } from '../routes'
+
+const previewFaqs = HOME_FAQ_IDS.map((id) => FAQ_GROUPS.flatMap((g) => g.items).find((i) => i.id === id)!)
 
 export default function Home() {
   const { t, locale, format } = useLanguage()
@@ -121,12 +128,32 @@ export default function Home() {
       {/* Areas */}
       <Section title={h.areas.title} subtitle={h.areas.subtitle}>
         <ul className="flex flex-wrap gap-3">
-          {h.areas.list.map((area) => (
-            <li key={area} className="rounded-full border border-navy/15 bg-offwhite px-4 py-2 text-navy">
-              {area}
-            </li>
-          ))}
+          {h.areas.list.map((area, i) => {
+            const areaSlug = HOME_AREA_ORDER[i]
+            const chip = 'rounded-full border border-navy/15 bg-offwhite px-4 py-2 text-navy'
+            return (
+              <li key={area}>
+                {areaSlug ? (
+                  <Link className={`${chip} block transition hover:border-gold hover:text-gold`} to={pathFor(`area-${areaSlug}`, locale)}>
+                    {area}
+                  </Link>
+                ) : (
+                  <span className={`${chip} block`}>{area}</span>
+                )}
+              </li>
+            )
+          })}
         </ul>
+      </Section>
+
+      {/* FAQ preview */}
+      <Section title={FAQ_PAGE[locale].previewTitle} tone="offwhite">
+        <FaqAccordion faqs={toAccordionFaqs(previewFaqs, locale, t)} />
+        <div className="mt-8">
+          <LinkButton to={pathFor('faq', locale)} variant="outline">
+            {FAQ_PAGE[locale].all} <ArrowRight size={18} className="rtl:-scale-x-100" aria-hidden="true" />
+          </LinkButton>
+        </div>
       </Section>
 
       <CtaBand />

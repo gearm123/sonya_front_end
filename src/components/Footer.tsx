@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { siteInfo } from '../content/siteInfo'
+import { AREAS } from '../content/areas'
 import { FOOTER_ROUTE_IDS, pathFor } from '../routes'
 import { googleMapsHref, telHref, wazeHref } from './links'
 
@@ -15,7 +16,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy text-offwhite">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2 lg:grid-cols-5">
         <div>
           <p className="mb-2 text-lg font-bold">{siteInfo.name[locale]}</p>
           <p className="text-offwhite/80">{t.footer.description}</p>
@@ -48,6 +49,17 @@ export default function Footer() {
             {FOOTER_ROUTE_IDS.map((id) => (
               <li key={id}>
                 <Link className={a} to={pathFor(id, locale)}>{t.nav[navKey(id)]}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label={t.footer.areasTitle}>
+          <h2 className="mb-2 font-bold text-gold">{t.footer.areasTitle}</h2>
+          <ul className="space-y-1">
+            {AREAS.map((area) => (
+              <li key={area.slug}>
+                <Link className={a} to={pathFor(`area-${area.slug}`, locale)}>{area.name[locale]}</Link>
               </li>
             ))}
           </ul>

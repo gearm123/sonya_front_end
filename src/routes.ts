@@ -1,9 +1,11 @@
 import type { Locale } from './i18n/types'
 import { DEFAULT_LOCALE } from './i18n/locales'
 import { stripLocalePrefix } from './i18n/locale'
+import { AREAS, type AreaSlug } from './content/areas'
 import { SERVICES, type ServiceSlug } from './content/services'
 
 export type RouteId =
+  | `area-${AreaSlug}`
   | `service-${ServiceSlug}`
   | 'home'
   | 'about'
@@ -36,6 +38,10 @@ export const ROUTE_LIST: RouteDef[] = [
   ...SERVICES.map((svc) => ({
     id: `service-${svc.slug}` as const,
     slugs: { he: `services/${svc.slug}`, en: `services/${svc.slug}`, ru: `services/${svc.slug}` },
+  })),
+  ...AREAS.map((a) => ({
+    id: `area-${a.slug}` as const,
+    slugs: { he: a.slug, en: a.slug, ru: a.slug },
   })),
   { id: 'notFound', slugs: { he: '404', en: '404', ru: '404' } },
 ]

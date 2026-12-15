@@ -64,6 +64,11 @@ const en = {
     rights: '© {year}',
     accessibility: 'Accessibility statement',
     privacy: 'Privacy policy',
+    areasTitle: 'Areas served',
+  },
+  areaPage: {
+    servicesTitle: 'Services for clients {place}',
+    faqTitle: 'Questions from clients {place}',
   },
   whatsapp: {
     aria: 'Chat with us on WhatsApp',
@@ -214,6 +219,11 @@ const he: TranslationTree = {
     rights: '© {year}',
     accessibility: 'הצהרת נגישות',
     privacy: 'מדיניות פרטיות',
+    areasTitle: 'אזורי שירות',
+  },
+  areaPage: {
+    servicesTitle: 'שירותים ללקוחות {place}',
+    faqTitle: 'שאלות של לקוחות {place}',
   },
   whatsapp: {
     aria: 'שליחת הודעה בוואטסאפ',
@@ -359,6 +369,11 @@ const ruPatch = {
     rights: '© {year}',
     accessibility: 'Заявление о доступности',
     privacy: 'Политика конфиденциальности',
+    areasTitle: 'Где мы работаем',
+  },
+  areaPage: {
+    servicesTitle: 'Услуги для клиентов {place}',
+    faqTitle: 'Вопросы клиентов {place}',
   },
   whatsapp: {
     aria: 'Написать в WhatsApp',
