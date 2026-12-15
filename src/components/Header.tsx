@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Phone } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { siteInfo } from '../content/siteInfo'
@@ -75,7 +76,7 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-white transition-shadow ${scrolled ? 'shadow-md' : ''}`}
+      className={`sticky top-0 ${menuOpen ? 'z-[60]' : 'z-40'} bg-white transition-shadow ${scrolled ? 'shadow-md' : ''}`}
     >
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
         <Link to={pathFor('home', locale)} className="me-auto text-base font-bold leading-tight text-navy sm:text-lg lg:me-0">
@@ -155,7 +156,7 @@ export default function Header() {
             <ul className="flex flex-col text-lg">
               <li><Link className={drawerCls('home')} aria-current={aria('home')} to={pathFor('home', locale)}>{t.nav.home}</Link></li>
               <li><Link className={drawerCls('about')} aria-current={aria('about')} to={pathFor('about', locale)}>{t.nav.about}</Link></li>
-              <li><Link className={`${drawerCls('certificates', 'text-navy/80')} ms-4`} aria-current={aria('certificates')} to={pathFor('certificates', locale)}>{t.nav.certificates}</Link></li>
+              <li className="ms-3 border-s-2 border-navy/15 ps-3"><Link className={`${drawerCls('certificates', 'text-navy/80')} text-start`} aria-current={aria('certificates')} to={pathFor('certificates', locale)}>{t.nav.certificates}</Link></li>
               <li><Link className={drawerCls('services')} aria-current={aria('services')} to={pathFor('services', locale)}>{t.nav.services}</Link></li>
               <li><Link className={drawerCls('guides')} aria-current={aria('guides')} to={pathFor('guides', locale)}>{t.nav.guides}</Link></li>
               <li><Link className={drawerCls('faq')} aria-current={aria('faq')} to={pathFor('faq', locale)}>{t.nav.faq}</Link></li>
@@ -163,9 +164,12 @@ export default function Header() {
             </ul>
           </nav>
           <div className="mt-6 flex flex-col gap-4">
-            <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className={`rounded px-2 py-2 text-start text-lg font-medium text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}>
-              {siteInfo.phones.mobile}
-            </a>
+            <div className="flex justify-start">
+              <a href={telHref(siteInfo.phones.mobile)} className={`inline-flex items-center gap-2 rounded px-2 py-2 text-lg font-medium text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}>
+                <Phone size={20} aria-hidden="true" />
+                <span dir="ltr">{siteInfo.phones.mobile}</span>
+              </a>
+            </div>
             {bookBtn}
           </div>
         </div>
