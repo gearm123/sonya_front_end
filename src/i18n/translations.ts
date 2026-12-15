@@ -57,8 +57,70 @@ const en = {
     book: 'Book a meeting',
   },
   home: {
-    title: 'Home',
-    placeholder: 'Placeholder home page. Content coming soon.',
+    metaTitle: 'Certified Public Accountant in Or Akiva | Sonia Balkind Attias, CPA',
+    metaDescription:
+      'Sonia Balkind Attias, CPA in Or Akiva: bookkeeping, payroll, tax refunds and annual reports. Personal service in Hebrew and Russian.',
+    hero: {
+      title: 'Certified Public Accountant in Or Akiva — personal service in Hebrew and Russian',
+      subtitle:
+        'An accounting practice for small businesses, the self-employed and families: bookkeeping, payroll, tax refunds and annual reports, with one accountant who knows your file.',
+      book: 'Book a meeting',
+      call: 'Call',
+      whatsapp: 'WhatsApp',
+      initials: 'S.B',
+      portraitAlt: 'Portrait placeholder',
+    },
+    trust: {
+      aria: 'Why clients trust us',
+      items: [
+        { title: 'Licensed CPA', text: 'License no. {license}' },
+        { title: '{years}+ years of experience', text: 'In accounting and tax' },
+        { title: 'Hebrew and Russian', text: 'Service in your language' },
+        { title: 'Personal accompaniment', text: 'One accountant who knows your business' },
+      ],
+    },
+    services: {
+      title: 'Our services',
+      subtitle: 'Everything your business and your family need from an accountant, in one place.',
+      all: 'All services',
+      more: 'Learn more',
+    },
+    why: {
+      title: 'Why choose Sonia',
+      items: [
+        { title: 'Personally available', text: 'You talk directly to your accountant, not to a call center.' },
+        { title: 'Speaks your language', text: 'Service in Hebrew or Russian, whichever is more comfortable for you.' },
+        { title: 'Full service under one roof', text: 'Bookkeeping, payroll, tax and reports handled together.' },
+        { title: 'Clear, transparent pricing', text: 'We talk about fees openly at the first meeting, before you commit to anything.' },
+      ],
+    },
+    how: {
+      title: 'How it works',
+      steps: [
+        { title: 'Introductory meeting', text: 'We get to know you, hear what you need and explain how we can help.' },
+        { title: 'Getting organized', text: 'We collect the documents, set up your file and agree on how we work together.' },
+        { title: 'Ongoing accompaniment', text: 'We handle reports and deadlines and stay available for your questions.' },
+      ],
+    },
+    areas: {
+      title: 'Areas we serve',
+      subtitle: 'Based in Or Akiva and serving clients across the region.',
+      list: [
+        'Or Akiva',
+        'Caesarea',
+        'Binyamina',
+        'Pardes Hanna-Karkur',
+        'Zichron Yaakov',
+        'Hadera',
+        'Jisr az-Zarqa',
+      ],
+    },
+    cta: {
+      title: 'Book a free introductory meeting',
+      text: 'Tell us about your business or your situation, and we will take it from there.',
+      book: 'Book a meeting',
+      whatsapp: 'Message on WhatsApp',
+    },
   },
   notFound: {
     metaTitle: 'Page not found',
@@ -126,8 +188,70 @@ const he: TranslationTree = {
     book: 'קביעת פגישה',
   },
   home: {
-    title: 'דף הבית',
-    placeholder: 'דף בית זמני. התוכן יתווסף בקרוב.',
+    metaTitle: 'רואה חשבון באור עקיבא | סוניה בלקינד אטיאס, רואת חשבון',
+    metaDescription:
+      'סוניה בלקינד אטיאס, רואת חשבון באור עקיבא: הנהלת חשבונות, חשבות שכר, החזרי מס ודוח שנתי. שירות אישי בעברית וברוסית.',
+    hero: {
+      title: 'רואת חשבון באור עקיבא — שירות אישי בעברית וברוסית',
+      subtitle:
+        'משרד רואת חשבון לעסקים קטנים, לעצמאים ולמשפחות: הנהלת חשבונות, חשבות שכר, החזרי מס ודוחות שנתיים, עם רואת חשבון אחת שמכירה את התיק שלכם.',
+      book: 'קביעת פגישה',
+      call: 'התקשרו',
+      whatsapp: 'וואטסאפ',
+      initials: 'ס.ב',
+      portraitAlt: 'מקום לתמונה',
+    },
+    trust: {
+      aria: 'למה לקוחות סומכים עלינו',
+      items: [
+        { title: 'רואת חשבון מוסמכת', text: 'רישיון מס׳ {license}' },
+        { title: '{years}+ שנות ניסיון', text: 'בהנהלת חשבונות ובמיסוי' },
+        { title: 'עברית ורוסית', text: 'שירות בשפה שנוחה לכם' },
+        { title: 'ליווי אישי', text: 'רואת חשבון אחת שמכירה את העסק שלכם' },
+      ],
+    },
+    services: {
+      title: 'השירותים שלנו',
+      subtitle: 'כל מה שהעסק והמשפחה שלכם צריכים מרואת חשבון, במקום אחד.',
+      all: 'לכל השירותים',
+      more: 'לפרטים נוספים',
+    },
+    why: {
+      title: 'למה לבחור בסוניה',
+      items: [
+        { title: 'זמינות אישית', text: 'מדברים ישירות עם רואת החשבון שלכם, בלי מוקד טלפוני באמצע.' },
+        { title: 'רואת חשבון דוברת רוסית ועברית', text: 'שירות בעברית או ברוסית, איך שנוח לכם.' },
+        { title: 'שירות מלא תחת קורת גג אחת', text: 'הנהלת חשבונות, שכר, מיסים ודוחות מטופלים יחד.' },
+        { title: 'שיחה ברורה ושקופה על מחיר', text: 'מדברים על שכר הטרחה בפתיחות כבר בפגישה הראשונה, לפני כל התחייבות.' },
+      ],
+    },
+    how: {
+      title: 'איך זה עובד',
+      steps: [
+        { title: 'פגישת היכרות', text: 'נכיר אתכם, נשמע מה אתם צריכים ונסביר איך אפשר לעזור.' },
+        { title: 'התארגנות', text: 'נאסוף את המסמכים, נקים את התיק ונסכים על דרך העבודה המשותפת.' },
+        { title: 'ליווי שוטף', text: 'נטפל בדיווחים ובמועדים, ונשאר זמינים לכל שאלה.' },
+      ],
+    },
+    areas: {
+      title: 'אזורי שירות',
+      subtitle: 'המשרד באור עקיבא, ומשרת לקוחות בכל האזור.',
+      list: [
+        'אור עקיבא',
+        'קיסריה',
+        'בנימינה',
+        'פרדס חנה-כרכור',
+        'זכרון יעקב',
+        'חדרה',
+        'ג׳סר א-זרקא',
+      ],
+    },
+    cta: {
+      title: 'קבעו פגישת היכרות ללא עלות',
+      text: 'ספרו לנו על העסק או על המצב שלכם, ומשם נמשיך יחד.',
+      book: 'קביעת פגישה',
+      whatsapp: 'שלחו הודעה בוואטסאפ',
+    },
   },
   notFound: {
     metaTitle: 'הדף לא נמצא',
@@ -190,8 +314,70 @@ const ruPatch = {
     book: 'Записаться на встречу',
   },
   home: {
-    title: 'Главная',
-    placeholder: 'Временная главная страница. Содержимое скоро появится.',
+    metaTitle: 'Бухгалтер в Ор-Акиве | Соня Балкинд Аттиас, бухгалтер-аудитор (CPA)',
+    metaDescription:
+      'Соня Балкинд Аттиас, бухгалтер-аудитор (CPA) в Ор-Акиве: бухгалтерия, зарплата, возврат налогов и годовой отчёт. Личное обслуживание на иврите и русском.',
+    hero: {
+      title: 'Бухгалтер-аудитор (CPA) в Ор-Акиве — личное обслуживание на иврите и русском',
+      subtitle:
+        'Бухгалтерская практика для малого бизнеса, самозанятых и семей: бухгалтерия, зарплата, возврат налогов и годовые отчёты. Один бухгалтер, который знает ваше дело.',
+      book: 'Записаться на встречу',
+      call: 'Позвонить',
+      whatsapp: 'WhatsApp',
+      initials: 'С.Б',
+      portraitAlt: 'Место для фотографии',
+    },
+    trust: {
+      aria: 'Почему нам доверяют',
+      items: [
+        { title: 'Лицензированный CPA', text: 'Лицензия № {license}' },
+        { title: 'Опыт — {years}+ лет', text: 'В бухгалтерии и налогах' },
+        { title: 'Иврит и русский', text: 'Обслуживание на удобном вам языке' },
+        { title: 'Личное сопровождение', text: 'Один бухгалтер, который знает ваш бизнес' },
+      ],
+    },
+    services: {
+      title: 'Наши услуги',
+      subtitle: 'Всё, что нужно вашему бизнесу и семье от бухгалтера, в одном месте.',
+      all: 'Все услуги',
+      more: 'Подробнее',
+    },
+    why: {
+      title: 'Почему выбирают Соню',
+      items: [
+        { title: 'Личная доступность', text: 'Вы общаетесь напрямую со своим бухгалтером, а не с колл-центром.' },
+        { title: 'Русскоязычный бухгалтер', text: 'Обслуживание на русском или иврите — как вам удобнее.' },
+        { title: 'Полный сервис в одном месте', text: 'Бухгалтерия, зарплата, налоги и отчёты — всё вместе.' },
+        { title: 'Понятный разговор о стоимости', text: 'О цене мы говорим открыто уже на первой встрече, до любых обязательств.' },
+      ],
+    },
+    how: {
+      title: 'Как это работает',
+      steps: [
+        { title: 'Знакомство', text: 'Мы знакомимся, узнаём, что вам нужно, и объясняем, чем можем помочь.' },
+        { title: 'Наведение порядка', text: 'Собираем документы, открываем дело и договариваемся о формате работы.' },
+        { title: 'Постоянное сопровождение', text: 'Занимаемся отчётностью и сроками и остаёмся на связи по любым вопросам.' },
+      ],
+    },
+    areas: {
+      title: 'Где мы работаем',
+      subtitle: 'Офис в Ор-Акиве, клиенты по всему региону.',
+      list: [
+        'Ор-Акива',
+        'Кейсария',
+        'Биньямина',
+        'Пардес-Хана-Каркур',
+        'Зихрон-Яаков',
+        'Хадера',
+        'Джиср-эз-Зарка',
+      ],
+    },
+    cta: {
+      title: 'Запишитесь на бесплатную встречу-знакомство',
+      text: 'Расскажите о своём бизнесе или ситуации, а дальше мы всё обсудим вместе.',
+      book: 'Записаться на встречу',
+      whatsapp: 'Написать в WhatsApp',
+    },
   },
   notFound: {
     metaTitle: 'Страница не найдена',

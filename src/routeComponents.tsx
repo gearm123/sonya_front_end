@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react'
+import { SERVICES, type ServiceSlug } from './content/services'
+import ServicePage from './pages/ServicePage'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import PlaceholderPage from './pages/PlaceholderPage'
@@ -13,4 +15,7 @@ export const ROUTE_COMPONENTS: Record<RouteId, ComponentType> = {
   contact: () => <PlaceholderPage navKey="contact" />,
   'book-meeting': () => <PlaceholderPage navKey="bookMeeting" />,
   notFound: NotFound,
+  ...(Object.fromEntries(
+    SERVICES.map((svc) => [`service-${svc.slug}`, () => <ServicePage slug={svc.slug} />]),
+  ) as unknown as Record<`service-${ServiceSlug}`, ComponentType>),
 }
