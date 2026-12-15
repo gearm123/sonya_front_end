@@ -1,14 +1,86 @@
 import { useEffect, useRef, useState } from 'react'
-import { Phone } from 'lucide-react'
+import { ChevronDown, Globe, Phone } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { siteInfo } from '../content/siteInfo'
+import { LOCALE_OPTIONS } from '../i18n/locales'
 import { pathFor } from '../routes'
-import LanguageSwitcher from './LanguageSwitcher'
 import { telHref } from './links'
 
 const fb = 'cursor-pointer transition duration-150 ease-out active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold'
-const linkBase = `rounded px-2 py-2 hover:bg-navy/10 hover:text-gold-dark active:bg-navy/20 ${fb}`
+
+const LOGO = {
+  he: { name: 'סוניה בלקינד אטיאס', sub: 'רואת חשבון · אור עקיבא' },
+  en: { name: 'Sonia Balkind Attias', sub: 'CPA · Or Akiva' },
+  ru: { name: 'Соня Балкинд Аттиас', sub: 'CPA · Ор-Акива' },
+} as const
+const LANG_NAMES = { he: 'עברית', en: 'English', ru: 'Русский' } as const
+
+const navLinkBase = `relative whitespace-nowrap rounded-sm px-0.5 py-2 text-[15px] font-medium after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gold after:opacity-0 after:transition-opacity after:duration-150 hover:text-navy hover:after:opacity-100 motion-reduce:after:transition-none ${fb}`
+
+/** Compact language dropdown: globe + current code; Escape / outside click closes. */
+function LangMenu() {
+  const { locale, setLocale, t } = useLanguage()
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  const btnRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        btnRef.current?.focus()
+      }
+    }
+    const onDown = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('mousedown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('mousedown', onDown)
+    }
+  }, [open])
+
+  return (
+    <div ref={ref} className="relative" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false) }}>
+      <button
+        ref={btnRef}
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-label={t.lang.groupAria}
+        onClick={() => setOpen((o) => !o)}
+        className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}
+      >
+        <Globe size={16} aria-hidden="true" />
+        <span dir="ltr">{LOCALE_OPTIONS.find((o) => o.code === locale)?.label}</span>
+        <ChevronDown size={14} aria-hidden="true" className={`transition-transform duration-150 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <ul className="absolute end-0 top-full z-50 mt-1 min-w-36 rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5">
+          {LOCALE_OPTIONS.map((o) => (
+            <li key={o.code}>
+              <button
+                type="button"
+                lang={o.code}
+                aria-current={locale === o.code ? 'true' : undefined}
+                aria-label={`${LANG_NAMES[o.code]} – ${t.lang[o.ariaKey]}`}
+                onClick={() => { setLocale(o.code); setOpen(false) }}
+                className={`flex min-h-11 w-full items-center justify-between gap-3 whitespace-nowrap px-4 text-start text-sm hover:bg-navy/10 active:bg-navy/20 ${fb} ${locale === o.code ? 'font-bold text-navy' : 'text-navy/90'}`}
+              >
+                {LANG_NAMES[o.code]}
+                <span dir="ltr" className="text-xs text-navy/60">{o.label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
 
 export default function Header() {
   const { t, locale } = useLanguage()
@@ -61,9 +133,18 @@ export default function Header() {
   const isActive = (id: Parameters<typeof pathFor>[0]) => norm(pathname) === norm(pathFor(id, locale))
   const aria = (id: Parameters<typeof pathFor>[0]) => (isActive(id) ? ('page' as const) : undefined)
   const linkCls = (id: Parameters<typeof pathFor>[0]) =>
-    `${linkBase} ${isActive(id) ? 'bg-navy/5 font-bold text-gold-dark underline decoration-2 underline-offset-8' : 'text-navy'}`
+    `${navLinkBase} ${isActive(id) ? 'text-navy after:opacity-100' : 'text-navy/85'}`
   const drawerCls = (id: Parameters<typeof pathFor>[0], extra = 'text-navy') =>
     `block rounded px-2 py-3 hover:bg-navy/10 active:bg-navy/20 ${fb} ${isActive(id) ? 'bg-navy/5 font-bold text-gold-dark' : extra}`
+
+  const headerBook = (
+    <Link
+      to={pathFor('book-meeting', locale)}
+      className={`hidden whitespace-nowrap rounded-full bg-gold px-4 py-2 text-center text-sm font-medium text-navy hover:bg-[#a98040] hover:shadow-md active:bg-[#8f6d30] sm:inline-block ${fb}`}
+    >
+      {t.nav.bookMeeting}
+    </Link>
+  )
 
   const bookBtn = (
     <Link
@@ -76,15 +157,16 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 ${menuOpen ? 'z-[60]' : 'z-40'} bg-white transition-shadow ${scrolled ? 'shadow-md' : ''}`}
+      className={`sticky top-0 ${menuOpen ? 'z-[60]' : 'z-40'} border-b border-gray-200 bg-white transition-shadow ${scrolled ? 'shadow-sm' : ''}`}
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-        <Link to={pathFor('home', locale)} className="me-auto text-base font-bold leading-tight text-navy sm:text-lg lg:me-0">
-          {siteInfo.name[locale]}
+      <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-3 px-4 xl:gap-4 xl:px-5">
+        <Link to={pathFor('home', locale)} className={`me-auto flex shrink-0 flex-col whitespace-nowrap rounded-sm leading-tight xl:me-0 ${fb}`}>
+          <span className="text-base font-bold text-navy sm:text-[17px]">{LOGO[locale].name}</span>
+          <span className="text-xs text-navy/60">{LOGO[locale].sub}</span>
         </Link>
 
-        <nav aria-label={t.nav.mainAria} className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label={t.nav.mainAria} className="hidden xl:mx-auto xl:block">
+          <ul className="flex items-center gap-5 min-[1400px]:gap-7">
             <li><Link className={linkCls('home')} aria-current={aria('home')} to={pathFor('home', locale)}>{t.nav.home}</Link></li>
             <li ref={dropdownRef} className="relative flex items-center">
               <Link className={linkCls('about')} aria-current={aria('about')} to={pathFor('about', locale)}>{t.nav.about}</Link>
@@ -93,9 +175,9 @@ export default function Header() {
                 aria-label={t.nav.toggleSubmenu}
                 aria-expanded={submenuOpen}
                 onClick={() => setSubmenuOpen((o) => !o)}
-                className={`-ms-1 rounded p-1 text-navy hover:bg-navy/10 hover:text-gold-dark active:bg-navy/20 ${fb}`}
+                className={`-ms-0.5 rounded p-1 text-navy/70 hover:text-navy ${fb}`}
               >
-                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
                   <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </button>
@@ -116,16 +198,16 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="ms-auto hidden items-center gap-4 lg:flex">
-          <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className={`rounded px-2 py-1 font-medium text-navy hover:bg-navy/10 hover:text-gold-dark active:bg-navy/20 ${fb}`}>
+        <div className="flex items-center gap-3 xl:gap-4">
+          <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className={`hidden items-center gap-1.5 whitespace-nowrap rounded px-1 py-1 text-sm font-medium text-navy hover:text-gold-dark xl:inline-flex ${fb}`}>
+            <Phone size={15} aria-hidden="true" />
             {siteInfo.phones.mobile}
           </a>
-          <LanguageSwitcher />
-          {bookBtn}
+          <LangMenu />
+          {headerBook}
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
-          <LanguageSwitcher />
+        <div className="flex items-center xl:hidden">
           <button
             type="button"
             aria-label={t.nav.openMenu}
@@ -143,7 +225,7 @@ export default function Header() {
 
       {menuOpen && (
         <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label={t.nav.mainAria}
-          className="fixed inset-0 z-50 flex h-dvh flex-col overflow-y-auto overscroll-contain bg-white p-6 lg:hidden">
+          className="fixed inset-0 z-50 flex h-dvh flex-col overflow-y-auto overscroll-contain bg-white p-6 xl:hidden">
           <div className="mb-6 flex items-center justify-between">
             <span className="font-bold text-navy">{siteInfo.name[locale]}</span>
             <button type="button" aria-label={t.nav.closeMenu} onClick={() => setMenuOpen(false)} className={`inline-flex size-11 items-center justify-center rounded text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}>
