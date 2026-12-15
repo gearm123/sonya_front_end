@@ -6,7 +6,7 @@ export const exemptVsLicensedDealer: Guide = {
   related: ['service-bookkeeping', 'service-business-consulting'],
   content: {
     he: {
-      metaTitle: 'עוסק פטור או עוסק מורשה: מה ההבדל ומה מתאים לך | סוניה בלקינד אטיאס',
+      metaTitle: 'עוסק פטור או עוסק מורשה: מה ההבדל ומה מתאים לך',
       metaDescription:
         'מדריך לבחירה בין עוסק פטור לעוסק מורשה: איך כל מסלול עובד מול מע״מ ומס הכנסה, מה כדאי לשקול ומתי כדאי להתייעץ עם רואת חשבון.',
       h1: 'עוסק פטור או עוסק מורשה — מה ההבדל ומה מתאים לך',
@@ -97,9 +97,9 @@ export const exemptVsLicensedDealer: Guide = {
       ],
     },
     en: {
-      metaTitle: 'Exempt Dealer or Authorized Dealer: The Difference and What Suits You | Sonia Balkind Attias, CPA',
+      metaTitle: 'Exempt Dealer or Authorized Dealer: What Suits You',
       metaDescription:
-        'A guide to choosing between an exempt dealer (osek patur) and an authorized dealer (osek murshe): how each works with VAT and income tax, what to consider and when to consult an accountant.',
+        'Exempt dealer (osek patur) or authorized dealer (osek murshe)? How each works with VAT and income tax and what to consider before choosing.',
       h1: 'Exempt Dealer or Authorized Dealer: The Difference and What Suits You',
       excerpt: 'How each route works with VAT and income tax, what to consider before choosing and when to check with an accountant.',
       intro:
@@ -188,9 +188,9 @@ export const exemptVsLicensedDealer: Guide = {
       ],
     },
     ru: {
-      metaTitle: 'Осек патур или осек мурша: в чём разница и что выбрать | Соня Балкинд Аттиас',
+      metaTitle: 'Осек патур или осек мурша: в чём разница и что выбрать',
       metaDescription:
-        'Руководство по выбору между осек патур и осек мурша: как каждый статус работает с НДС и подоходным налогом, что учесть и когда стоит посоветоваться с бухгалтером.',
+        'Руководство по выбору между осек патур и осек мурша: как каждый статус работает с НДС и подоходным налогом и что учесть.',
       h1: 'Осек патур или осек мурша: в чём разница и что выбрать',
       excerpt: 'Как каждый статус работает с НДС и подоходным налогом, что стоит учесть перед выбором и когда обратиться к бухгалтеру.',
       intro:

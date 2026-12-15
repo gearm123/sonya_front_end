@@ -12,7 +12,7 @@ export default function LanguageSwitcher() {
           key={option.code}
           type="button"
           onClick={() => setLocale(option.code)}
-          aria-label={t.lang[option.ariaKey]}
+          aria-label={`${option.label} – ${t.lang[option.ariaKey]}`}
           aria-pressed={locale === option.code}
           className={`rounded px-3 py-1 text-sm font-medium ${
             locale === option.code ? 'bg-navy text-offwhite' : 'bg-white text-navy'

@@ -31,7 +31,7 @@ export function Section({
 const base =
   'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold'
 const variants = {
-  gold: 'bg-gold text-white hover:brightness-95',
+  gold: 'bg-gold text-navy hover:brightness-95',
   outline: 'border border-navy/30 bg-transparent text-navy hover:border-navy hover:bg-navy/5',
   outlineLight: 'border border-white/40 text-white hover:bg-white/10',
 }

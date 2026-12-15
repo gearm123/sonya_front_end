@@ -101,9 +101,9 @@ export const taxRefundForEmployees: Guide = {
       ],
     },
     en: {
-      metaTitle: 'Tax Refunds for Employees: Who Is Eligible and How to Ask | Sonia Balkind Attias, CPA',
+      metaTitle: 'Tax Refunds for Employees: Who Is Eligible and How to Ask',
       metaDescription:
-        'A guide to tax refunds for employees in Israel: when a refund is due, which documents you need, how far back you can claim and how a refund differs from tax coordination.',
+        'A guide to tax refunds for employees in Israel: when a refund is due, which documents you need and how far back you can claim.',
       h1: 'Tax Refunds for Employees: Who Is Eligible and How to Ask',
       excerpt: 'When employees overpay tax, which documents are needed and how the process works until a decision.',
       intro:
@@ -196,9 +196,9 @@ export const taxRefundForEmployees: Guide = {
       ],
     },
     ru: {
-      metaTitle: 'Возврат налога для наёмных работников: кому положен и как оформить | Соня Балкинд Аттиас',
+      metaTitle: 'Возврат налога для наёмных работников: кому и как',
       metaDescription:
-        'Руководство по возврату подоходного налога в Израиле для наёмных работников: в каких случаях он положен, какие нужны документы, за сколько лет можно запросить и чем возврат отличается от координации налогов.',
+        'Руководство по возврату подоходного налога в Израиле для наёмных работников: когда он положен, какие нужны документы и за сколько лет.',
       h1: 'Возврат подоходного налога для наёмных работников: кому положен и как его оформить',
       excerpt: 'В каких случаях наёмные работники переплачивают налог, какие нужны документы и как проходит процесс до решения.',
       intro:

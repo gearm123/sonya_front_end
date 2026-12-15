@@ -73,6 +73,12 @@ export const taxBenefitsNewImmigrants: Guide = {
           ],
         },
         {
+          h2: 'מה קורה כשהתקופה המוגדרת מסתיימת',
+          paragraphs: [
+            'רוב ההטבות ניתנות לתקופה מוגדרת, ובסיומה חלים הכללים הרגילים. המעבר הזה יכול לשנות את המס שמנוכה מהמשכורת, ולעיתים גם את חובות הדיווח. כדאי להתכונן אליו מראש: לבדוק מתי התקופה מסתיימת, לוודא שהמעסיק מעודכן, ולהבין מה משתנה בתלוש השכר. מי שיש לו הכנסות או נכסים מחוץ לישראל צריך לבדוק גם איך הם יטופלו מכאן ואילך. תכנון קצר לפני סיום התקופה מונע הפתעות, ומאפשר להמשיך בלי לטעות בדיווח.',
+          ],
+        },
+        {
           h2: 'עם מי כדאי להתייעץ',
           paragraphs: [
             'המידע כאן הוא כללי ואינו מחליף בדיקה אישית. כדאי לבדוק את המקרה שלכם מול רואת חשבון שמכירה את הנושא, ובמקרים הרלוונטיים גם מול רשות המסים ומשרד העלייה והקליטה. שיחה מוקדמת, עוד לפני צעדים כספיים משמעותיים, יכולה לחסוך הרבה.',
@@ -95,7 +101,7 @@ export const taxBenefitsNewImmigrants: Guide = {
       ],
     },
     en: {
-      metaTitle: 'Tax Benefits for New Immigrants and Returning Residents | Sonia Balkind Attias, CPA',
+      metaTitle: 'Tax Benefits for New Immigrants and Returning Residents',
       metaDescription:
         'A general guide to tax benefits for new immigrants and returning residents in Israel: tax credit points, income abroad, reporting and who to consult.',
       h1: 'Tax Benefits for New Immigrants and Returning Residents',
@@ -162,6 +168,12 @@ export const taxBenefitsNewImmigrants: Guide = {
           ],
         },
         {
+          h2: 'What happens when the defined period ends',
+          paragraphs: [
+            'Most benefits are given for a defined period, and when it ends the regular rules apply. This transition can change the tax withheld from your salary, and sometimes your reporting duties as well. It is worth preparing for it in advance: check when the period ends, make sure your employer is up to date and understand what changes on your payslip. Anyone with income or assets outside Israel should also check how they will be treated from then on. A short planning session before the period ends prevents surprises and lets you carry on without a reporting mistake.',
+          ],
+        },
+        {
           h2: 'Who to consult',
           paragraphs: [
             'The information here is general and does not replace a personal check. It is worth checking your case with an accountant who knows the subject and, where relevant, with the Tax Authority and the Ministry of Aliyah and Integration. An early conversation, before any significant financial step, can save a lot.',
@@ -184,7 +196,7 @@ export const taxBenefitsNewImmigrants: Guide = {
       ],
     },
     ru: {
-      metaTitle: 'Налоговые льготы для репатриантов в Израиле | Соня Балкинд Аттиас, CPA',
+      metaTitle: 'Налоговые льготы для репатриантов в Израиле',
       metaDescription:
         'Общее руководство по налоговым льготам для новых репатриантов и возвращающихся жителей Израиля: баллы зикуй, доходы за границей, отчётность и к кому обратиться.',
       h1: 'Налоговые льготы для репатриантов в Израиле',
@@ -248,6 +260,12 @@ export const taxBenefitsNewImmigrants: Guide = {
           h2: 'Почему лучше начать заранее',
           paragraphs: [
             'Многие налоговые льготы ограничены по времени, поэтому первые месяцы после репатриации или возвращения — обычно самый важный период для проверки. Тот, кто организуется заранее, избегает ошибок, которые трудно исправить потом, и использует свои права полностью. Но и те, кто уже прошёл первый период, могут проверить: иногда исправить ситуацию можно и задним числом.',
+          ],
+        },
+        {
+          h2: 'Что происходит, когда льготный период заканчивается',
+          paragraphs: [
+            'Большинство льгот предоставляется на определённый срок, а по его окончании действуют обычные правила. Этот переход может изменить размер налога, удерживаемого с зарплаты, а иногда и обязанности по отчётности. К нему лучше подготовиться заранее: выяснить, когда срок заканчивается, убедиться, что работодатель в курсе, и понять, что изменится в расчётном листке. Тем, у кого есть доходы или имущество за пределами Израиля, стоит также проверить, как они будут рассматриваться дальше. Короткое планирование до окончания периода позволяет избежать сюрпризов и не ошибиться в отчётности.',
           ],
         },
         {

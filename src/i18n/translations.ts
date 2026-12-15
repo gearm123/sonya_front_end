@@ -4,7 +4,7 @@ import { mergeTranslations } from './mergeTranslations'
 const en = {
   meta: {
     title: 'Sonia Balkind Attias, CPA',
-    description: 'Accounting and tax services in Or Akiva, Israel.',
+    description: 'Accounting, payroll, tax refund and annual report services in Or Akiva, Israel, in Hebrew and Russian.',
   },
   lang: {
     switchToHebrew: 'עברית',
@@ -82,7 +82,7 @@ const en = {
     book: 'Book a meeting',
   },
   home: {
-    metaTitle: 'Certified Public Accountant in Or Akiva | Sonia Balkind Attias, CPA',
+    metaTitle: 'Accountant (CPA) in Or Akiva | Sonia Balkind Attias, CPA',
     metaDescription:
       'Sonia Balkind Attias, CPA in Or Akiva: bookkeeping, payroll, tax refunds and annual reports. Personal service in Hebrew and Russian.',
     hero: {
@@ -160,7 +160,7 @@ export type TranslationTree = typeof en
 const he: TranslationTree = {
   meta: {
     title: 'סוניה בלקינד אטיאס, רואת חשבון',
-    description: 'שירותי הנהלת חשבונות ומיסים באור עקיבא.',
+    description: 'שירותי הנהלת חשבונות, חשבות שכר, החזרי מס ודוחות שנתיים באור עקיבא, בעברית וברוסית.',
   },
   lang: {
     switchToHebrew: 'עברית',
@@ -314,7 +314,7 @@ const he: TranslationTree = {
 const ruPatch = {
   meta: {
     title: 'Соня Балкинд Аттиас, бухгалтер-аудитор (CPA)',
-    description: 'Бухгалтерские и налоговые услуги в Ор-Акиве, Израиль.',
+    description: 'Бухгалтерия, зарплата, возврат налогов и годовые отчёты в Ор-Акиве, Израиль, на русском и иврите.',
   },
   lang: {
     ariaSwitchToHebrew: 'Переключить сайт на иврит',
@@ -389,7 +389,7 @@ const ruPatch = {
     book: 'Записаться на встречу',
   },
   home: {
-    metaTitle: 'Бухгалтер в Ор-Акиве | Соня Балкинд Аттиас, бухгалтер-аудитор (CPA)',
+    metaTitle: 'Бухгалтер в Ор-Акиве | Соня Балкинд Аттиас, CPA',
     metaDescription:
       'Соня Балкинд Аттиас, бухгалтер-аудитор (CPA) в Ор-Акиве: бухгалтерия, зарплата, возврат налогов и годовой отчёт. Личное обслуживание на иврите и русском.',
     hero: {

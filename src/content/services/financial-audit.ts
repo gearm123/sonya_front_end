@@ -45,7 +45,7 @@ export const financialAudit: ServicePageContent = {
     ],
   },
   en: {
-    metaTitle: 'Financial Statement Audit for Companies and Non-Profits | Sonia Balkind Attias, CPA',
+    metaTitle: 'Financial Statement Audit for Companies and Non-Profits',
     metaDescription:
       'Audit of financial statements for companies and non-profits in line with accepted auditing standards in Israel. CPA in Or Akiva, in Hebrew and Russian.',
     h1: 'Financial Statement Audit',
@@ -88,7 +88,7 @@ export const financialAudit: ServicePageContent = {
     ],
   },
   ru: {
-    metaTitle: 'Аудит финансовой отчётности компаний и организаций | Соня Балкинд Аттиас, CPA',
+    metaTitle: 'Аудит финансовой отчётности компаний и организаций',
     metaDescription:
       'Аудит финансовой отчётности компаний и некоммерческих организаций по принятым в Израиле стандартам аудита. Бухгалтер-аудитор в Ор-Акиве, на русском и иврите.',
     h1: 'Аудит финансовой отчётности',

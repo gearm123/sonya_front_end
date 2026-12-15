@@ -24,12 +24,12 @@ export default function MobileContactBar() {
         href={whatsappHref(t.whatsapp.message)}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${btn} bg-[#25D366] text-white`}
+        className={`${btn} bg-[#0e7466] text-white`}
       >
         <WhatsAppIcon size={22} />
         {t.contactBar.whatsapp}
       </a>
-      <Link to={pathFor('book-meeting', locale)} className={`${btn} bg-gold text-white`}>
+      <Link to={pathFor('book-meeting', locale)} className={`${btn} bg-gold text-navy`}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" />
         </svg>

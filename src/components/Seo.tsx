@@ -80,6 +80,7 @@ export default function Seo({
 
   return (
     <Head>
+      <meta charSet="utf-8" />
       <title>{title}</title>
       <meta name="description" content={desc} />
       <meta name="theme-color" content="#0F2A44" />

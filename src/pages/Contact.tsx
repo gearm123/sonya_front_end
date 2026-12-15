@@ -17,7 +17,7 @@ export default function Contact() {
   const f = PAGES[locale].form
   const { phones, openingHours: h } = siteInfo
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(siteInfo.address.he)}&output=embed`
-  const link = 'font-medium text-navy hover:text-gold'
+  const link = 'font-medium text-navy hover:text-gold-dark'
 
   const cards = [
     { icon: <Phone className="text-gold" aria-hidden="true" />, label: t.footer.mobile,

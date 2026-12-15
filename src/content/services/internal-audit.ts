@@ -45,9 +45,9 @@ export const internalAudit: ServicePageContent = {
     ],
   },
   en: {
-    metaTitle: 'Internal Audit for Organizations and Businesses | Sonia Balkind Attias, CPA',
+    metaTitle: 'Internal Audit for Organizations and Businesses',
     metaDescription:
-      'Internal audit for organizations and businesses: reviewing processes and controls, spotting weak points and giving practical recommendations. Or Akiva, in Hebrew and Russian.',
+      'Internal audit for organizations and businesses: reviewing processes and controls, spotting weak points and giving practical recommendations.',
     h1: 'Internal Audit for Organizations and Businesses',
     intro:
       'An internal audit helps you understand how the organization actually works: which processes are sound, where the risks are and where things can improve. We carry out internal audits for organizations and businesses, review processes and controls and provide practical recommendations you can implement. The goal is to strengthen the organization, not just to list its flaws.',
@@ -88,7 +88,7 @@ export const internalAudit: ServicePageContent = {
     ],
   },
   ru: {
-    metaTitle: 'Внутренний аудит для организаций и бизнеса | Соня Балкинд Аттиас, CPA',
+    metaTitle: 'Внутренний аудит для организаций и бизнеса',
     metaDescription:
       'Внутренний аудит для организаций и бизнеса: анализ процессов и контроля, выявление слабых мест, практические рекомендации. Ор-Акива, на русском и иврите.',
     h1: 'Внутренний аудит для организаций и бизнеса',

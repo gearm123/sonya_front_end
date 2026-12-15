@@ -10,7 +10,7 @@ export default function NotFound() {
       <Seo title={t.notFound.metaTitle} noindex />
       <h1 className="mb-4 text-3xl font-bold text-navy">{t.notFound.title}</h1>
       <p className="mb-6">{t.notFound.body}</p>
-      <Link className="text-gold underline" to={pathFor('home', locale)}>
+      <Link className="text-gold-dark underline" to={pathFor('home', locale)}>
         {t.notFound.backHome}
       </Link>
     </div>

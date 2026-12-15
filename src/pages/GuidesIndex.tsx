@@ -25,7 +25,7 @@ export default function GuidesIndex() {
                   <Link to={pathFor(`guide-${g.slug}`, locale)} className={`${cardCls} flex h-full flex-col`}>
                     <h2 className="mb-2 text-lg font-bold text-navy">{c.h1}</h2>
                     <p className="mb-4 flex-1 text-sm text-ink/80">{c.excerpt}</p>
-                    <span className="inline-flex items-center gap-1 font-medium text-gold">
+                    <span className="inline-flex items-center gap-1 font-medium text-gold-dark">
                       {ui.readMore} <ArrowRight size={16} className="rtl:-scale-x-100" aria-hidden="true" />
                     </span>
                   </Link>

@@ -6,7 +6,7 @@ import { pathFor } from '../routes'
 import LanguageSwitcher from './LanguageSwitcher'
 import { telHref } from './links'
 
-const linkCls = 'rounded px-2 py-2 text-navy hover:text-gold focus-visible:outline-2 focus-visible:outline-gold'
+const linkCls = 'rounded px-2 py-2 text-navy hover:text-gold-dark focus-visible:outline-2 focus-visible:outline-gold'
 
 export default function Header() {
   const { t, locale } = useLanguage()
@@ -58,7 +58,7 @@ export default function Header() {
   const bookBtn = (
     <Link
       to={pathFor('book-meeting', locale)}
-      className="rounded-full bg-gold px-5 py-2 text-center font-medium text-white hover:brightness-95"
+      className="rounded-full bg-gold px-5 py-2 text-center font-medium text-navy hover:brightness-95"
     >
       {t.nav.bookMeeting}
     </Link>
@@ -83,7 +83,7 @@ export default function Header() {
                 aria-label={t.nav.toggleSubmenu}
                 aria-expanded={submenuOpen}
                 onClick={() => setSubmenuOpen((o) => !o)}
-                className="-ms-1 rounded p-1 text-navy hover:text-gold"
+                className="-ms-1 rounded p-1 text-navy hover:text-gold-dark"
               >
                 <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                   <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
@@ -107,7 +107,7 @@ export default function Header() {
         </nav>
 
         <div className="ms-auto hidden items-center gap-4 lg:flex">
-          <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className="font-medium text-navy hover:text-gold">
+          <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className="font-medium text-navy hover:text-gold-dark">
             {siteInfo.phones.mobile}
           </a>
           <LanguageSwitcher />

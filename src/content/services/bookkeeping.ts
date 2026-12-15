@@ -46,7 +46,7 @@ export const bookkeeping: ServicePageContent = {
     ],
   },
   en: {
-    metaTitle: 'Bookkeeping for Businesses in Or Akiva | Sonia Balkind Attias, CPA',
+    metaTitle: 'Bookkeeping for Businesses in Or Akiva | Sonia Balkind Attias',
     metaDescription:
       'Bookkeeping for small businesses, authorized dealers and exempt dealers in Or Akiva and the surrounding area. Personal service in Hebrew and Russian.',
     h1: 'Bookkeeping for Businesses in Or Akiva and the Surrounding Area',

@@ -34,7 +34,7 @@ export default function Certificates() {
                 {cert.image ? (
                   <img src={cert.image} alt={cert.alt?.[locale] ?? p.items[i]} loading="lazy" className="aspect-[3/4] w-full rounded-md object-contain" />
                 ) : (
-                  <div className="flex aspect-[3/4] flex-col items-center justify-center gap-3 rounded-md border-2 border-dashed border-gold/60 bg-offwhite text-center text-ink/60">
+                  <div className="flex aspect-[3/4] flex-col items-center justify-center gap-3 rounded-md border-2 border-dashed border-gold/60 bg-offwhite text-center text-ink/70">
                     <FileText size={48} className="text-gold" aria-hidden="true" />
                     <span className="px-4 text-sm">{p.placeholderNote}</span>
                   </div>

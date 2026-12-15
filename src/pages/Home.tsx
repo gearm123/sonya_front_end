@@ -131,7 +131,7 @@ export default function Home() {
             return (
               <li key={area}>
                 {areaSlug ? (
-                  <Link className={`${chip} block transition hover:border-gold hover:text-gold`} to={pathFor(`area-${areaSlug}`, locale)}>
+                  <Link className={`${chip} block transition hover:border-gold hover:text-gold-dark`} to={pathFor(`area-${areaSlug}`, locale)}>
                     {area}
                   </Link>
                 ) : (

@@ -37,7 +37,7 @@ export default function FaqAccordion({ faqs }: { faqs: AccordionFaq[] }) {
               <p>{faq.a}</p>
               {faq.link && (
                 <p className="mt-3">
-                  <Link className="font-medium text-navy underline hover:text-gold" to={faq.link.to}>{faq.link.label}</Link>
+                  <Link className="font-medium text-navy underline hover:text-gold-dark" to={faq.link.to}>{faq.link.label}</Link>
                 </p>
               )}
             </div>

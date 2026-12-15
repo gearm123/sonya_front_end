@@ -45,7 +45,7 @@ export const taxRefunds: ServicePageContent = {
     ],
   },
   en: {
-    metaTitle: 'Tax Refunds and Tax Coordination in Israel | Sonia Balkind Attias, CPA',
+    metaTitle: 'Tax Refunds and Tax Coordination in Israel | Sonia Balkind Attias',
     metaDescription:
       'Checking eligibility for tax refunds, filing the request and tax coordination for employees and the self-employed in Israel. Service in Hebrew and Russian.',
     h1: 'Tax Refunds and Tax Coordination for Employees and the Self-Employed',

@@ -40,7 +40,7 @@ export function Field({ name, label, type = 'text', as = 'input', required, opti
   return (
     <div>
       <label htmlFor={id} className="mb-1 block font-medium text-navy">
-        {label} {!required && optionalLabel && <span className="font-normal text-ink/60">{optionalLabel}</span>}
+        {label} {!required && optionalLabel && <span className="font-normal text-ink/70">{optionalLabel}</span>}
       </label>
       {as === 'select' ? (
         <select {...common} defaultValue="">
@@ -203,7 +203,7 @@ export function NetlifyForm({ name, children }: { name: string; children: ReactN
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="rounded-full bg-gold px-8 py-3 font-medium text-white hover:brightness-95 disabled:opacity-60"
+          className="rounded-full bg-gold px-8 py-3 font-medium text-navy hover:brightness-95 disabled:opacity-60"
         >
           {status === 'sending' ? f.sending : f.submit}
         </button>

@@ -45,9 +45,9 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         <Container>
           <nav aria-label={sp.breadcrumbAria} className="mb-6 text-sm text-ink/70">
             <ol className="flex flex-wrap items-center gap-1">
-              <li><Link className="hover:text-gold" to={pathFor('home', locale)}>{t.nav.home}</Link></li>
+              <li><Link className="hover:text-gold-dark" to={pathFor('home', locale)}>{t.nav.home}</Link></li>
               <ChevronRight size={14} className="rtl:-scale-x-100" aria-hidden="true" />
-              <li><Link className="hover:text-gold" to={pathFor('services', locale)}>{t.nav.services}</Link></li>
+              <li><Link className="hover:text-gold-dark" to={pathFor('services', locale)}>{t.nav.services}</Link></li>
               <ChevronRight size={14} className="rtl:-scale-x-100" aria-hidden="true" />
               <li aria-current="page" className="font-medium text-navy">{service.text[locale].title}</li>
             </ol>

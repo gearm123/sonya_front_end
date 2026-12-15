@@ -83,7 +83,7 @@ export const AREAS = [
       en: {
         h1: 'Accountant in Caesarea',
         metaTitle: 'Accountant in Caesarea | Sonia Balkind Attias, CPA',
-        metaDescription: 'An accountant for Caesarea residents and businesses: bookkeeping, tax refunds, annual returns and capital declarations. Office in Or Akiva, in Hebrew and Russian.',
+        metaDescription: 'An accountant for Caesarea residents and businesses: bookkeeping, tax refunds, annual returns and capital declarations. Office in Or Akiva.',
         intro:
           'Caesarea and Or Akiva are neighbors, and our office in Or Akiva’s Northern Industrial Park is a short drive away. Still, many clients from Caesarea prefer to run everything remotely: a quick phone call, documents sent by WhatsApp or email, and a video meeting when needed. It saves time while keeping a direct line to the accountant who knows your affairs. You are, of course, always welcome at the office too.',
         faqs: [

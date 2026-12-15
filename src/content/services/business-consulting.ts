@@ -45,9 +45,9 @@ export const businessConsulting: ServicePageContent = {
     ],
   },
   en: {
-    metaTitle: 'Business and Tax Consulting, Opening a Business | Sonia Balkind Attias, CPA',
+    metaTitle: 'Business and Tax Consulting, Opening a Business',
     metaDescription:
-      'Business and tax consulting: opening a business, choosing a structure, financial planning and ongoing business support in Or Akiva and nearby. In Hebrew and Russian.',
+      'Business and tax consulting: opening a business, choosing a structure, financial planning and ongoing support in Or Akiva and nearby.',
     h1: 'Business and Tax Consulting for Businesses',
     intro:
       'The first decisions in a business, such as which structure to choose and how to manage the money, affect the years ahead. We help people open a business, and support existing businesses with business and tax consulting, financial planning and related services as needed. Everything is in a direct conversation, in Hebrew or Russian, without unnecessary jargon.',
@@ -88,9 +88,9 @@ export const businessConsulting: ServicePageContent = {
     ],
   },
   ru: {
-    metaTitle: 'Бизнес-консультации и налоги, открытие бизнеса в Израиле | Соня Балкинд Аттиас, CPA',
+    metaTitle: 'Бизнес-консультации и открытие бизнеса в Израиле',
     metaDescription:
-      'Бизнес-консультации и налоговые консультации: как открыть бизнес в Израиле, выбор формы, финансовое планирование и сопровождение бизнеса в Ор-Акиве и окрестностях.',
+      'Бизнес- и налоговые консультации: как открыть бизнес в Израиле, выбор формы, финансовое планирование и сопровождение в Ор-Акиве.',
     h1: 'Бизнес- и налоговые консультации: как открыть бизнес в Израиле и развивать его',
     intro:
       'Первые решения в бизнесе — какую форму выбрать и как вести финансы — влияют на дело на годы вперёд. Мы помогаем открыть бизнес в Израиле и сопровождаем уже действующие предприятия: бизнес- и налоговые консультации, финансовое планирование и сопутствующие услуги по необходимости. Разговор идёт напрямую, на русском или иврите, без лишних терминов.',

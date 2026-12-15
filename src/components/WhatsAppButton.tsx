@@ -11,7 +11,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.whatsapp.aria}
-      className="fixed bottom-6 end-6 z-40 hidden size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:brightness-95 md:flex"
+      className="fixed bottom-6 end-6 z-40 hidden size-14 items-center justify-center rounded-full bg-[#0e7466] text-white shadow-lg hover:brightness-95 md:flex"
     >
       <WhatsAppIcon />
     </a>

@@ -39,9 +39,9 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
         <Container>
           <nav aria-label={t.servicePage.breadcrumbAria} className="mb-6 text-sm text-ink/70">
             <ol className="flex flex-wrap items-center gap-1">
-              <li><Link className="hover:text-gold" to={pathFor('home', locale)}>{t.nav.home}</Link></li>
+              <li><Link className="hover:text-gold-dark" to={pathFor('home', locale)}>{t.nav.home}</Link></li>
               <ChevronRight size={14} className="rtl:-scale-x-100" aria-hidden="true" />
-              <li><Link className="hover:text-gold" to={pathFor('guides', locale)}>{t.nav.guides}</Link></li>
+              <li><Link className="hover:text-gold-dark" to={pathFor('guides', locale)}>{t.nav.guides}</Link></li>
               <ChevronRight size={14} className="rtl:-scale-x-100" aria-hidden="true" />
               <li aria-current="page" className="font-medium text-navy">{c.h1}</li>
             </ol>
@@ -50,7 +50,7 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
           <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
           <p className="mt-5 text-sm text-ink/70">
             {ui.by}{' '}
-            <Link className="font-medium text-navy underline hover:text-gold" to={pathFor('about', locale)}>
+            <Link className="font-medium text-navy underline hover:text-gold-dark" to={pathFor('about', locale)}>
               {siteInfo.person.name[locale]}, {siteInfo.person.jobTitle[locale]}
             </Link>
             {' · '}
@@ -66,7 +66,7 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
             <p className="mb-2 font-bold text-navy">{ui.toc}</p>
             <ol className="list-decimal space-y-1 ps-5">
               {c.sections.map((s, i) => (
-                <li key={i}><a className="text-navy hover:text-gold hover:underline" href={`#section-${i + 1}`}>{s.h2}</a></li>
+                <li key={i}><a className="text-navy hover:text-gold-dark hover:underline" href={`#section-${i + 1}`}>{s.h2}</a></li>
               ))}
             </ol>
           </nav>
@@ -92,7 +92,7 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
             <ul className="space-y-2">
               {related.map(({ id, svc }) => (
                 <li key={id}>
-                  <Link className="font-medium text-navy underline hover:text-gold" to={pathFor(id, locale)}>
+                  <Link className="font-medium text-navy underline hover:text-gold-dark" to={pathFor(id, locale)}>
                     {svc.text[locale].title}
                   </Link>
                   <span className="text-ink/70"> — {svc.text[locale].short}</span>
@@ -101,7 +101,7 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
             </ul>
           </div>
 
-          <p className="mt-6 text-sm text-ink/60">{ui.disclaimer}</p>
+          <p className="mt-6 text-sm text-ink/70">{ui.disclaimer}</p>
         </Container>
       </section>
 

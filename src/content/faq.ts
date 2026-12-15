@@ -36,7 +36,7 @@ export const FAQ_PAGE: Record<
     learnMore: 'לפרטים נוספים:',
   },
   en: {
-    metaTitle: 'Frequently Asked Questions | Sonia Balkind Attias, CPA in Or Akiva',
+    metaTitle: 'Frequently Asked Questions | Sonia Balkind Attias, CPA',
     metaDescription: 'Answers to common questions about working with an accountant: tax refunds for employees, exempt and authorized dealers, opening a business and bookkeeping.',
     h1: 'Frequently asked questions',
     intro: 'Here are answers to the questions we hear most often. Not finding yours? Feel free to contact us directly.',

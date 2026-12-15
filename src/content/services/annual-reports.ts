@@ -45,7 +45,7 @@ export const annualReports: ServicePageContent = {
     ],
   },
   en: {
-    metaTitle: 'Annual Tax Returns and Capital Declarations | Sonia Balkind Attias, CPA',
+    metaTitle: 'Annual Tax Returns and Capital Declarations | Sonia Attias, CPA',
     metaDescription:
       'Preparing and filing annual tax returns and capital declarations for the self-employed, companies and individuals in Or Akiva and the surrounding area.',
     h1: 'Annual Tax Returns and Capital Declarations',
@@ -88,7 +88,7 @@ export const annualReports: ServicePageContent = {
     ],
   },
   ru: {
-    metaTitle: 'Годовой отчёт и декларация о капитале в Израиле | Соня Балкинд Аттиас, CPA',
+    metaTitle: 'Годовой отчёт и декларация о капитале в Израиле',
     metaDescription:
       'Подготовка и подача годового отчёта и декларации о капитале для самозанятых, компаний и частных лиц в Ор-Акиве и окрестностях. На русском и иврите.',
     h1: 'Годовой отчёт и декларация о капитале',
