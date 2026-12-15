@@ -57,8 +57,10 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-4 text-sm text-offwhite/70">
           <span>{format(t.footer.rights, { year: new Date().getFullYear() })}</span>
-          {/* Slot for Accessibility Statement and Privacy links (added in a later step). */}
-          <div className="flex gap-4" data-footer-legal />
+          <div className="flex gap-4">
+            <Link className={a} to={pathFor('accessibility', locale)}>{t.footer.accessibility}</Link>
+            <Link className={a} to={pathFor('privacy', locale)}>{t.footer.privacy}</Link>
+          </div>
         </div>
       </div>
     </footer>

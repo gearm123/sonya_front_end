@@ -62,6 +62,8 @@ const en = {
     waze: 'Waze',
     languages: 'Service in Hebrew and Russian',
     rights: '© {year}',
+    accessibility: 'Accessibility statement',
+    privacy: 'Privacy policy',
   },
   whatsapp: {
     aria: 'Chat with us on WhatsApp',
@@ -210,6 +212,8 @@ const he: TranslationTree = {
     waze: 'Waze',
     languages: 'שירות בעברית וברוסית',
     rights: '© {year}',
+    accessibility: 'הצהרת נגישות',
+    privacy: 'מדיניות פרטיות',
   },
   whatsapp: {
     aria: 'שליחת הודעה בוואטסאפ',
@@ -353,6 +357,8 @@ const ruPatch = {
     waze: 'Waze',
     languages: 'Обслуживание на иврите и русском',
     rights: '© {year}',
+    accessibility: 'Заявление о доступности',
+    privacy: 'Политика конфиденциальности',
   },
   whatsapp: {
     aria: 'Написать в WhatsApp',

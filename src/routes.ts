@@ -12,6 +12,8 @@ export type RouteId =
   | 'faq'
   | 'contact'
   | 'book-meeting'
+  | 'accessibility'
+  | 'privacy'
   | 'notFound'
 
 export interface RouteDef {
@@ -29,6 +31,8 @@ export const ROUTE_LIST: RouteDef[] = [
   { id: 'faq', slugs: { he: 'faq', en: 'faq', ru: 'faq' } },
   { id: 'contact', slugs: { he: 'contact', en: 'contact', ru: 'contact' } },
   { id: 'book-meeting', slugs: { he: 'book-meeting', en: 'book-meeting', ru: 'book-meeting' } },
+  { id: 'accessibility', slugs: { he: 'accessibility', en: 'accessibility', ru: 'accessibility' } },
+  { id: 'privacy', slugs: { he: 'privacy', en: 'privacy', ru: 'privacy' } },
   ...SERVICES.map((svc) => ({
     id: `service-${svc.slug}` as const,
     slugs: { he: `services/${svc.slug}`, en: `services/${svc.slug}`, ru: `services/${svc.slug}` },
