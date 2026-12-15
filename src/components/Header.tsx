@@ -156,7 +156,7 @@ export default function Header() {
             <ul className="flex flex-col text-lg">
               <li><Link className={drawerCls('home')} aria-current={aria('home')} to={pathFor('home', locale)}>{t.nav.home}</Link></li>
               <li><Link className={drawerCls('about')} aria-current={aria('about')} to={pathFor('about', locale)}>{t.nav.about}</Link></li>
-              <li className="ms-3 border-s-2 border-navy/15 ps-3"><Link className={`${drawerCls('certificates', 'text-navy/80')} text-start`} aria-current={aria('certificates')} to={pathFor('certificates', locale)}>{t.nav.certificates}</Link></li>
+              <li><Link className={drawerCls('certificates')} aria-current={aria('certificates')} to={pathFor('certificates', locale)}>{t.nav.certificates}</Link></li>
               <li><Link className={drawerCls('services')} aria-current={aria('services')} to={pathFor('services', locale)}>{t.nav.services}</Link></li>
               <li><Link className={drawerCls('guides')} aria-current={aria('guides')} to={pathFor('guides', locale)}>{t.nav.guides}</Link></li>
               <li><Link className={drawerCls('faq')} aria-current={aria('faq')} to={pathFor('faq', locale)}>{t.nav.faq}</Link></li>
