@@ -160,7 +160,7 @@ export default function Header() {
       className={`sticky top-0 ${menuOpen ? 'z-[60]' : 'z-40'} border-b border-gray-200 bg-white transition-shadow ${scrolled ? 'shadow-sm' : ''}`}
     >
       <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-3 px-4 xl:gap-4 xl:px-5">
-        <Link to={pathFor('home', locale)} className={`me-auto flex shrink-0 flex-col whitespace-nowrap rounded-sm leading-tight xl:me-0 ${fb}`}>
+        <Link to={pathFor('home', locale)} className={`me-auto flex min-h-11 shrink-0 flex-col justify-center whitespace-nowrap rounded-sm leading-tight xl:me-0 ${fb}`}>
           <span className="text-base font-bold text-navy sm:text-[17px]">{LOGO[locale].name}</span>
           <span className="text-xs text-navy/60">{LOGO[locale].sub}</span>
         </Link>
