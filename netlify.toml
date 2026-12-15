@@ -1,0 +1,23 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Unknown URLs: serve the prerendered 404 page of the matching language.
+# Netlify only applies these when no real file matches.
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404/index.html"
+  status = 404
+
+[[redirects]]
+  from = "/ru/*"
+  to = "/ru/404/index.html"
+  status = 404
+
+[[redirects]]
+  from = "/*"
+  to = "/404/index.html"
+  status = 404

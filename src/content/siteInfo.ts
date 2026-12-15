@@ -1,0 +1,50 @@
+import type { Locale } from '../i18n/types'
+
+type L10n = Record<Locale, string>
+
+export const siteInfo = {
+  name: {
+    he: 'סוניה בלקינד אטיאס, רואת חשבון',
+    en: 'Sonia Balkind Attias, CPA',
+    ru: 'Соня Балкинд Аттиас, бухгалтер-аудитор (CPA)',
+  } satisfies L10n,
+
+  phones: {
+    mobile: '052-7563656',
+    whatsapp: '972527563656', // same number as mobile, international format
+    office: '077-8109899',
+    fax: '04-6445000',
+  },
+  email: 'sonyacpa81@gmail.com',
+
+  address: {
+    he: "רח' האילן 22, פארק תעשיה צפוני, אור עקיבא, קומה 1",
+    en: "22 Ha'ilan St., Northern Industrial Park, Or Akiva, 1st floor",
+    ru: 'ул. ха-Илан 22, Северная промзона, Ор-Акива, 1-й этаж',
+  } satisfies L10n,
+
+  domain: 'https://balkind-cpa.net',
+
+  // TODO(real-data): confirm real opening hours
+  openingHours: {
+    days: 'Sun–Thu',
+    from: '09:00',
+    to: '17:00',
+  },
+
+  // TODO(real-data): replace with the real number of years of experience
+  yearsExperience: 15,
+
+  // TODO(real-data): replace with the real CPA license number
+  cpaLicenseNumber: '00000',
+
+  // TODO(real-data): replace with the real bio
+  bio: {
+    he: 'זהו טקסט זמני על סוניה. הוא יוחלף בתיאור האמיתי.',
+    en: 'This is placeholder text about Sonia. It will be replaced with the real bio.',
+    ru: 'Это временный текст о Соне. Он будет заменён настоящей биографией.',
+  } satisfies L10n,
+
+  // TODO(real-data): keep empty until real testimonials are provided; never invent them
+  testimonials: [] as { author: string; text: L10n }[],
+}
