@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { useLanguage } from '../context/LanguageContext'
+import { siteInfo } from '../content/siteInfo'
+import { pathFor } from '../routes'
+import LanguageSwitcher from './LanguageSwitcher'
+import { telHref } from './links'
+
+const linkCls = 'rounded px-2 py-2 text-navy hover:text-gold focus-visible:outline-2 focus-visible:outline-gold'
+
+export default function Header() {
+  const { t, locale } = useLanguage()
+  const { pathname } = useLocation()
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [submenuOpen, setSubmenuOpen] = useState(false)
+  const dropdownRef = useRef<HTMLLIElement>(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Close menus on navigation.
+  useEffect(() => {
+    setMenuOpen(false)
+    setSubmenuOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!menuOpen && !submenuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        setSubmenuOpen(false)
+      }
+    }
+    const onClick = (e: MouseEvent) => {
+      if (submenuOpen && !dropdownRef.current?.contains(e.target as Node)) setSubmenuOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('mousedown', onClick)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('mousedown', onClick)
+    }
+  }, [menuOpen, submenuOpen])
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
+  const bookBtn = (
+    <Link
+      to={pathFor('book-meeting', locale)}
+      className="rounded-full bg-gold px-5 py-2 text-center font-medium text-white hover:brightness-95"
+    >
+      {t.nav.bookMeeting}
+    </Link>
+  )
+
+  return (
+    <header
+      className={`sticky top-0 z-40 bg-white transition-shadow ${scrolled ? 'shadow-md' : ''}`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+        <Link to={pathFor('home', locale)} className="me-auto text-lg font-bold leading-tight text-navy lg:me-0">
+          {siteInfo.name[locale]}
+        </Link>
+
+        <nav aria-label={t.nav.mainAria} className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            <li><Link className={linkCls} to={pathFor('home', locale)}>{t.nav.home}</Link></li>
+            <li ref={dropdownRef} className="relative flex items-center">
+              <Link className={linkCls} to={pathFor('about', locale)}>{t.nav.about}</Link>
+              <button
+                type="button"
+                aria-label={t.nav.toggleSubmenu}
+                aria-expanded={submenuOpen}
+                onClick={() => setSubmenuOpen((o) => !o)}
+                className="-ms-1 rounded p-1 text-navy hover:text-gold"
+              >
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
+              </button>
+              {submenuOpen && (
+                <ul className="absolute start-0 top-full min-w-44 rounded-md bg-white py-2 shadow-lg ring-1 ring-black/5">
+                  <li>
+                    <Link className="block px-4 py-2 text-navy hover:bg-offwhite" to={pathFor('certificates', locale)}>
+                      {t.nav.certificates}
+                    </Link>
+                  </li>
+                </ul>
+              )}
+            </li>
+            <li><Link className={linkCls} to={pathFor('services', locale)}>{t.nav.services}</Link></li>
+            <li><Link className={linkCls} to={pathFor('faq', locale)}>{t.nav.faq}</Link></li>
+            <li><Link className={linkCls} to={pathFor('contact', locale)}>{t.nav.contact}</Link></li>
+          </ul>
+        </nav>
+
+        <div className="ms-auto hidden items-center gap-4 lg:flex">
+          <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className="font-medium text-navy hover:text-gold">
+            {siteInfo.phones.mobile}
+          </a>
+          <LanguageSwitcher />
+          {bookBtn}
+        </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            aria-label={t.nav.openMenu}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-drawer"
+            onClick={() => setMenuOpen(true)}
+            className="rounded p-2 text-navy"
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label={t.nav.mainAria}
+          className="fixed inset-0 z-50 flex h-dvh flex-col overflow-y-auto bg-white p-6 lg:hidden">
+          <div className="mb-6 flex items-center justify-between">
+            <span className="font-bold text-navy">{siteInfo.name[locale]}</span>
+            <button type="button" aria-label={t.nav.closeMenu} onClick={() => setMenuOpen(false)} className="rounded p-2 text-navy">
+              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+          <nav aria-label={t.nav.mainAria}>
+            <ul className="flex flex-col text-lg">
+              <li><Link className="block py-3 text-navy" to={pathFor('home', locale)}>{t.nav.home}</Link></li>
+              <li><Link className="block py-3 text-navy" to={pathFor('about', locale)}>{t.nav.about}</Link></li>
+              <li><Link className="block py-3 ps-6 text-navy/80" to={pathFor('certificates', locale)}>{t.nav.certificates}</Link></li>
+              <li><Link className="block py-3 text-navy" to={pathFor('services', locale)}>{t.nav.services}</Link></li>
+              <li><Link className="block py-3 text-navy" to={pathFor('faq', locale)}>{t.nav.faq}</Link></li>
+              <li><Link className="block py-3 text-navy" to={pathFor('contact', locale)}>{t.nav.contact}</Link></li>
+            </ul>
+          </nav>
+          <div className="mt-6 flex flex-col gap-4">
+            <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className="text-start text-lg font-medium text-navy">
+              {siteInfo.phones.mobile}
+            </a>
+            {bookBtn}
+          </div>
+        </div>
+      )}
+    </header>
+  )
+}

@@ -1,6 +1,7 @@
-import { Outlet, type RouteObject } from 'react-router-dom'
+import { type RouteObject } from 'react-router-dom'
 import { ViteReactSSG } from 'vite-react-ssg'
 import './index.css'
+import Layout from './components/Layout'
 import { LanguageProvider } from './context/LanguageContext'
 import { SUPPORTED_LOCALES } from './i18n/locales'
 import NotFound from './pages/NotFound'
@@ -10,7 +11,7 @@ import { ROUTE_LIST, routePattern } from './routes'
 function Root() {
   return (
     <LanguageProvider>
-      <Outlet />
+      <Layout />
     </LanguageProvider>
   )
 }

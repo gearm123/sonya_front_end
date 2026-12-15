@@ -2,7 +2,15 @@ import type { Locale } from './i18n/types'
 import { DEFAULT_LOCALE } from './i18n/locales'
 import { stripLocalePrefix } from './i18n/locale'
 
-export type RouteId = 'home' | 'notFound'
+export type RouteId =
+  | 'home'
+  | 'about'
+  | 'certificates'
+  | 'services'
+  | 'faq'
+  | 'contact'
+  | 'book-meeting'
+  | 'notFound'
 
 export interface RouteDef {
   id: RouteId
@@ -13,6 +21,12 @@ export interface RouteDef {
 /** Single source of truth for pages. Add a page here and in src/routeComponents. */
 export const ROUTE_LIST: RouteDef[] = [
   { id: 'home', slugs: { he: '', en: '', ru: '' } },
+  { id: 'about', slugs: { he: 'about', en: 'about', ru: 'about' } },
+  { id: 'certificates', slugs: { he: 'certificates', en: 'certificates', ru: 'certificates' } },
+  { id: 'services', slugs: { he: 'services', en: 'services', ru: 'services' } },
+  { id: 'faq', slugs: { he: 'faq', en: 'faq', ru: 'faq' } },
+  { id: 'contact', slugs: { he: 'contact', en: 'contact', ru: 'contact' } },
+  { id: 'book-meeting', slugs: { he: 'book-meeting', en: 'book-meeting', ru: 'book-meeting' } },
   { id: 'notFound', slugs: { he: '404', en: '404', ru: '404' } },
 ]
 
@@ -35,3 +49,8 @@ export function matchRouteId(pathname: string, locale: Locale): RouteId | null {
   const rest = stripLocalePrefix(pathname)
   return ROUTE_LIST.find((r) => r.slugs[locale] === rest)?.id ?? null
 }
+
+/** Pages shown in the footer quick links, in order. */
+export const FOOTER_ROUTE_IDS: RouteId[] = [
+  'home', 'about', 'certificates', 'services', 'faq', 'contact', 'book-meeting',
+]

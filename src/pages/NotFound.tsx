@@ -6,7 +6,7 @@ import { pathFor } from '../routes'
 export default function NotFound() {
   const { t, locale } = useLanguage()
   return (
-    <main className="mx-auto max-w-3xl p-8">
+    <div className="mx-auto max-w-5xl p-8">
       <Head>
         <title>{t.notFound.metaTitle}</title>
         <meta name="robots" content="noindex" />
@@ -16,6 +16,6 @@ export default function NotFound() {
       <Link className="text-gold underline" to={pathFor('home', locale)}>
         {t.notFound.backHome}
       </Link>
-    </main>
+    </div>
   )
 }
