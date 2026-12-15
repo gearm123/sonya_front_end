@@ -55,7 +55,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-navy md:text-4xl">{content.h1}</h1>
           <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
           <p className="mt-5 max-w-3xl text-lg text-ink/80">{content.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 hidden flex-wrap gap-3 md:flex">
             <LinkButton to={pathFor('book-meeting', locale)} variant="gold">{t.nav.bookMeeting}</LinkButton>
             <LinkButton href={whatsappHref(t.whatsapp.message)} external variant="outline">
               <WhatsAppIcon size={18} /> {t.home.hero.whatsapp}

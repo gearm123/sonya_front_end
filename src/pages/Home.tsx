@@ -29,13 +29,14 @@ export default function Home() {
       <Seo title={h.metaTitle} description={h.metaDescription} />
 
       {/* Hero */}
-      <section className="bg-offwhite py-14 md:py-20">
+      <section className="bg-offwhite py-6 md:py-20">
         <Container className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
             <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">{h.hero.title}</h1>
             <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
-            <p className="mt-5 max-w-xl text-lg text-ink/80">{h.hero.subtitle}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap [&>*]:max-sm:w-full">
+            <p className="mt-3 max-w-xl text-lg text-ink/80 md:mt-5">{h.hero.subtitle}</p>
+            {/* Below md the fixed bottom contact bar already offers these actions. */}
+            <div className="mt-8 hidden gap-3 md:flex md:flex-row md:flex-wrap">
               <LinkButton to={book} variant="gold">{h.hero.book}</LinkButton>
               <LinkButton href={telHref(siteInfo.phones.mobile)} variant="outline">
                 <Phone size={18} aria-hidden="true" /> {h.hero.call}
@@ -45,11 +46,11 @@ export default function Home() {
               </LinkButton>
             </div>
           </div>
-          {/* TODO(real-data): replace with her photo */}
+          {/* TODO(real-data): replace with her photo. When it arrives, show it on mobile as a small round avatar (~72px) next to the H1; the card below is desktop-only (hidden below md). */}
           <div
             role="img"
             aria-label={h.hero.portraitAlt}
-            className="mx-auto flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-navy shadow-xl ring-1 ring-gold/40"
+            className="mx-auto hidden md:flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-navy shadow-xl ring-1 ring-gold/40"
           >
             <span className="text-7xl font-bold tracking-wide text-gold" dir="ltr">{h.hero.initials}</span>
           </div>
