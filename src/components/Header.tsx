@@ -56,7 +56,7 @@ function LangMenu() {
         className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}
       >
         <Globe size={16} aria-hidden="true" />
-        <span dir="ltr">{LOCALE_OPTIONS.find((o) => o.code === locale)?.label}</span>
+        <span dir="ltr" className="inline-block w-6 text-center">{LOCALE_OPTIONS.find((o) => o.code === locale)?.label}</span>
         <ChevronDown size={14} aria-hidden="true" className={`transition-transform duration-150 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
@@ -140,7 +140,7 @@ export default function Header() {
   const headerBook = (
     <Link
       to={pathFor('book-meeting', locale)}
-      className={`hidden whitespace-nowrap rounded-full bg-gold px-4 py-2 text-center text-sm font-medium text-navy hover:bg-[#a98040] hover:shadow-md active:bg-[#8f6d30] sm:inline-block ${fb}`}
+      className={`hidden whitespace-nowrap rounded-full bg-gold px-4 py-2 text-center text-sm font-medium text-navy hover:bg-[#a98040] hover:shadow-md active:bg-[#8f6d30] sm:inline-block xl:min-w-48 ${fb}`}
     >
       {t.nav.bookMeeting}
     </Link>

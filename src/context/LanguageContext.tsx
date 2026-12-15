@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
+import { prefetchFonts, preloadFonts } from '../fonts'
 import { getLocaleFromPathname } from '../i18n/locale'
 import { getDir, interpolate, translations, type TranslationTree } from '../i18n/translations'
 import type { Locale, TranslationParams } from '../i18n/types'
@@ -54,6 +55,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {/* Rendered into the prerendered HTML as well as updated on the client. */}
       <Head>
         <html lang={locale} dir={dir} />
+        {preloadFonts(locale).map((href) => (
+          <link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />
+        ))}
+        {prefetchFonts(locale).map((href) => (
+          <link key={href} rel="prefetch" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />
+        ))}
       </Head>
       {children}
     </LanguageContext.Provider>
