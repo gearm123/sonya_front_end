@@ -2,9 +2,12 @@ import type { Locale } from './i18n/types'
 import { DEFAULT_LOCALE } from './i18n/locales'
 import { stripLocalePrefix } from './i18n/locale'
 import { AREAS, type AreaSlug } from './content/areas'
+import { GUIDES, type GuideSlug } from './content/guides'
 import { SERVICES, type ServiceSlug } from './content/services'
 
 export type RouteId =
+  | 'guides'
+  | `guide-${GuideSlug}`
   | `area-${AreaSlug}`
   | `service-${ServiceSlug}`
   | 'home'
@@ -39,6 +42,11 @@ export const ROUTE_LIST: RouteDef[] = [
     id: `service-${svc.slug}` as const,
     slugs: { he: `services/${svc.slug}`, en: `services/${svc.slug}`, ru: `services/${svc.slug}` },
   })),
+  { id: 'guides', slugs: { he: 'guides', en: 'guides', ru: 'guides' } },
+  ...GUIDES.map((g) => ({
+    id: `guide-${g.slug}` as const,
+    slugs: { he: `guides/${g.slug}`, en: `guides/${g.slug}`, ru: `guides/${g.slug}` },
+  })),
   ...AREAS.map((a) => ({
     id: `area-${a.slug}` as const,
     slugs: { he: a.slug, en: a.slug, ru: a.slug },
@@ -68,5 +76,5 @@ export function matchRouteId(pathname: string, locale: Locale): RouteId | null {
 
 /** Pages shown in the footer quick links, in order. */
 export const FOOTER_ROUTE_IDS: RouteId[] = [
-  'home', 'about', 'certificates', 'services', 'faq', 'contact', 'book-meeting',
+  'home', 'about', 'certificates', 'services', 'guides', 'faq', 'contact', 'book-meeting',
 ]

@@ -101,3 +101,21 @@ export function serviceNode(
     areaServed: areaServed(locale),
   }
 }
+
+export function articleNode(
+  locale: Locale,
+  a: { headline: string; description: string; dateModified: string; url: string; image: string },
+): Json {
+  return {
+    '@type': 'Article',
+    headline: a.headline,
+    description: a.description,
+    inLanguage: locale,
+    url: a.url,
+    mainEntityOfPage: a.url,
+    image: a.image,
+    dateModified: a.dateModified,
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': BUSINESS_ID },
+  }
+}

@@ -4,7 +4,7 @@ import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
 import { SUPPORTED_LOCALES } from '../i18n/locales'
 import type { Locale } from '../i18n/types'
-import { absoluteUrl, baseNodes, breadcrumbNode, faqNode, serviceNode } from '../seo/schema'
+import { absoluteUrl, baseNodes, articleNode, breadcrumbNode, faqNode, serviceNode } from '../seo/schema'
 import { matchRouteId, pathFor, type RouteId } from '../routes'
 
 const OG_LOCALES: Record<Locale, string> = { he: 'he_IL', en: 'en_US', ru: 'ru_RU' }
@@ -32,6 +32,7 @@ export default function Seo({
   crumbs,
   faqs,
   service,
+  article,
 }: {
   title: string
   description?: string
@@ -40,6 +41,7 @@ export default function Seo({
   crumbs?: Crumb[]
   faqs?: { q: string; a: string }[]
   service?: { name: string; description: string; type: string }
+  article?: { headline: string; description: string; dateModified: string }
 }) {
   const { locale, t } = useLanguage()
   const { pathname } = useLocation()
@@ -52,6 +54,7 @@ export default function Seo({
     about: t.nav.about,
     certificates: t.nav.certificates,
     services: t.nav.services,
+    guides: t.nav.guides,
     faq: t.nav.faq,
     contact: t.nav.contact,
     'book-meeting': t.nav.bookMeeting,
@@ -71,6 +74,7 @@ export default function Seo({
     )
   }
   if (service && url) extra.push(serviceNode(locale, { ...service, url }))
+  if (article && url) extra.push(articleNode(locale, { ...article, url, image: OG_IMAGE }))
   if (faqs?.length) extra.push(faqNode(faqs))
   const jsonLd = indexable ? { '@context': 'https://schema.org', '@graph': [...baseNodes(locale, OG_IMAGE), ...extra] } : null
 

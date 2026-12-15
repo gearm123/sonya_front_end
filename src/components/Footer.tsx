@@ -6,7 +6,7 @@ import { FOOTER_ROUTE_IDS, pathFor } from '../routes'
 import { googleMapsHref, telHref, wazeHref } from './links'
 
 const navKey = (id: string) =>
-  (id === 'book-meeting' ? 'bookMeeting' : id) as 'home' | 'about' | 'certificates' | 'services' | 'faq' | 'contact' | 'bookMeeting'
+  (id === 'book-meeting' ? 'bookMeeting' : id) as 'home' | 'about' | 'certificates' | 'services' | 'guides' | 'faq' | 'contact' | 'bookMeeting'
 
 const a = 'hover:text-gold underline-offset-2 hover:underline'
 

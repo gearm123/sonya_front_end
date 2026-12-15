@@ -100,6 +100,7 @@ export default function Header() {
               )}
             </li>
             <li><Link className={linkCls} to={pathFor('services', locale)}>{t.nav.services}</Link></li>
+            <li><Link className={linkCls} to={pathFor('guides', locale)}>{t.nav.guides}</Link></li>
             <li><Link className={linkCls} to={pathFor('faq', locale)}>{t.nav.faq}</Link></li>
             <li><Link className={linkCls} to={pathFor('contact', locale)}>{t.nav.contact}</Link></li>
           </ul>
@@ -147,6 +148,7 @@ export default function Header() {
               <li><Link className="block py-3 text-navy" to={pathFor('about', locale)}>{t.nav.about}</Link></li>
               <li><Link className="block py-3 ps-6 text-navy/80" to={pathFor('certificates', locale)}>{t.nav.certificates}</Link></li>
               <li><Link className="block py-3 text-navy" to={pathFor('services', locale)}>{t.nav.services}</Link></li>
+              <li><Link className="block py-3 text-navy" to={pathFor('guides', locale)}>{t.nav.guides}</Link></li>
               <li><Link className="block py-3 text-navy" to={pathFor('faq', locale)}>{t.nav.faq}</Link></li>
               <li><Link className="block py-3 text-navy" to={pathFor('contact', locale)}>{t.nav.contact}</Link></li>
             </ul>
