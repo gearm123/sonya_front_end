@@ -18,6 +18,12 @@
   --font-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;
 }
 
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
 body {
   @apply bg-offwhite font-sans text-ink antialiased;
 }

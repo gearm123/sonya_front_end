@@ -35,7 +35,7 @@ export default function Home() {
             <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">{h.hero.title}</h1>
             <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
             <p className="mt-5 max-w-xl text-lg text-ink/80">{h.hero.subtitle}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap [&>*]:max-sm:w-full">
               <LinkButton to={book} variant="gold">{h.hero.book}</LinkButton>
               <LinkButton href={telHref(siteInfo.phones.mobile)} variant="outline">
                 <Phone size={18} aria-hidden="true" /> {h.hero.call}
@@ -49,7 +49,7 @@ export default function Home() {
           <div
             role="img"
             aria-label={h.hero.portraitAlt}
-            className="mx-auto flex aspect-[4/5] w-full max-w-xs items-center justify-center rounded-2xl bg-navy shadow-xl ring-1 ring-gold/40"
+            className="mx-auto flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-navy shadow-xl ring-1 ring-gold/40"
           >
             <span className="text-7xl font-bold tracking-wide text-gold" dir="ltr">{h.hero.initials}</span>
           </div>
@@ -127,7 +127,7 @@ export default function Home() {
         <ul className="flex flex-wrap gap-3">
           {h.areas.list.map((area, i) => {
             const areaSlug = HOME_AREA_ORDER[i]
-            const chip = 'rounded-full border border-navy/15 bg-offwhite px-4 py-2 text-navy'
+            const chip = 'rounded-full border border-navy/15 bg-offwhite px-4 py-2 text-navy max-lg:inline-flex max-lg:min-h-11 max-lg:items-center'
             return (
               <li key={area}>
                 {areaSlug ? (

@@ -78,7 +78,7 @@ export default function Header() {
       className={`sticky top-0 z-40 bg-white transition-shadow ${scrolled ? 'shadow-md' : ''}`}
     >
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-        <Link to={pathFor('home', locale)} className="me-auto text-lg font-bold leading-tight text-navy lg:me-0">
+        <Link to={pathFor('home', locale)} className="me-auto text-base font-bold leading-tight text-navy sm:text-lg lg:me-0">
           {siteInfo.name[locale]}
         </Link>
 
@@ -131,7 +131,7 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-drawer"
             onClick={() => setMenuOpen(true)}
-            className={`rounded p-2 text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}
+            className={`inline-flex size-11 items-center justify-center rounded text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}
           >
             <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -142,10 +142,10 @@ export default function Header() {
 
       {menuOpen && (
         <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label={t.nav.mainAria}
-          className="fixed inset-0 z-50 flex h-dvh flex-col overflow-y-auto bg-white p-6 lg:hidden">
+          className="fixed inset-0 z-50 flex h-dvh flex-col overflow-y-auto overscroll-contain bg-white p-6 lg:hidden">
           <div className="mb-6 flex items-center justify-between">
             <span className="font-bold text-navy">{siteInfo.name[locale]}</span>
-            <button type="button" aria-label={t.nav.closeMenu} onClick={() => setMenuOpen(false)} className={`rounded p-2 text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}>
+            <button type="button" aria-label={t.nav.closeMenu} onClick={() => setMenuOpen(false)} className={`inline-flex size-11 items-center justify-center rounded text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}>
               <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>

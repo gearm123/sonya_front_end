@@ -8,7 +8,7 @@ import { googleMapsHref, telHref, wazeHref } from './links'
 const navKey = (id: string) =>
   (id === 'book-meeting' ? 'bookMeeting' : id) as 'home' | 'about' | 'certificates' | 'services' | 'guides' | 'faq' | 'contact' | 'bookMeeting'
 
-const a = 'rounded-sm underline-offset-2 transition-colors duration-150 hover:text-gold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold'
+const a = 'max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center rounded-sm underline-offset-2 transition-colors duration-150 hover:text-gold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold'
 
 export default function Footer() {
   const { t, locale, format } = useLanguage()

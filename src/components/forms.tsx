@@ -12,7 +12,7 @@ const ErrorsContext = createContext<Errors>({})
 const PHONE_PATTERN = '[0-9+\\-\\s()]{7,}'
 
 const controlCls =
-  'w-full rounded-lg border border-navy/20 bg-white px-4 py-2.5 text-ink focus-visible:outline-2 focus-visible:outline-gold aria-[invalid=true]:border-red-600'
+  'min-h-11 w-full rounded-lg border border-navy/20 bg-white px-4 py-2.5 text-ink focus-visible:outline-2 focus-visible:outline-gold aria-[invalid=true]:border-red-600'
 
 interface FieldProps {
   name: string
@@ -76,7 +76,7 @@ export function CheckGroup({
       <legend className="mb-2 font-medium text-navy">{legend}</legend>
       <div className="flex flex-wrap gap-x-5 gap-y-2">
         {options.map((o) => (
-          <label key={o.value} className="flex items-center gap-2">
+          <label key={o.value} className="flex min-h-11 items-center gap-2">
             <input
               type={type}
               name={name}
@@ -171,7 +171,7 @@ export function NetlifyForm({ name, children }: { name: string; children: ReactN
         {children}
 
         <div>
-          <label className="flex items-start gap-2">
+          <label className="flex min-h-11 items-start gap-2">
             <input
               type="checkbox"
               name="consent"
@@ -179,7 +179,7 @@ export function NetlifyForm({ name, children }: { name: string; children: ReactN
               required
               aria-invalid={errors.consent ? true : undefined}
               aria-describedby={errors.consent ? `${name}-consent-error` : undefined}
-              className="mt-1 size-4 accent-navy"
+              className="mt-1 size-5 accent-navy"
             />
             <span>
               {f.consentPre}
