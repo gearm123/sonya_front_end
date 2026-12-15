@@ -4,7 +4,8 @@ import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
 import { SUPPORTED_LOCALES } from '../i18n/locales'
 import type { Locale } from '../i18n/types'
-import { matchRouteId, pathFor } from '../routes'
+import { absoluteUrl, baseNodes, breadcrumbNode, faqNode, serviceNode } from '../seo/schema'
+import { matchRouteId, pathFor, type RouteId } from '../routes'
 
 const OG_LOCALES: Record<Locale, string> = { he: 'he_IL', en: 'en_US', ru: 'ru_RU' }
 
@@ -18,14 +19,27 @@ const absolute = (path: string) => `${siteInfo.domain}${path}`
  * so title, description, canonical, hreflang, Open Graph and Twitter tags are
  * included in the prerendered HTML.
  */
+export interface Crumb {
+  routeId: RouteId
+  /** Defaults to the navigation label of the route. */
+  name?: string
+}
+
 export default function Seo({
   title,
   description,
   noindex = false,
+  crumbs,
+  faqs,
+  service,
 }: {
   title: string
   description?: string
   noindex?: boolean
+  /** Breadcrumb trail after Home (the last item is the current page). */
+  crumbs?: Crumb[]
+  faqs?: { q: string; a: string }[]
+  service?: { name: string; description: string; type: string }
 }) {
   const { locale, t } = useLanguage()
   const { pathname } = useLocation()
@@ -33,6 +47,32 @@ export default function Seo({
   const routeId = matchRouteId(pathname, locale)
   const indexable = !noindex && routeId !== null && routeId !== 'notFound'
   const url = routeId ? absolute(pathFor(routeId, locale)) : undefined
+
+  const defaultName: Partial<Record<RouteId, string>> = {
+    about: t.nav.about,
+    certificates: t.nav.certificates,
+    services: t.nav.services,
+    faq: t.nav.faq,
+    contact: t.nav.contact,
+    'book-meeting': t.nav.bookMeeting,
+    accessibility: t.footer.accessibility,
+    privacy: t.footer.privacy,
+  }
+  const extra: Record<string, unknown>[] = []
+  if (crumbs?.length) {
+    extra.push(
+      breadcrumbNode([
+        { name: t.nav.home, url: absoluteUrl(pathFor('home', locale)) },
+        ...crumbs.map((c) => ({
+          name: c.name ?? defaultName[c.routeId] ?? title,
+          url: absoluteUrl(pathFor(c.routeId, locale)),
+        })),
+      ]),
+    )
+  }
+  if (service && url) extra.push(serviceNode(locale, { ...service, url }))
+  if (faqs?.length) extra.push(faqNode(faqs))
+  const jsonLd = indexable ? { '@context': 'https://schema.org', '@graph': [...baseNodes(locale, OG_IMAGE), ...extra] } : null
 
   return (
     <Head>
@@ -64,6 +104,7 @@ export default function Seo({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={desc} />
       <meta name="twitter:image" content={OG_IMAGE} />
+      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </Head>
   )
 }

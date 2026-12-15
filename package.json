@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite-react-ssg build",
+    "build": "tsc -b && vite-react-ssg build && node scripts/generate-sitemap.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

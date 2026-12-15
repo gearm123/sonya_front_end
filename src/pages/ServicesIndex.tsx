@@ -10,7 +10,7 @@ export default function ServicesIndex() {
   const s = t.servicesIndex
   return (
     <>
-      <Seo title={s.metaTitle} description={s.metaDescription} />
+      <Seo title={s.metaTitle} description={s.metaDescription} crumbs={[{ routeId: 'services' }]} />
       <section className="bg-offwhite py-12 md:py-16">
         <Container>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-navy md:text-4xl">{s.h1}</h1>

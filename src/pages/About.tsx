@@ -14,7 +14,7 @@ export default function About() {
 
   return (
     <>
-      <Seo title={p.metaTitle} description={p.metaDescription} />
+      <Seo title={p.metaTitle} description={p.metaDescription} crumbs={[{ routeId: 'about' }]} />
       <PageHeader h1={p.h1} />
 
       <section className="bg-white py-16">

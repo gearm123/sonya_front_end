@@ -12,7 +12,7 @@ export default function FaqPage() {
   const p = FAQ_PAGE[locale]
   return (
     <>
-      <Seo title={p.metaTitle} description={p.metaDescription} />
+      <Seo title={p.metaTitle} description={p.metaDescription} faqs={FAQ_GROUPS.flatMap((g) => g.items).map((i) => i.text[locale])} />
       <PageHeader h1={p.h1} intro={p.intro} />
       {FAQ_GROUPS.map((group, i) => (
         <Section key={group.id} title={group.title[locale]} tone={i % 2 === 0 ? 'white' : 'offwhite'}>

@@ -14,7 +14,7 @@ export default function LegalPage({ kind }: { kind: 'accessibility' | 'privacy' 
 
   return (
     <>
-      <Seo title={page.metaTitle} description={page.metaDescription} />
+      <Seo title={page.metaTitle} description={page.metaDescription} crumbs={[{ routeId: kind }]} />
       <PageHeader
         h1={page.h1}
         intro={

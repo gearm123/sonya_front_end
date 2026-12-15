@@ -21,7 +21,7 @@ export default function BookMeeting() {
 
   return (
     <>
-      <Seo title={p.metaTitle} description={p.metaDescription} />
+      <Seo title={p.metaTitle} description={p.metaDescription} crumbs={[{ routeId: 'book-meeting' }]} />
       <PageHeader h1={p.h1} intro={p.intro} />
 
       <Section title={p.h1} tone="white">

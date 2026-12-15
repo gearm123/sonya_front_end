@@ -5,6 +5,60 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Old WordPress URLs. These sit before the 404 rules and use force = true because
+# "/" exists as a real file.
+[[redirects]]
+  from = "/"
+  query = { page_id = "73" }
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/"
+  query = { page_id = "512" }
+  to = "/certificates/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/"
+  query = { page_id = "68" }
+  to = "/services/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/"
+  query = { page_id = "128" }
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wp-content/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wp-admin/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wp-login.php"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/xmlrpc.php"
+  to = "/"
+  status = 301
+  force = true
+
 # Unknown URLs: serve the prerendered 404 page of the matching language.
 # Netlify only applies these when no real file matches.
 [[redirects]]

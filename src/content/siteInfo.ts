@@ -23,11 +23,31 @@ export const siteInfo = {
     ru: 'ул. ха-Илан 22, Северная промзона, Ор-Акива, 1-й этаж',
   } satisfies L10n,
 
+  streetAddress: {
+    he: "רח' האילן 22, פארק תעשיה צפוני",
+    en: "22 Ha'ilan St., Northern Industrial Park",
+    ru: 'ул. ха-Илан 22, Северная промзона',
+  } satisfies L10n,
+
+  person: {
+    name: {
+      he: 'סוניה בלקינד אטיאס',
+      en: 'Sonia Balkind Attias',
+      ru: 'Соня Балкинд Аттиас',
+    } satisfies L10n,
+    jobTitle: {
+      he: 'רואת חשבון (CPA)',
+      en: 'Certified Public Accountant (CPA)',
+      ru: 'Бухгалтер-аудитор (CPA)',
+    } satisfies L10n,
+  },
+
   domain: 'https://balkind-cpa.net',
 
   // TODO(real-data): confirm real opening hours
   openingHours: {
     days: 'Sun–Thu',
+    dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
     from: '09:00',
     to: '17:00',
   },

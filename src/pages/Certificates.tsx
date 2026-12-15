@@ -24,7 +24,7 @@ export default function Certificates() {
 
   return (
     <>
-      <Seo title={p.metaTitle} description={p.metaDescription} />
+      <Seo title={p.metaTitle} description={p.metaDescription} crumbs={[{ routeId: 'certificates' }]} />
       <PageHeader h1={p.h1} intro={p.intro} />
       <Section title={p.h1} tone="white">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

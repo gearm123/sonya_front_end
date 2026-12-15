@@ -36,7 +36,7 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title={p.metaTitle} description={p.metaDescription} />
+      <Seo title={p.metaTitle} description={p.metaDescription} crumbs={[{ routeId: 'contact' }]} />
       <PageHeader h1={p.h1} intro={p.intro} />
 
       <Section title={t.footer.contactTitle}>

@@ -35,7 +35,11 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
 
   return (
     <>
-      <Seo title={content.metaTitle} description={content.metaDescription} />
+      <Seo title={content.metaTitle} description={content.metaDescription}
+        crumbs={[{ routeId: 'services' }, { routeId: `service-${slug}`, name: service.text[locale].title }]}
+        faqs={content.faqs}
+        service={{ name: service.text[locale].title, description: service.text[locale].short, type: service.text[locale].title }}
+      />
 
       <section className="bg-offwhite py-10 md:py-14">
         <Container>

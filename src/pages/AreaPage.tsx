@@ -16,7 +16,7 @@ export default function AreaPage({ slug }: { slug: AreaSlug }) {
 
   return (
     <>
-      <Seo title={c.metaTitle} description={c.metaDescription} />
+      <Seo title={c.metaTitle} description={c.metaDescription} crumbs={[{ routeId: `area-${slug}`, name: c.h1 }]} faqs={c.faqs.map((f) => ({ q: f.q, a: f.a }))} />
       <PageHeader h1={c.h1} intro={c.intro} />
 
       <Section title={format(t.areaPage.servicesTitle, { place })}>
