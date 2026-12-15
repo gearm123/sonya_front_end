@@ -30,6 +30,23 @@ const en = {
     toggleSubmenu: 'Show submenu',
     callAria: 'Call 052-7563656',
   },
+  servicePage: {
+    breadcrumbAria: 'Breadcrumb',
+    why: 'Why it matters',
+    whoFor: "Who it's for",
+    included: "What's included",
+    how: 'How we work',
+    faq: 'Frequently asked questions',
+    related: 'Related services',
+  },
+  servicesIndex: {
+    metaTitle: 'Accounting & CPA services in Or Akiva | Sonia Balkind Attias, CPA',
+    metaDescription:
+      'Bookkeeping, payroll, tax refunds, annual reports, audit and business consulting in Or Akiva. Personal service in Hebrew and Russian.',
+    h1: 'Accounting & CPA services in Or Akiva',
+    intro:
+      'From day-to-day bookkeeping to annual reports, audit and business consulting, here is what we can do for your business or your family. Choose a service to read more, or book a meeting and we will find the right fit together.',
+  },
   footer: {
     description: 'Accounting, tax and business advisory in Or Akiva.',
     contactTitle: 'Contact',
@@ -161,6 +178,23 @@ const he: TranslationTree = {
     toggleSubmenu: 'הצגת תת-תפריט',
     callAria: 'התקשרו 052-7563656',
   },
+  servicePage: {
+    breadcrumbAria: 'פירורי לחם',
+    why: 'למה זה חשוב',
+    whoFor: 'למי זה מתאים',
+    included: 'מה כלול בשירות',
+    how: 'איך עובדים',
+    faq: 'שאלות נפוצות',
+    related: 'שירותים נוספים',
+  },
+  servicesIndex: {
+    metaTitle: 'שירותי ראיית חשבון באור עקיבא | סוניה בלקינד אטיאס',
+    metaDescription:
+      'הנהלת חשבונות, חשבות שכר, החזרי מס, דוחות שנתיים, ביקורת וייעוץ עסקי באור עקיבא. שירות אישי בעברית וברוסית.',
+    h1: 'שירותי ראיית חשבון באור עקיבא',
+    intro:
+      'מהנהלת חשבונות שוטפת ועד דוחות שנתיים, ביקורת וייעוץ עסקי: כאן תמצאו מה אפשר לעשות עבור העסק או המשפחה שלכם. בחרו שירות כדי לקרוא עוד, או קבעו פגישה ונמצא יחד את הפתרון המתאים.',
+  },
   footer: {
     description: 'הנהלת חשבונות, מיסים וייעוץ עסקי באור עקיבא.',
     contactTitle: 'יצירת קשר',
@@ -286,6 +320,23 @@ const ruPatch = {
     closeMenu: 'Закрыть меню',
     toggleSubmenu: 'Показать подменю',
     callAria: 'Позвонить 052-7563656',
+  },
+  servicePage: {
+    breadcrumbAria: 'Навигационная цепочка',
+    why: 'Почему это важно',
+    whoFor: 'Для кого эта услуга',
+    included: 'Что входит',
+    how: 'Как мы работаем',
+    faq: 'Частые вопросы',
+    related: 'Другие услуги',
+  },
+  servicesIndex: {
+    metaTitle: 'Бухгалтерские услуги в Ор-Акиве | Соня Балкинд Аттиас, CPA',
+    metaDescription:
+      'Бухгалтерия, зарплата, возврат налогов, годовые отчёты, аудит и бизнес-консультации в Ор-Акиве. Личное обслуживание на русском и иврите.',
+    h1: 'Бухгалтерские услуги в Ор-Акиве',
+    intro:
+      'От ежедневной бухгалтерии до годовых отчётов, аудита и бизнес-консультаций: здесь вы найдёте то, чем мы можем помочь вашему бизнесу и семье. Выберите услугу, чтобы узнать подробнее, или запишитесь на встречу — вместе подберём подходящее решение.',
   },
   footer: {
     description: 'Бухгалтерия, налоги и бизнес-консультации в Ор-Акиве.',

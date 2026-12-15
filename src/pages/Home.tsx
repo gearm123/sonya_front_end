@@ -1,8 +1,9 @@
 import { ArrowRight, Phone } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import { Container, LinkButton, Section, cardCls } from '../components/ui'
-import { ServiceIcon, TRUST_ICONS, WHY_ICONS } from '../components/Icons'
+import CtaBand from '../components/CtaBand'
+import ServiceCard from '../components/ServiceCard'
+import { TRUST_ICONS, WHY_ICONS } from '../components/Icons'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { telHref, whatsappHref } from '../components/links'
 import { SERVICES } from '../content/services'
@@ -75,18 +76,9 @@ export default function Home() {
       {/* Services */}
       <Section title={h.services.title} subtitle={h.services.subtitle} tone="offwhite">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((svc) => {
-            const { title, short } = svc.text[locale]
-            return (
-              <li key={svc.slug}>
-                <Link to={pathFor(`service-${svc.slug}`, locale)} className={`${cardCls} block h-full`}>
-                  <ServiceIcon name={svc.icon} className="mb-4 text-gold" />
-                  <h3 className="mb-2 text-lg font-bold text-navy">{title}</h3>
-                  <p className="text-sm text-ink/80">{short}</p>
-                </Link>
-              </li>
-            )
-          })}
+          {SERVICES.map((svc) => (
+            <li key={svc.slug}><ServiceCard service={svc} /></li>
+          ))}
         </ul>
         <div className="mt-8">
           <LinkButton to={pathFor('services', locale)} variant="outline">
@@ -137,19 +129,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      {/* Closing CTA */}
-      <section className="border-t-4 border-gold bg-navy py-16 text-center text-offwhite">
-        <Container>
-          <h2 className="text-2xl font-bold md:text-3xl">{h.cta.title}</h2>
-          <p className="mx-auto mt-3 max-w-xl text-offwhite/80">{h.cta.text}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <LinkButton to={book} variant="gold">{h.cta.book}</LinkButton>
-            <LinkButton href={wa} external variant="outlineLight">
-              <WhatsAppIcon size={18} /> {h.cta.whatsapp}
-            </LinkButton>
-          </div>
-        </Container>
-      </section>
+      <CtaBand />
     </>
   )
 }

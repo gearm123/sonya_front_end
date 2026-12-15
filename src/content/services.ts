@@ -146,3 +146,5 @@ export const SERVICES = [
 ] as const satisfies readonly Service[]
 
 export type ServiceSlug = (typeof SERVICES)[number]['slug']
+
+export type { ServiceFaq } from './services/types'

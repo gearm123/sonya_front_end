@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { SERVICES, type ServiceSlug } from './content/services'
+import ServicesIndex from './pages/ServicesIndex'
 import ServicePage from './pages/ServicePage'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -10,7 +11,7 @@ export const ROUTE_COMPONENTS: Record<RouteId, ComponentType> = {
   home: Home,
   about: () => <PlaceholderPage navKey="about" />,
   certificates: () => <PlaceholderPage navKey="certificates" />,
-  services: () => <PlaceholderPage navKey="services" />,
+  services: ServicesIndex,
   faq: () => <PlaceholderPage navKey="faq" />,
   contact: () => <PlaceholderPage navKey="contact" />,
   'book-meeting': () => <PlaceholderPage navKey="bookMeeting" />,
