@@ -40,8 +40,7 @@ export default function Home() {
               <span className="mb-2 block text-base font-medium text-gold-dark">{h.hero.kicker}</span>{' '}
               {h.hero.title}
             </h1>
-            <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
-            <p className="mt-3 max-w-xl text-lg text-ink/80 md:mt-5">{h.hero.subtitle}</p>
+            <p className="mt-3 max-w-xl text-lg text-ink/80">{h.hero.subtitle}</p>
             {/* Below md the fixed bottom contact bar already offers these actions. */}
             <div className="mt-8 hidden gap-3 md:flex md:flex-row md:flex-wrap">
               <LinkButton to={book} variant="gold">{h.hero.book}</LinkButton>
@@ -59,7 +58,7 @@ export default function Home() {
             aria-label={h.hero.portraitAlt}
             className="mx-auto hidden md:flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-white shadow-xl ring-1 ring-gold/40"
           >
-            <Logo variant="mark" className="h-auto w-[60%]" />
+            <Logo variant="full" className="h-auto w-[80%]" />
           </div>
         </Container>
       </section>

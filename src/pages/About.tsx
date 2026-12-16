@@ -26,7 +26,7 @@ export default function About() {
             aria-label={p.portraitAlt}
             className="mx-auto flex aspect-[4/5] w-full max-w-xs items-center justify-center rounded-2xl bg-white shadow-xl ring-1 ring-gold/40"
           >
-            <Logo variant="mark" className="h-auto w-[60%]" />
+            <Logo variant="full" className="h-auto w-[80%]" />
           </div>
           <div>
             <h2 className="text-2xl font-bold text-navy">{p.bioTitle}</h2>
