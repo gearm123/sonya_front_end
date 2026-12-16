@@ -8,13 +8,14 @@ import sharp from 'sharp'
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url))
 mkdirSync(root('public/photos'), { recursive: true })
 
-for (const width of [600, 1200]) {
-  // 4:3 crop that leaves out the printed paper on the right, warmed very slightly.
+for (const width of [800, 1600]) {
+  // 4:3 crop of the 6000x4000 source that leaves out the printed paper on the right, warmed very slightly.
   const photo = sharp(root('brand/hero-photo-original.jpg'))
-    .extract({ left: 0, top: 120, width: 1590, height: 1192 })
+    .extract({ left: 0, top: 360, width: 4770, height: 3576 })
     .resize(width)
     .linear([1.01, 0.995, 0.97], [0, 0, 0])
-  await photo.clone().avif({ quality: 55 }).toFile(root(`public/photos/hero-${width}.avif`))
-  await photo.clone().webp({ quality: 78 }).toFile(root(`public/photos/hero-${width}.webp`))
+    .sharpen({ sigma: 0.6 })
+  await photo.clone().avif({ quality: 68 }).toFile(root(`public/photos/office-${width}.avif`))
+  await photo.clone().webp({ quality: 86 }).toFile(root(`public/photos/office-${width}.webp`))
 }
-console.log('Generated hero photo files')
+console.log('Generated office photo files')
