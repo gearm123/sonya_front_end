@@ -94,6 +94,7 @@ const en = {
       book: 'Book a meeting',
       call: 'Call',
       whatsapp: 'WhatsApp',
+      portraitAlt: 'Portrait placeholder',
       photoAlt: 'Accounting office in Or Akiva',
     },
     trust: {
@@ -250,6 +251,7 @@ const he: TranslationTree = {
       book: 'קביעת פגישה',
       call: 'התקשרו',
       whatsapp: 'וואטסאפ',
+      portraitAlt: 'מקום לתמונה',
       photoAlt: 'משרד רואת חשבון באור עקיבא',
     },
     trust: {
@@ -401,6 +403,7 @@ const ruPatch = {
       book: 'Записаться на встречу',
       call: 'Позвонить',
       whatsapp: 'WhatsApp',
+      portraitAlt: 'Место для фотографии',
       photoAlt: 'Бухгалтерский офис в Ор-Акиве',
     },
     trust: {

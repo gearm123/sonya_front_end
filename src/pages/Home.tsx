@@ -1,5 +1,6 @@
 import { ArrowRight, FileText, Mail, Phone } from 'lucide-react'
-import HeroPhoto from '../components/HeroPhoto'
+import FramedPhoto from '../components/FramedPhoto'
+import Logo from '../components/Logo'
 import Seo from '../components/Seo'
 import { Container, LinkButton, Section } from '../components/ui'
 import CtaBand from '../components/CtaBand'
@@ -31,7 +32,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="bg-offwhite py-6 md:py-20">
-        <Container className="grid items-center gap-8 md:grid-cols-[1.25fr_1fr] md:gap-10">
+        <Container className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="mb-3 text-sm text-ink/70">{h.hero.eyebrow}</p>
             <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">
@@ -50,12 +51,14 @@ export default function Home() {
               </LinkButton>
             </div>
           </div>
-          {/*
-            Photo: "Desk with calculator, notebook, pencil, and plant" by Cht Gsml, Unsplash License (free for commercial use).
-            https://unsplash.com/photos/desk-with-calculator-notebook-pencil-and-plant-QfQW294I8sQ
-            TODO(real-data): can be replaced by a photo of Sonia or her office
-          */}
-          <HeroPhoto alt={h.hero.photoAlt} />
+          {/* TODO(real-data): replace with her photo. When it arrives, show it on mobile as a small round avatar (~72px) next to the H1; the card below is desktop-only (hidden below md). */}
+          <div
+            role="img"
+            aria-label={h.hero.portraitAlt}
+            className="mx-auto hidden md:flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-white shadow-xl ring-1 ring-gold/40"
+          >
+            <Logo variant="full" className="h-auto w-[80%]" />
+          </div>
         </Container>
       </section>
 
@@ -109,23 +112,31 @@ export default function Home() {
 
       {/* Paperless service */}
       <section className="bg-white py-16 md:py-20">
-        <Container className="flex flex-col items-start gap-6 md:flex-row md:gap-8">
-          <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-offwhite text-navy" aria-hidden="true">
-            <FileText size={40} />
-            <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-white">
-              <WhatsAppIcon size={18} />
+        <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+          {/*
+            Photo: "Desk with calculator, notebook, pencil, and plant" by Cht Gsml, Unsplash License (free for commercial use).
+            https://unsplash.com/photos/desk-with-calculator-notebook-pencil-and-plant-QfQW294I8sQ
+            TODO(real-data): can be replaced by a photo of Sonia or her office
+          */}
+          <FramedPhoto alt={h.hero.photoAlt} />
+          <div className="flex flex-col items-start gap-6">
+            <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-offwhite text-navy" aria-hidden="true">
+              <FileText size={40} />
+              <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-white">
+                <WhatsAppIcon size={18} />
+              </span>
             </span>
-          </span>
-          <div>
-            <h2 className="text-2xl font-bold text-navy md:text-3xl">{paperless.title}</h2>
-            <p className="mt-3 max-w-2xl text-lg text-ink/80">{paperless.bandText}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <LinkButton href={wa} external variant="gold">
-                <WhatsAppIcon size={18} /> {paperless.whatsapp}
-              </LinkButton>
-              <LinkButton href={`mailto:${siteInfo.email}`} variant="outline">
-                <Mail size={18} aria-hidden="true" /> {paperless.email}
-              </LinkButton>
+            <div>
+              <h2 className="text-2xl font-bold text-navy md:text-3xl">{paperless.title}</h2>
+              <p className="mt-3 max-w-2xl text-lg text-ink/80">{paperless.bandText}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <LinkButton href={wa} external variant="gold">
+                  <WhatsAppIcon size={18} /> {paperless.whatsapp}
+                </LinkButton>
+                <LinkButton href={`mailto:${siteInfo.email}`} variant="outline">
+                  <Mail size={18} aria-hidden="true" /> {paperless.email}
+                </LinkButton>
+              </div>
             </div>
           </div>
         </Container>

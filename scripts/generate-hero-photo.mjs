@@ -1,4 +1,4 @@
-// One-off generator for the Home hero photo, from brand/hero-photo-original.jpg
+// One-off generator for the Home office photo (paperless section), from brand/hero-photo-original.jpg
 // (source, author and license are recorded in src/pages/Home.tsx).
 // Run: node scripts/generate-hero-photo.mjs
 import { mkdirSync } from 'node:fs'
