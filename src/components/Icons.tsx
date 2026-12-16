@@ -1,6 +1,6 @@
 import {
-  Award, BadgeCheck, BookOpen, Briefcase, ClipboardCheck, Eye, FileText, Handshake,
-  Languages, Layers, MessageCircle, PhoneCall, Receipt, ShieldCheck, Users,
+  Award, BadgeCheck, BookOpen, Briefcase, ClipboardCheck, FileText, Handshake,
+  Languages,  Receipt, ShieldCheck, Users,
   type LucideIcon,
 } from 'lucide-react'
 import type { ServiceIconName } from '../content/services'
@@ -15,4 +15,3 @@ export function ServiceIcon({ name, className }: { name: ServiceIconName; classN
 }
 
 export const TRUST_ICONS: LucideIcon[] = [BadgeCheck, Award, Languages, Handshake]
-export const WHY_ICONS: LucideIcon[] = [PhoneCall, MessageCircle, Layers, Eye]

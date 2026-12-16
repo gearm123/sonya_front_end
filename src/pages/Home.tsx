@@ -7,7 +7,7 @@ import CtaBand from '../components/CtaBand'
 import FaqAccordion from '../components/FaqAccordion'
 import { toAccordionFaqs } from '../components/faqUtils'
 import ServiceCard from '../components/ServiceCard'
-import { TRUST_ICONS, WHY_ICONS } from '../components/Icons'
+import { TRUST_ICONS } from '../components/Icons'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { telHref, whatsappHref } from '../components/links'
 import { HOME_AREA_ORDER } from '../content/areas'
@@ -98,18 +98,15 @@ export default function Home() {
       </Section>
 
       {/* Why */}
-      <Section title={h.why.title}>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {h.why.items.map((item, i) => {
-            const Icon = WHY_ICONS[i]
-            return (
-              <li key={i} className={cardCls}>
-                <Icon className="mb-4 text-gold" aria-hidden="true" />
-                <h3 className="mb-2 font-bold text-navy">{item.title}</h3>
-                <p className="text-sm text-ink/80">{item.text}</p>
-              </li>
-            )
-          })}
+      <Section title={h.why.title} tone="navy">
+        <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
+          {h.why.items.map((item, i) => (
+            <li key={i}>
+              <span className="mb-4 block h-0.5 w-12 bg-gold" aria-hidden="true" />
+              <h3 className="mb-2 text-lg font-bold text-white">{item.title}</h3>
+              <p className="text-white/80">{item.text}</p>
+            </li>
+          ))}
         </ul>
       </Section>
 

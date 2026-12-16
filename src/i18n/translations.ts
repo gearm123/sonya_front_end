@@ -112,12 +112,11 @@ const en = {
       more: 'Learn more',
     },
     why: {
-      title: 'Why choose Sonia',
+      title: 'Why choose us',
       items: [
-        { title: 'Personally available', text: 'You talk directly to your accountant, not to a call center.' },
-        { title: 'Speaks your language', text: 'Service in Hebrew or Russian, whichever is more comfortable for you.' },
-        { title: 'Full service under one roof', text: 'Bookkeeping, payroll, tax and reports handled together.' },
-        { title: 'Clear, transparent pricing', text: 'We talk about fees openly at the first meeting, before you commit to anything.' },
+        { title: 'Personal attention', text: 'You talk directly to your accountant, not to a call center. Every question gets a quick, clear answer.' },
+        { title: 'Saving you money', text: 'Sound tax planning, every deductible expense and tax credit put to use, and ongoing follow-up so you don’t pay more than you should.' },
+        { title: 'Peace of mind', text: 'We track the deadlines and filings for you, so you can focus on your business and your family.' },
       ],
     },
     how: {
@@ -269,12 +268,11 @@ const he: TranslationTree = {
       more: 'לפרטים נוספים',
     },
     why: {
-      title: 'למה לבחור בסוניה',
+      title: 'למה לבחור בנו',
       items: [
-        { title: 'זמינות אישית', text: 'מדברים ישירות עם רואת החשבון שלכם, בלי מוקד טלפוני באמצע.' },
-        { title: 'רואת חשבון דוברת רוסית ועברית', text: 'שירות בעברית או ברוסית, איך שנוח לכם.' },
-        { title: 'שירות מלא תחת קורת גג אחת', text: 'הנהלת חשבונות, שכר, מיסים ודוחות מטופלים יחד.' },
-        { title: 'שיחה ברורה ושקופה על מחיר', text: 'מדברים על שכר הטרחה בפתיחות כבר בפגישה הראשונה, לפני כל התחייבות.' },
+        { title: 'יחס אישי', text: 'אתם מדברים ישירות עם רואה החשבון שלכם, לא עם מוקד. כל שאלה מקבלת מענה מהיר וברור.' },
+        { title: 'חוסכים לכם כסף', text: 'תכנון מס נכון, ניצול כל ההוצאות המוכרות והזיכויים, ומעקב שוטף כדי שלא תשלמו יותר מדי.' },
+        { title: 'שקט נפשי', text: 'אנחנו עוקבים אחרי המועדים והדיווחים בשבילכם, כדי שתוכלו להתרכז בעסק ובמשפחה.' },
       ],
     },
     how: {
@@ -421,12 +419,11 @@ const ruPatch = {
       more: 'Подробнее',
     },
     why: {
-      title: 'Почему выбирают Соню',
+      title: 'Почему выбирают нас',
       items: [
-        { title: 'Личная доступность', text: 'Вы общаетесь напрямую со своим бухгалтером, а не с колл-центром.' },
-        { title: 'Русскоязычный бухгалтер', text: 'Обслуживание на русском или иврите — как вам удобнее.' },
-        { title: 'Полный сервис в одном месте', text: 'Бухгалтерия, зарплата, налоги и отчёты — всё вместе.' },
-        { title: 'Понятный разговор о стоимости', text: 'О цене мы говорим открыто уже на первой встрече, до любых обязательств.' },
+        { title: 'Личный подход', text: 'Вы общаетесь напрямую со своим бухгалтером, а не с колл-центром. На каждый вопрос — быстрый и понятный ответ.' },
+        { title: 'Экономим ваши деньги', text: 'Грамотное налоговое планирование, учёт всех признаваемых расходов и налоговых льгот и постоянный контроль, чтобы вы не переплачивали.' },
+        { title: 'Спокойствие', text: 'Мы следим за сроками и отчётностью за вас, чтобы вы могли сосредоточиться на бизнесе и семье.' },
       ],
     },
     how: {

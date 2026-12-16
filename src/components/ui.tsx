@@ -13,13 +13,13 @@ export function Section({
 }: {
   title: string
   subtitle?: string
-  tone?: 'white' | 'offwhite'
+  tone?: 'white' | 'offwhite' | 'navy'
   children: ReactNode
 }) {
   return (
-    <section className={`py-16 md:py-20 ${tone === 'white' ? 'bg-white' : 'bg-offwhite'}`}>
+    <section className={`py-16 md:py-20 ${{ white: 'bg-white', offwhite: 'bg-offwhite', navy: 'bg-navy' }[tone]}`}>
       <Container>
-        <h2 className="text-2xl font-bold text-navy md:text-3xl">{title}</h2>
+        <h2 className={`text-2xl font-bold md:text-3xl ${tone === 'navy' ? 'text-white' : 'text-navy'}`}>{title}</h2>
         <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />
         {subtitle && <p className="mt-4 max-w-2xl text-ink/80">{subtitle}</p>}
         <div className="mt-10">{children}</div>
