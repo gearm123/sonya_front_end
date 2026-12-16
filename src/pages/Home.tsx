@@ -123,7 +123,7 @@ export default function Home() {
           </span>
           <div>
             <h2 className="text-2xl font-bold text-navy md:text-3xl">{paperless.title}</h2>
-            <p className="mt-3 max-w-2xl text-lg text-ink/80">{paperless.message}</p>
+            <p className="mt-3 max-w-2xl text-lg text-ink/80">{paperless.bandText}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <LinkButton href={wa} external variant="gold">
                 <WhatsAppIcon size={18} /> {paperless.whatsapp}
