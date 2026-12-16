@@ -17,6 +17,7 @@ export interface PagesText {
     licenseTitle: string
     licenseText: string // {license}
     certificatesLink: string
+    qualificationsTitle: string
     portraitAlt: string
   }
   certificates: {
@@ -115,6 +116,7 @@ export const PAGES: Record<Locale, PagesText> = {
       licenseTitle: 'רואת חשבון מוסמכת',
       licenseText: 'רישיון מס׳ {license}',
       certificatesLink: 'לתעודות ולרישיונות',
+      qualificationsTitle: 'השכלה וניסיון מקצועי',
       portraitAlt: 'מקום לתמונה',
     },
     certificates: {
@@ -123,7 +125,7 @@ export const PAGES: Record<Locale, PagesText> = {
       h1: 'תעודות ורישיונות',
       intro: 'כאן יופיעו התעודות והרישיונות המקצועיים של סוניה.',
       placeholderNote: 'מקום לסריקת התעודה',
-      items: ['תעודת רואה חשבון מוסמך', 'רישיון לעסוק בראיית חשבון', 'תעודת השכלה'],
+      items: ['רואת חשבון מוסמכת', 'תעודת בודקת שכר', 'בוגרת קורס דירקטורים'],
     },
     contact: {
       metaTitle: 'יצירת קשר | סוניה בלקינד אטיאס, רואת חשבון באור עקיבא',
@@ -257,6 +259,7 @@ export const PAGES: Record<Locale, PagesText> = {
       licenseTitle: 'Licensed CPA',
       licenseText: 'License no. {license}',
       certificatesLink: 'View certificates and licenses',
+      qualificationsTitle: 'Qualifications & experience',
       portraitAlt: 'Portrait placeholder',
     },
     certificates: {
@@ -265,7 +268,7 @@ export const PAGES: Record<Locale, PagesText> = {
       h1: 'Certificates and licenses',
       intro: 'Sonia’s professional certificates and licenses will appear here.',
       placeholderNote: 'Space for the scanned certificate',
-      items: ['Certified Public Accountant certificate', 'License to practice accounting', 'Education certificate'],
+      items: ['Certified Public Accountant', 'Payroll auditor certificate', 'Directors course graduate'],
     },
     contact: {
       metaTitle: 'Contact | Sonia Balkind Atias, CPA in Or Akiva',
@@ -399,6 +402,7 @@ export const PAGES: Record<Locale, PagesText> = {
       licenseTitle: 'Лицензированный CPA',
       licenseText: 'Лицензия № {license}',
       certificatesLink: 'Сертификаты и лицензии',
+      qualificationsTitle: 'Квалификация и опыт',
       portraitAlt: 'Место для фотографии',
     },
     certificates: {
@@ -407,7 +411,7 @@ export const PAGES: Record<Locale, PagesText> = {
       h1: 'Сертификаты и лицензии',
       intro: 'Здесь будут размещены профессиональные сертификаты и лицензии Сони.',
       placeholderNote: 'Место для скана документа',
-      items: ['Диплом бухгалтера-аудитора', 'Лицензия на ведение аудиторской практики', 'Документ об образовании'],
+      items: ['Бухгалтер-аудитор (CPA)', 'Удостоверение аудитора по заработной плате', 'Выпускница курса директоров'],
     },
     contact: {
       metaTitle: 'Контакты | Соня Балкинд Атиас, бухгалтер в Ор-Акиве',

@@ -65,6 +65,22 @@ export const siteInfo = {
     ru: 'Это временный текст о Соне. Он будет заменён настоящей биографией.',
   } satisfies L10n,
 
+  // TODO(real-data): confirm whether the nonprofit and municipality names may be shown
+  credentials: [
+    {
+      he: 'בעלת תעודת בודקת שכר',
+      en: 'Holds a payroll auditor certificate',
+      ru: 'Имеет удостоверение аудитора по заработной плате',
+    },
+    { he: 'בוגרת קורס דירקטורים', en: 'Graduate of a directors course', ru: 'Выпускница курса директоров' },
+    {
+      he: 'מכהנת כחברת ועד מנהל בעמותות',
+      en: 'Serves on the executive board of non-profit organizations',
+      ru: 'Входит в правление некоммерческих организаций',
+    },
+    { he: 'חברה בוועדת ערר', en: 'Member of an appeals committee', ru: 'Член апелляционной комиссии' },
+  ] satisfies L10n[],
+
   // TODO(real-data): keep empty until real testimonials are provided; never invent them
   testimonials: [] as { author: string; text: L10n }[],
 }

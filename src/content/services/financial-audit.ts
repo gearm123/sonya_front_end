@@ -7,7 +7,7 @@ export const financialAudit: ServicePageContent = {
       'ביקורת דוחות כספיים לחברות ולעמותות בהתאם לתקני הביקורת המקובלים בישראל. רואת חשבון באור עקיבא, בעברית וברוסית.',
     h1: 'ביקורת דוחות כספיים',
     intro:
-      'ביקורת דוחות כספיים נותנת לבעלי העסק, לבנקים ולגורמים נוספים ביטחון שהדוחות משקפים נאמנה את מצב הארגון. המשרד מבצע ביקורת דוחות כספיים לחברות, לעמותות ולארגונים נוספים, בהתאם לתקני הביקורת המקובלים בישראל. העבודה נעשית בצורה מסודרת וברורה, עם תקשורת פתוחה לאורך כל התהליך.',
+      'ביקורת דוחות כספיים נותנת לבעלי העסק, לבנקים ולגורמים נוספים ביטחון שהדוחות משקפים נאמנה את מצב הארגון. המשרד מבצע ביקורת דוחות כספיים לחברות, לעמותות ולארגונים נוספים, בהתאם לתקני הביקורת המקובלים בישראל. העבודה נעשית בצורה מסודרת וברורה, עם תקשורת פתוחה לאורך כל התהליך. סוניה מכהנת כחברת ועד מנהל בעמותות, ניסיון שמעניק לה היכרות מבפנים עם אופן הניהול של עמותות.',
     whyMatters:
       'דוח מבוקר מעניק אמינות מול כל מי שנשען על הדוחות שלכם: בנק, משקיע, שותף או גוף שמממן עמותה. הביקורת גם עוזרת לגלות טעויות ושגיאות רישום לפני שהן הופכות לבעיה גדולה. לעיתים קרובות היא מביאה איתה תובנות על הסדר הפנימי בארגון ועל נקודות שכדאי לחזק. עבור ההנהלה, זה כלי שנותן שקט נפשי ותמונה אמינה של המצב.',
     whoFor: [
@@ -50,7 +50,7 @@ export const financialAudit: ServicePageContent = {
       'Audit of financial statements for companies and non-profits in line with accepted auditing standards in Israel. CPA in Or Akiva, in Hebrew and Russian.',
     h1: 'Financial Statement Audit',
     intro:
-      'An audit of financial statements gives business owners, banks and other parties confidence that the statements fairly reflect the state of the organization. We audit financial statements for companies, non-profits and other organizations, in line with accepted auditing standards in Israel. The work is done in an orderly, clear way, with open communication throughout.',
+      'An audit of financial statements gives business owners, banks and other parties confidence that the statements fairly reflect the state of the organization. We audit financial statements for companies, non-profits and other organizations, in line with accepted auditing standards in Israel. The work is done in an orderly, clear way, with open communication throughout. Sonia also serves on the executive board of non-profit organizations, which gives her an inside view of how non-profits are managed.',
     whyMatters:
       'An audited report adds credibility with everyone who relies on your statements: a bank, an investor, a partner or the body that funds a non-profit. The audit also helps uncover mistakes and recording errors before they grow into a bigger problem. It often brings insights about internal order in the organization and areas worth strengthening. For management, it is a tool that provides peace of mind and a reliable picture of where things stand.',
     whoFor: [
@@ -93,7 +93,7 @@ export const financialAudit: ServicePageContent = {
       'Аудит финансовой отчётности компаний и некоммерческих организаций по принятым в Израиле стандартам аудита. Бухгалтер-аудитор в Ор-Акиве, на русском и иврите.',
     h1: 'Аудит финансовой отчётности',
     intro:
-      'Аудит финансовой отчётности даёт владельцам бизнеса, банкам и другим сторонам уверенность в том, что отчёты достоверно отражают положение организации. Мы проводим аудит отчётности компаний, некоммерческих организаций и других структур в соответствии с принятыми в Израиле стандартами аудита. Работаем чётко и открыто, на связи на всех этапах.',
+      'Аудит финансовой отчётности даёт владельцам бизнеса, банкам и другим сторонам уверенность в том, что отчёты достоверно отражают положение организации. Мы проводим аудит отчётности компаний, некоммерческих организаций и других структур в соответствии с принятыми в Израиле стандартами аудита. Работаем чётко и открыто, на связи на всех этапах. Соня также входит в правление некоммерческих организаций и поэтому знает изнутри, как управляются амутот.',
     whyMatters:
       'Аудированный отчёт придаёт достоверность в глазах всех, кто опирается на вашу отчётность: банка, инвестора, партнёра или организации, финансирующей амуту. Аудит помогает вовремя обнаружить ошибки в учёте, пока они не выросли в серьёзную проблему. Часто он даёт и полезные наблюдения о порядке внутри организации и о том, что стоит укрепить. Для руководства это способ получить уверенность и надёжную картину происходящего.',
     whoFor: [

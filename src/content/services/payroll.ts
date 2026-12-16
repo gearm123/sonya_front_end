@@ -7,7 +7,7 @@ export const payroll: ServicePageContent = {
       'הכנת תלושי שכר, דיווחים לביטוח לאומי ולמס הכנסה וליווי מעסיקים באור עקיבא ובסביבה. שירות בעברית וברוסית.',
     h1: 'חשבות שכר ומשכורות לעסקים',
     intro:
-      'שכר מדויק ובזמן הוא עניין של אמון בין מעסיק לעובדים, וגם של עמידה בחובות מול הרשויות. המשרד מטפל בחשבות שכר לעסקים קטנים ובינוניים: הכנת תלושי שכר, דיווחים לביטוח לאומי ולמס הכנסה וליווי המעסיק בכל שאלה בנושא עובדים. השירות ניתן בעברית וברוסית, כך שגם העובדים שלכם יכולים לקבל תשובות בשפה שנוחה להם.',
+      'שכר מדויק ובזמן הוא עניין של אמון בין מעסיק לעובדים, וגם של עמידה בחובות מול הרשויות. המשרד מטפל בחשבות שכר לעסקים קטנים ובינוניים: הכנת תלושי שכר, דיווחים לביטוח לאומי ולמס הכנסה וליווי המעסיק בכל שאלה בנושא עובדים. השירות ניתן בעברית וברוסית, כך שגם העובדים שלכם יכולים לקבל תשובות בשפה שנוחה להם. סוניה בעלת תעודת בודקת שכר, כך שהתלושים נבדקים ביסודיות ובהתאם לדין.',
     whyMatters:
       'טעות בתלוש שכר עלולה להפוך במהירות לחוסר אמון, לתלונות ולדרישות תשלום רטרואקטיביות. חישוב נכון של ניכויים, הפרשות לפנסיה וזכויות כמו חופשה והבראה מגן עליכם כמעסיקים, ומעניק לעובדים ודאות. דיווח מסודר לרשויות מונע ריבית וקנסות שנצברים בשקט. וכשהשכר מטופל על ידי גורם מקצועי, אתם יכולים להתרכז בניהול העסק ובעובדים שלכם.',
     whoFor: [
@@ -51,7 +51,7 @@ export const payroll: ServicePageContent = {
       'Payslips, National Insurance and income tax reporting and employer support in Or Akiva and the surrounding area. Service in Hebrew and Russian.',
     h1: 'Payroll Services for Businesses',
     intro:
-      'Accurate, on-time pay builds trust between an employer and the staff, and keeps you compliant with the authorities. We handle payroll for small and mid-sized businesses: preparing payslips, reporting to National Insurance and the Tax Authority, and guiding employers through any question about employees. Service is available in Hebrew and Russian, so your employees can get answers in the language they are most comfortable with.',
+      'Accurate, on-time pay builds trust between an employer and the staff, and keeps you compliant with the authorities. We handle payroll for small and mid-sized businesses: preparing payslips, reporting to National Insurance and the Tax Authority, and guiding employers through any question about employees. Service is available in Hebrew and Russian, so your employees can get answers in the language they are most comfortable with. Sonia holds a payroll auditor certificate, so payslips are checked thoroughly and in line with the law.',
     whyMatters:
       'A mistake on a payslip can quickly turn into lost trust, complaints and retroactive payment claims. Calculating deductions, pension contributions and rights such as vacation and recuperation pay correctly protects you as an employer and gives employees certainty. Orderly reporting to the authorities prevents interest and penalties that build up quietly. And when payroll is handled by a professional, you can focus on running the business and looking after your people.',
     whoFor: [
@@ -95,7 +95,7 @@ export const payroll: ServicePageContent = {
       'Расчётные листки, отчётность в Битуах Леуми и налоговое управление, консультации для работодателей в Ор-Акиве и окрестностях. На русском и иврите.',
     h1: 'Расчёт зарплаты для бизнеса',
     intro:
-      'Точная и своевременная зарплата — это доверие сотрудников и спокойствие работодателя перед государством. Мы ведём расчёт зарплаты для малого и среднего бизнеса: готовим расчётные листки, подаём отчёты в Битуах Леуми и налоговое управление и отвечаем на любые вопросы, связанные с работниками. Работаем на русском и иврите, поэтому и ваши сотрудники могут задать вопросы на удобном им языке.',
+      'Точная и своевременная зарплата — это доверие сотрудников и спокойствие работодателя перед государством. Мы ведём расчёт зарплаты для малого и среднего бизнеса: готовим расчётные листки, подаём отчёты в Битуах Леуми и налоговое управление и отвечаем на любые вопросы, связанные с работниками. Работаем на русском и иврите, поэтому и ваши сотрудники могут задать вопросы на удобном им языке. У Сони есть удостоверение аудитора по заработной плате, поэтому расчётные листки проверяются тщательно и в соответствии с законом.',
     whyMatters:
       'Ошибка в расчётном листке быстро превращается в недоверие, жалобы и требования доплатить задним числом. Правильный расчёт удержаний, отчислений в пенсионный фонд и таких прав, как отпуск и дмей hавраа, защищает вас как работодателя и даёт сотрудникам уверенность. Своевременная отчётность перед государством позволяет избежать процентов и штрафов, которые копятся незаметно. А когда зарплатой занимается специалист, вы можете сосредоточиться на бизнесе и людях.',
     whoFor: [

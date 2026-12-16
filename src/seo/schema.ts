@@ -1,4 +1,5 @@
 import { AREAS } from '../content/areas'
+import { PAGES } from '../content/pages'
 import { siteInfo } from '../content/siteInfo'
 import type { Locale } from '../i18n/types'
 import { pathFor } from '../routes'
@@ -53,6 +54,8 @@ export function baseNodes(locale: Locale, image: string): Json[] {
       name: siteInfo.person.name[locale],
       jobTitle: siteInfo.person.jobTitle[locale],
       worksFor: { '@id': BUSINESS_ID },
+      // CPA, payroll auditor and directors course, named as on the Certificates page.
+      hasCredential: PAGES[locale].certificates.items.map((name) => ({ '@type': 'EducationalOccupationalCredential', name })),
     },
     {
       '@type': 'WebSite',

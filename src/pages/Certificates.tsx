@@ -16,7 +16,7 @@ interface Certificate {
 
 // TODO(real-data): replace with her scanned certificates (set image + alt for each).
 // Captions come from PAGES[locale].certificates.items, in the same order.
-const CERTIFICATES: Certificate[] = [{ id: 'cpa' }, { id: 'license' }, { id: 'education' }]
+const CERTIFICATES: Certificate[] = [{ id: 'cpa' }, { id: 'payroll-auditor' }, { id: 'directors-course' }]
 
 export default function Certificates() {
   const { locale } = useLanguage()

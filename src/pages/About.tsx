@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Check } from 'lucide-react'
 import Logo from '../components/Logo'
 import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
@@ -33,6 +33,17 @@ export default function About() {
             <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />
             {/* TODO(real-data): the bio text comes from siteInfo.bio (stub) */}
             <p className="mt-5 text-lg text-ink/80">{siteInfo.bio[locale]}</p>
+
+            <h2 className="mt-10 text-2xl font-bold text-navy">{p.qualificationsTitle}</h2>
+            <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />
+            <ul className="mt-5 space-y-3 text-lg text-ink/80">
+              {siteInfo.credentials.map((c) => (
+                <li key={c.en} className="flex items-start gap-3">
+                  <Check className="mt-1.5 shrink-0 text-gold" size={18} aria-hidden="true" />
+                  {c[locale]}
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-8 flex items-start gap-4 rounded-xl border border-gold/50 bg-offwhite p-5">
               <BadgeCheck className="shrink-0 text-gold" size={32} aria-hidden="true" />
