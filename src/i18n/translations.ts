@@ -86,9 +86,11 @@ const en = {
     metaDescription:
       'Sonia Balkind Atias, CPA in Or Akiva: bookkeeping, payroll, tax refunds and annual reports. Personal service in Hebrew and Russian.',
     hero: {
-      title: 'Certified Public Accountant in Or Akiva — personal service in Hebrew and Russian',
+      eyebrow: 'Personal service · Fast response · Ongoing support',
+      kicker: 'CPA in Or Akiva',
+      title: 'Your numbers in safe hands',
       subtitle:
-        'An accounting practice for small businesses, the self-employed and families: bookkeeping, payroll, tax refunds and annual reports, with one accountant who knows your file.',
+        'Bookkeeping, annual reports, tax refunds and ongoing support for the self-employed, businesses and companies. Personal attention, high availability and full transparency at every step.',
       book: 'Book a meeting',
       call: 'Call',
       whatsapp: 'WhatsApp',
@@ -241,9 +243,11 @@ const he: TranslationTree = {
     metaDescription:
       'סוניה בלקינד אטיאס, רואת חשבון באור עקיבא: הנהלת חשבונות, חשבות שכר, החזרי מס ודוח שנתי. שירות אישי בעברית וברוסית.',
     hero: {
-      title: 'רואת חשבון באור עקיבא — שירות אישי בעברית וברוסית',
+      eyebrow: 'שירות אישי · מענה מהיר · ליווי שוטף',
+      kicker: 'רואת חשבון באור עקיבא',
+      title: 'המספרים שלכם בידיים בטוחות',
       subtitle:
-        'משרד רואת חשבון לעסקים קטנים, לעצמאים ולמשפחות: הנהלת חשבונות, חשבות שכר, החזרי מס ודוחות שנתיים, עם רואת חשבון אחת שמכירה את התיק שלכם.',
+        'הנהלת חשבונות, דוחות שנתיים, החזרי מס וליווי שוטף לעצמאים, לעסקים ולחברות. יחס אישי, זמינות גבוהה ושקיפות מלאה בכל שלב.',
       book: 'קביעת פגישה',
       call: 'התקשרו',
       whatsapp: 'וואטסאפ',
@@ -391,9 +395,11 @@ const ruPatch = {
     metaDescription:
       'Соня Балкинд Атиас, бухгалтер-аудитор (CPA) в Ор-Акиве: бухгалтерия, зарплата, возврат налогов и годовой отчёт. Личное обслуживание на иврите и русском.',
     hero: {
-      title: 'Бухгалтер-аудитор (CPA) в Ор-Акиве — личное обслуживание на иврите и русском',
+      eyebrow: 'Личное обслуживание · Быстрый ответ · Постоянное сопровождение',
+      kicker: 'Бухгалтер-аудитор в Ор-Акиве',
+      title: 'Ваши цифры в надёжных руках',
       subtitle:
-        'Бухгалтерская практика для малого бизнеса, самозанятых и семей: бухгалтерия, зарплата, возврат налогов и годовые отчёты. Один бухгалтер, который знает ваше дело.',
+        'Бухгалтерия, годовые отчёты, возврат налогов и постоянное сопровождение для самозанятых, бизнесов и компаний. Личный подход, высокая доступность и полная прозрачность на каждом этапе.',
       book: 'Записаться на встречу',
       call: 'Позвонить',
       whatsapp: 'WhatsApp',

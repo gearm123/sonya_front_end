@@ -33,7 +33,11 @@ export default function Home() {
       <section className="bg-offwhite py-6 md:py-20">
         <Container className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">{h.hero.title}</h1>
+            <p className="mb-3 text-sm text-ink/70">{h.hero.eyebrow}</p>
+            <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">
+              <span className="mb-2 block text-base font-medium text-gold-dark">{h.hero.kicker}</span>{' '}
+              {h.hero.title}
+            </h1>
             <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
             <p className="mt-3 max-w-xl text-lg text-ink/80 md:mt-5">{h.hero.subtitle}</p>
             {/* Below md the fixed bottom contact bar already offers these actions. */}
