@@ -5,22 +5,35 @@ export function Container({ children, className = '' }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-[1200px] px-4 md:px-6 ${className}`}>{children}</div>
 }
 
+/** Small label above a section heading. */
+export function Pill({ children, onNavy = false }: { children: ReactNode; onNavy?: boolean }) {
+  return (
+    <p className={`mb-3 inline-block rounded-full px-3 py-1 text-[13px] font-medium uppercase tracking-wide ${onNavy ? 'bg-gold/15 text-gold' : 'bg-gold/12 text-gold-dark'}`}>
+      {children}
+    </p>
+  )
+}
+
 export function Section({
+  label,
   title,
   subtitle,
   tone = 'white',
   children,
 }: {
+  /** Pill above the heading; it replaces the gold underline. */
+  label?: string
   title: string
   subtitle?: string
   tone?: 'white' | 'offwhite' | 'navy'
   children: ReactNode
 }) {
   return (
-    <section className={`py-16 md:py-20 ${{ white: 'bg-white', offwhite: 'bg-offwhite', navy: 'bg-navy' }[tone]}`}>
+    <section className={`py-16 md:py-24 ${{ white: 'bg-white', offwhite: 'bg-offwhite', navy: 'bg-navy' }[tone]}`}>
       <Container>
+        {label && <div><Pill>{label}</Pill></div>}
         <h2 className={`font-bold ${tone === 'navy' ? 'text-3xl text-white md:text-4xl' : 'text-2xl text-navy md:text-3xl'}`}>{title}</h2>
-        {tone !== 'navy' && <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />}
+        {tone !== 'navy' && !label && <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />}
         {subtitle && <p className="mt-4 max-w-2xl text-ink/80">{subtitle}</p>}
         <div className={tone === 'navy' ? 'mt-14' : 'mt-10'}>{children}</div>
       </Container>
@@ -59,4 +72,4 @@ export function LinkButton({
 }
 
 export const cardCls =
-  'rounded-xl border border-navy/10 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg'
+  'rounded-2xl border border-navy/10 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg'

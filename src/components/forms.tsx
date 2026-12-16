@@ -142,7 +142,7 @@ export function NetlifyForm({ name, children }: { name: string; children: ReactN
 
   if (status === 'success') {
     return (
-      <div role="status" className="rounded-xl border border-gold/50 bg-white p-6">
+      <div role="status" className="rounded-2xl border border-gold/50 bg-white p-6">
         <p className="text-lg font-bold text-navy">{f.successTitle}</p>
         <p className="mt-1 text-ink/80">{f.successText}</p>
       </div>

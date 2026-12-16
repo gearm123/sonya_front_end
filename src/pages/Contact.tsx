@@ -59,7 +59,7 @@ export default function Contact() {
           </li>
         </ul>
 
-        <div className="mt-8 overflow-hidden rounded-xl border border-navy/10">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-navy/10">
           <iframe title={p.mapTitle} src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-80 w-full border-0" />
         </div>
         <div className="mt-4">

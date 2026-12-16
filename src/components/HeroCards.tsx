@@ -27,7 +27,7 @@ function animateCards(root: HTMLElement) {
 function Card({ position, children }: { position: string; children: ReactNode }) {
   return (
     <div data-card className={`absolute ${position}`}>
-      <div className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-navy shadow-[0_8px_24px_rgba(1,35,80,0.16)]">
+      <div className="rounded-2xl bg-white px-3.5 py-2.5 text-sm font-medium text-navy shadow-[0_8px_24px_rgba(1,35,80,0.16)]">
         {children}
       </div>
     </div>

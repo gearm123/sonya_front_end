@@ -62,7 +62,7 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
 
       <section className="bg-white py-12">
         <Container className="max-w-3xl">
-          <nav aria-label={ui.toc} className="mb-10 rounded-xl border border-navy/10 bg-offwhite p-5">
+          <nav aria-label={ui.toc} className="mb-10 rounded-2xl border border-navy/10 bg-offwhite p-5">
             <p className="mb-2 font-bold text-navy">{ui.toc}</p>
             <ol className="list-decimal space-y-1 ps-5">
               {c.sections.map((s, i) => (
@@ -86,7 +86,7 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
             ))}
           </div>
 
-          <div className="mt-12 rounded-xl border border-gold/60 bg-offwhite p-6">
+          <div className="mt-12 rounded-2xl border border-gold/60 bg-offwhite p-6">
             <h2 className="mb-2 text-xl font-bold text-navy">{ui.relatedTitle}</h2>
             <p className="mb-4 text-ink/80">{ui.relatedText}</p>
             <ul className="space-y-2">

@@ -30,7 +30,7 @@ export default function Certificates() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CERTIFICATES.map((cert, i) => (
             <li key={cert.id}>
-              <figure className="rounded-xl border border-navy/10 bg-white p-4 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+              <figure className="rounded-2xl border border-navy/10 bg-white p-4 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                 {cert.image ? (
                   <img src={cert.image} alt={cert.alt?.[locale] ?? p.items[i]} loading="lazy" className="aspect-[3/4] w-full rounded-md object-contain" />
                 ) : (

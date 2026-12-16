@@ -38,7 +38,7 @@ export default function BookMeeting() {
             <Field idPrefix={id} name="notes" as="textarea" label={p.notes} optionalLabel={f.optional} />
           </NetlifyForm>
 
-          <aside className="h-fit rounded-xl border border-navy/10 bg-offwhite p-6">
+          <aside className="h-fit rounded-2xl border border-navy/10 bg-offwhite p-6">
             <h3 className="mb-2 text-lg font-bold text-navy">{p.fasterTitle}</h3>
             <p className="mb-5 text-ink/80">{p.fasterText}</p>
             <div className="flex flex-col gap-3">

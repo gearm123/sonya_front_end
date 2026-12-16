@@ -68,7 +68,7 @@ export default function Footer() {
           <div className="border-t border-white/10">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 gap-y-5 px-4 py-6 text-sm leading-snug lg:grid-cols-[1.1fr_1.3fr_1.3fr_1fr] lg:py-7">
             <div className="col-span-2 lg:col-span-1">
-              <div className="mb-3 w-40 rounded-xl bg-white p-3">
+              <div className="mb-3 w-40 rounded-2xl bg-white p-3">
                 <Logo variant="full" className="h-auto w-full" />
               </div>
               <p className="mb-1 text-lg font-bold">{siteInfo.name[locale]}</p>

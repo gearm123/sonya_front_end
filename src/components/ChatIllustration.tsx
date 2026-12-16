@@ -29,7 +29,7 @@ function animateChat(root: HTMLElement) {
   return [...pops, ...[...root.querySelectorAll('[data-float]')].map((el, i) => drift(el, 6000, i * 700))]
 }
 
-const card = 'rounded-xl bg-white shadow-[0_8px_24px_rgba(1,35,80,0.16)]'
+const card = 'rounded-2xl bg-white shadow-[0_8px_24px_rgba(1,35,80,0.16)]'
 
 /**
  * Looping "send your documents" chat. The markup is the final state, so it is complete in the

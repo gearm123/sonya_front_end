@@ -3,7 +3,7 @@ import ChatIllustration from '../components/ChatIllustration'
 import Logo from '../components/Logo'
 import HeroCards from '../components/HeroCards'
 import Seo from '../components/Seo'
-import { Container, LinkButton, Section } from '../components/ui'
+import { Container, LinkButton, Pill, Section } from '../components/ui'
 import CtaBand from '../components/CtaBand'
 import FaqAccordion from '../components/FaqAccordion'
 import { toAccordionFaqs } from '../components/faqUtils'
@@ -13,6 +13,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon'
 import { telHref, whatsappHref } from '../components/links'
 import { FAQ_GROUPS, FAQ_PAGE, HOME_FAQ_IDS } from '../content/faq'
 import { SERVICES } from '../content/services'
+import { LABELS } from '../content/labels'
 import { PAPERLESS } from '../content/paperless'
 import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
@@ -23,6 +24,7 @@ const previewFaqs = HOME_FAQ_IDS.map((id) => FAQ_GROUPS.flatMap((g) => g.items).
 export default function Home() {
   const { t, locale, format } = useLanguage()
   const h = t.home
+  const labels = LABELS[locale]
   const paperless = PAPERLESS[locale]
   const book = pathFor('book-meeting', locale)
   const wa = whatsappHref(t.whatsapp.message)
@@ -32,7 +34,9 @@ export default function Home() {
       <Seo title={h.metaTitle} description={h.metaDescription} />
 
       {/* Hero */}
-      <section className="bg-offwhite py-6 md:py-20">
+      <section className="relative isolate overflow-hidden bg-offwhite py-6 md:py-24">
+        {/* Faint grid, fading out toward the edges. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(1_35_80/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(1_35_80/0.04)_1px,transparent_1px)] bg-size-[40px_40px] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
         <Container className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="mb-3 text-sm text-ink/70">{h.hero.eyebrow}</p>
@@ -54,6 +58,8 @@ export default function Home() {
           </div>
           {/* TODO(real-data): replace with her photo. When it arrives, show it on mobile as a small round avatar (~72px) next to the H1; the card below is desktop-only (hidden below md). */}
           <div className="relative mx-auto hidden w-full max-w-xs md:block">
+            {/* Soft gold and navy glow behind the logo card. */}
+            <span aria-hidden="true" className="pointer-events-none absolute -inset-32 -z-10 bg-[radial-gradient(circle_closest-side_at_42%_42%,rgb(195_146_46/0.18),transparent),radial-gradient(circle_closest-side_at_60%_60%,rgb(1_35_80/0.10),transparent)]" />
             <div
               role="img"
               aria-label={h.hero.portraitAlt}
@@ -67,7 +73,7 @@ export default function Home() {
       </section>
 
       {/* Trust strip */}
-      <section className="border-y border-navy/10 bg-white py-8" aria-label={h.trust.aria}>
+      <section className="border-y border-navy/10 bg-white py-8 md:py-10" aria-label={h.trust.aria}>
         <Container>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {h.trust.items.map((item, i) => {
@@ -88,7 +94,7 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <Section title={h.services.title} subtitle={h.services.subtitle} tone="offwhite">
+      <Section label={labels.services} title={h.services.title} subtitle={h.services.subtitle} tone="offwhite">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((svc) => (
             <li key={svc.slug}><ServiceCard service={svc} /></li>
@@ -115,7 +121,7 @@ export default function Home() {
       </Section>
 
       {/* Paperless service */}
-      <section className="bg-white py-16 md:py-20">
+      <section className="bg-white py-16 md:py-24">
         <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <ChatIllustration />
           <div className="flex flex-col items-start gap-6">
@@ -126,6 +132,7 @@ export default function Home() {
               </span>
             </span>
             <div>
+              <Pill>{labels.paperless}</Pill>
               <h2 className="text-2xl font-bold text-navy md:text-3xl">{paperless.title}</h2>
               <p className="mt-3 max-w-2xl text-lg text-ink/80">{paperless.bandText}</p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -142,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* FAQ preview */}
-      <Section title={FAQ_PAGE[locale].previewTitle} tone="offwhite">
+      <Section label={labels.faq} title={FAQ_PAGE[locale].previewTitle} tone="offwhite">
         <FaqAccordion faqs={toAccordionFaqs(previewFaqs, locale, t)} />
         <div className="mt-8">
           <LinkButton to={pathFor('faq', locale)} variant="outline">
@@ -151,7 +158,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <CtaBand />
+      <CtaBand label={labels.cta} />
     </>
   )
 }

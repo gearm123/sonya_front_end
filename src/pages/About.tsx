@@ -45,7 +45,7 @@ export default function About() {
               ))}
             </ul>
 
-            <div className="mt-8 flex items-start gap-4 rounded-xl border border-gold/50 bg-offwhite p-5">
+            <div className="mt-8 flex items-start gap-4 rounded-2xl border border-gold/50 bg-offwhite p-5">
               <BadgeCheck className="shrink-0 text-gold" size={32} aria-hidden="true" />
               <div>
                 <p className="font-bold text-navy">{p.licenseTitle}</p>
