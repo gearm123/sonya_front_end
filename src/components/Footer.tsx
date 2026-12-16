@@ -1,5 +1,5 @@
 import { ChevronDown, Mail, Phone } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { siteInfo } from '../content/siteInfo'
@@ -24,6 +24,9 @@ export default function Footer() {
   const { openingHours: h } = siteInfo
   const [open, setOpen] = useState(false)
   const panelId = useId()
+  // The first render must match the prerendered HTML, so the current year is applied after it.
+  const [year, setYear] = useState(__BUILD_YEAR__)
+  useEffect(() => setYear(new Date().getFullYear()), [])
 
   return (
     <footer className="bg-navy text-offwhite">
@@ -120,7 +123,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 text-xs text-offwhite/70">
-          <span>{format(t.footer.rights, { year: new Date().getFullYear() })}</span>
+          <span>{format(t.footer.rights, { year })}</span>
           <div className="flex gap-4">
             <Link className={a} to={pathFor('accessibility', locale)}>{t.footer.accessibility}</Link>
             <Link className={a} to={pathFor('privacy', locale)}>{t.footer.privacy}</Link>
