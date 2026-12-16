@@ -93,8 +93,36 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* Paperless service */}
+      <section className="bg-offwhite py-16 md:py-24">
+        <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+          <ChatIllustration />
+          <div className="flex flex-col items-start gap-6">
+            <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-white text-navy" aria-hidden="true">
+              <FileText size={40} />
+              <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-offwhite">
+                <WhatsAppIcon size={18} />
+              </span>
+            </span>
+            <div>
+              <Pill>{labels.paperless}</Pill>
+              <h2 className="text-2xl font-bold text-navy md:text-3xl">{paperless.title}</h2>
+              <p className="mt-3 max-w-2xl text-lg text-ink/80">{paperless.bandText}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <LinkButton href={wa} external variant="gold">
+                  <WhatsAppIcon size={18} /> {paperless.whatsapp}
+                </LinkButton>
+                <LinkButton href={`mailto:${siteInfo.email}`} variant="outline">
+                  <Mail size={18} aria-hidden="true" /> {paperless.email}
+                </LinkButton>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* Services */}
-      <Section label={labels.services} title={h.services.title} subtitle={h.services.subtitle} tone="offwhite">
+      <Section label={labels.services} title={h.services.title} subtitle={h.services.subtitle} tone="white">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((svc) => (
             <li key={svc.slug}><ServiceCard service={svc} /></li>
@@ -119,34 +147,6 @@ export default function Home() {
           ))}
         </ul>
       </Section>
-
-      {/* Paperless service */}
-      <section className="bg-white py-16 md:py-24">
-        <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <ChatIllustration />
-          <div className="flex flex-col items-start gap-6">
-            <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-offwhite text-navy" aria-hidden="true">
-              <FileText size={40} />
-              <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-white">
-                <WhatsAppIcon size={18} />
-              </span>
-            </span>
-            <div>
-              <Pill>{labels.paperless}</Pill>
-              <h2 className="text-2xl font-bold text-navy md:text-3xl">{paperless.title}</h2>
-              <p className="mt-3 max-w-2xl text-lg text-ink/80">{paperless.bandText}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <LinkButton href={wa} external variant="gold">
-                  <WhatsAppIcon size={18} /> {paperless.whatsapp}
-                </LinkButton>
-                <LinkButton href={`mailto:${siteInfo.email}`} variant="outline">
-                  <Mail size={18} aria-hidden="true" /> {paperless.email}
-                </LinkButton>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
 
       {/* FAQ preview */}
       <Section label={labels.faq} title={FAQ_PAGE[locale].previewTitle} tone="offwhite">
