@@ -19,10 +19,10 @@ export function Section({
   return (
     <section className={`py-16 md:py-20 ${{ white: 'bg-white', offwhite: 'bg-offwhite', navy: 'bg-navy' }[tone]}`}>
       <Container>
-        <h2 className={`text-2xl font-bold md:text-3xl ${tone === 'navy' ? 'text-white' : 'text-navy'}`}>{title}</h2>
-        <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />
+        <h2 className={`font-bold ${tone === 'navy' ? 'text-3xl text-white md:text-4xl' : 'text-2xl text-navy md:text-3xl'}`}>{title}</h2>
+        {tone !== 'navy' && <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />}
         {subtitle && <p className="mt-4 max-w-2xl text-ink/80">{subtitle}</p>}
-        <div className="mt-10">{children}</div>
+        <div className={tone === 'navy' ? 'mt-14' : 'mt-10'}>{children}</div>
       </Container>
     </section>
   )

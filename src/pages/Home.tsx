@@ -103,7 +103,7 @@ export default function Home() {
         <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
           {h.why.items.map((item, i) => (
             <li key={i}>
-              <span className="mb-4 block h-0.5 w-12 bg-gold" aria-hidden="true" />
+              <span className="mb-3 block h-[3px] w-11 bg-gold" aria-hidden="true" />
               <h3 className="mb-2 text-lg font-bold text-white">{item.title}</h3>
               <p className="text-white/80">{item.text}</p>
             </li>
