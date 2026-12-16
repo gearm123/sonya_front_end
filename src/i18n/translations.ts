@@ -141,7 +141,7 @@ const en = {
       ],
     },
     cta: {
-      title: 'Book a free introductory meeting',
+      title: 'Book an introductory meeting',
       text: 'Tell us about your business or your situation, and we will take it from there.',
       book: 'Book a meeting',
       whatsapp: 'Message on WhatsApp',
@@ -297,7 +297,7 @@ const he: TranslationTree = {
       ],
     },
     cta: {
-      title: 'קבעו פגישת היכרות ללא עלות',
+      title: 'קבעו פגישת היכרות',
       text: 'ספרו לנו על העסק או על המצב שלכם, ומשם נמשיך יחד.',
       book: 'קביעת פגישה',
       whatsapp: 'שלחו הודעה בוואטסאפ',
@@ -448,7 +448,7 @@ const ruPatch = {
       ],
     },
     cta: {
-      title: 'Запишитесь на бесплатную встречу-знакомство',
+      title: 'Запишитесь на встречу-знакомство',
       text: 'Расскажите о своём бизнесе или ситуации, а дальше мы всё обсудим вместе.',
       book: 'Записаться на встречу',
       whatsapp: 'Написать в WhatsApp',

@@ -65,7 +65,7 @@ export const siteInfo = {
     ru: 'Это временный текст о Соне. Он будет заменён настоящей биографией.',
   } satisfies L10n,
 
-  // TODO(real-data): confirm whether the nonprofit and municipality names may be shown
+  // TODO(real-data): confirm with the client and the ICPA ethics department before naming any nonprofit
   credentials: [
     {
       he: 'בעלת תעודת בודקת שכר',
@@ -78,7 +78,6 @@ export const siteInfo = {
       en: 'Serves on the executive board of non-profit organizations',
       ru: 'Входит в правление некоммерческих организаций',
     },
-    { he: 'חברה בוועדת ערר', en: 'Member of an appeals committee', ru: 'Член апелляционной комиссии' },
   ] satisfies L10n[],
 
   // TODO(real-data): keep empty until real testimonials are provided; never invent them
