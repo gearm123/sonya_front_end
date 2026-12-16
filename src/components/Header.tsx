@@ -170,7 +170,7 @@ export default function Header() {
         </Link>
 
         <nav aria-label={t.nav.mainAria} className="hidden xl:mx-auto xl:block">
-          <ul className="flex items-center gap-4 min-[1500px]:gap-6">
+          <ul className="flex items-center gap-3 min-[1500px]:gap-6">
             <li><Link className={linkCls('home')} aria-current={aria('home')} to={pathFor('home', locale)}>{t.nav.home}</Link></li>
             <li ref={dropdownRef} className="relative flex items-center">
               <Link className={linkCls('about')} aria-current={aria('about')} to={pathFor('about', locale)}>{t.nav.about}</Link>
@@ -202,10 +202,10 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3 xl:gap-4">
-          <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className={`hidden items-center gap-1.5 whitespace-nowrap rounded px-1 py-1 text-sm font-medium text-navy hover:text-gold-dark min-[1500px]:inline-flex ${fb}`}>
+        <div className="flex items-center gap-3 xl:gap-2 min-[1500px]:gap-4">
+          <a href={telHref(siteInfo.phones.mobile)} dir="ltr" aria-label={siteInfo.phones.mobile} title={siteInfo.phones.mobile} className={`hidden items-center justify-center gap-1.5 whitespace-nowrap rounded text-sm font-medium text-navy hover:text-gold-dark xl:inline-flex xl:max-[1500px]:size-10 min-[1500px]:px-1 min-[1500px]:py-1 ${fb}`}>
             <Phone size={15} aria-hidden="true" />
-            {siteInfo.phones.mobile}
+            <span className="max-[1500px]:hidden">{siteInfo.phones.mobile}</span>
           </a>
           <LangMenu />
           {headerBook}

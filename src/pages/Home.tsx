@@ -1,5 +1,6 @@
 import { ArrowRight, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Logo from '../components/Logo'
 import Seo from '../components/Seo'
 import { Container, LinkButton, Section, cardCls } from '../components/ui'
 import CtaBand from '../components/CtaBand'
@@ -50,9 +51,9 @@ export default function Home() {
           <div
             role="img"
             aria-label={h.hero.portraitAlt}
-            className="mx-auto hidden md:flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-navy shadow-xl ring-1 ring-gold/40"
+            className="mx-auto hidden md:flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-white shadow-xl ring-1 ring-gold/40"
           >
-            <span className="text-7xl font-bold tracking-wide text-gold" dir="ltr">{h.hero.initials}</span>
+            <Logo variant="mark" className="h-auto w-[60%]" />
           </div>
         </Container>
       </section>

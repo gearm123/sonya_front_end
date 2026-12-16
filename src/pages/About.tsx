@@ -1,4 +1,5 @@
 import { ArrowRight, BadgeCheck } from 'lucide-react'
+import Logo from '../components/Logo'
 import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
@@ -9,7 +10,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { pathFor } from '../routes'
 
 export default function About() {
-  const { t, locale, format } = useLanguage()
+  const { locale, format } = useLanguage()
   const p = PAGES[locale].about
 
   return (
@@ -23,9 +24,9 @@ export default function About() {
           <div
             role="img"
             aria-label={p.portraitAlt}
-            className="mx-auto flex aspect-[4/5] w-full max-w-xs items-center justify-center rounded-2xl bg-navy shadow-xl ring-1 ring-gold/40"
+            className="mx-auto flex aspect-[4/5] w-full max-w-xs items-center justify-center rounded-2xl bg-white shadow-xl ring-1 ring-gold/40"
           >
-            <span className="text-7xl font-bold tracking-wide text-gold" dir="ltr">{t.home.hero.initials}</span>
+            <Logo variant="mark" className="h-auto w-[60%]" />
           </div>
           <div>
             <h2 className="text-2xl font-bold text-navy">{p.bioTitle}</h2>
