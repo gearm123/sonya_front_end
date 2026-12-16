@@ -102,7 +102,7 @@ const en = {
         { title: 'Licensed CPA', text: 'License no. {license}' },
         { title: '{years}+ years of experience', text: 'In accounting and tax' },
         { title: 'Hebrew and Russian', text: 'Service in your language' },
-        { title: 'Personal accompaniment', text: 'One accountant who knows your business' },
+        { title: 'Payroll auditor certificate', text: 'Payslips checked thoroughly' },
       ],
     },
     services: {
@@ -258,7 +258,7 @@ const he: TranslationTree = {
         { title: 'רואת חשבון מוסמכת', text: 'רישיון מס׳ {license}' },
         { title: '{years}+ שנות ניסיון', text: 'בהנהלת חשבונות ובמיסוי' },
         { title: 'עברית ורוסית', text: 'שירות בשפה שנוחה לכם' },
-        { title: 'ליווי אישי', text: 'רואת חשבון אחת שמכירה את העסק שלכם' },
+        { title: 'בעלת תעודת בודקת שכר', text: 'התלושים נבדקים ביסודיות' },
       ],
     },
     services: {
@@ -409,7 +409,7 @@ const ruPatch = {
         { title: 'Лицензированный CPA', text: 'Лицензия № {license}' },
         { title: 'Опыт — {years}+ лет', text: 'В бухгалтерии и налогах' },
         { title: 'Иврит и русский', text: 'Обслуживание на удобном вам языке' },
-        { title: 'Личное сопровождение', text: 'Один бухгалтер, который знает ваш бизнес' },
+        { title: 'Сертификат проверяющего по зарплате', text: 'Тщательная проверка расчётных листков' },
       ],
     },
     services: {
