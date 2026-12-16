@@ -8,6 +8,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon'
 import { whatsappHref } from '../components/links'
 import { Container, LinkButton, Section, cardCls } from '../components/ui'
 import { SERVICES, type ServiceSlug } from '../content/services'
+import { PAPERLESS } from '../content/paperless'
 import { SERVICE_CONTENT } from '../content/services/index'
 import { useLanguage } from '../context/LanguageContext'
 import { pathFor } from '../routes'
@@ -63,6 +64,13 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           </div>
         </Container>
       </section>
+
+      {service.slug === 'bookkeeping' && (
+        <Section title={PAPERLESS[locale].bookkeepingTitle}>
+          <p className="mb-6 max-w-3xl text-lg text-ink/80">{PAPERLESS[locale].message}</p>
+          <CheckList items={PAPERLESS[locale].bullets} />
+        </Section>
+      )}
 
       <Section title={sp.why}>
         <p className="max-w-3xl text-lg text-ink/80">{content.whyMatters}</p>

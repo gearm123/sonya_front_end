@@ -7,7 +7,7 @@ export const bookkeeping: ServicePageContent = {
       'הנהלת חשבונות לעסק קטן, לעוסק מורשה ולעוסק פטור באור עקיבא והסביבה. שירות אישי בעברית וברוסית.',
     h1: 'הנהלת חשבונות לעסקים באור עקיבא והסביבה',
     intro:
-      'הנהלת חשבונות מסודרת היא הבסיס לכל עסק: היא מאפשרת לדעת איפה העסק עומד, לעמוד בדיווחים לרשויות ולהימנע מהפתעות בסוף השנה. המשרד מלווה עסקים באור עקיבא ובסביבה ומציע הנהלת חשבונות לעסק קטן, לעוסק מורשה ולעוסק פטור, בשירות אישי בעברית וברוסית. אצלנו מדברים ישירות עם רואת החשבון שמכירה את העסק שלכם.',
+      'הנהלת חשבונות מסודרת היא הבסיס לכל עסק: היא מאפשרת לדעת איפה העסק עומד, לעמוד בדיווחים לרשויות ולהימנע מהפתעות בסוף השנה. המשרד מלווה עסקים באור עקיבא ובסביבה ומציע הנהלת חשבונות לעסק קטן, לעוסק מורשה ולעוסק פטור, בשירות אישי בעברית וברוסית. אצלנו מדברים ישירות עם רואת החשבון שמכירה את העסק שלכם. והשירות ללא ניירת: את המסמכים שולחים בוואטסאפ או במייל.',
     whyMatters:
       'ספרים מסודרים חוסכים כסף וכאב ראש. כשהרישומים מעודכנים לאורך השנה, אפשר לראות בכל רגע כמה העסק באמת מרוויח, לתכנן הוצאות ולא להיות מופתעים מדרישה של רשות המסים. נתונים אמינים גם מקלים על שיחה עם הבנק כשמבקשים אשראי או הלוואה. וכשהכול מתועד כמו שצריך, הדוח השנתי נסגר מהר יותר ובפחות טעויות, והזמן שלכם פנוי לעסק עצמו ולא לניירת.',
     whoFor: [
@@ -51,7 +51,7 @@ export const bookkeeping: ServicePageContent = {
       'Bookkeeping for small businesses, authorized dealers and exempt dealers in Or Akiva and the surrounding area. Personal service in Hebrew and Russian.',
     h1: 'Bookkeeping for Businesses in Or Akiva and the Surrounding Area',
     intro:
-      'Well-kept books are the foundation of any business: they show you where you stand, keep your reporting to the authorities on track and prevent surprises at year-end. We support businesses in Or Akiva and nearby with bookkeeping for small businesses, authorized dealers (osek murshe) and exempt dealers (osek patur), with personal service in Hebrew and Russian. You deal directly with the accountant who knows your business.',
+      'Well-kept books are the foundation of any business: they show you where you stand, keep your reporting to the authorities on track and prevent surprises at year-end. We support businesses in Or Akiva and nearby with bookkeeping for small businesses, authorized dealers (osek murshe) and exempt dealers (osek patur), with personal service in Hebrew and Russian. You deal directly with the accountant who knows your business. The service is paperless: you send your documents by WhatsApp or email.',
     whyMatters:
       'Orderly books save money and headaches. When records are kept up to date through the year, you can see at any moment what the business is really earning, plan expenses and avoid surprises from the Tax Authority. Reliable figures also make a conversation with the bank easier when you ask for credit or a loan. And when everything is properly documented, the annual return closes faster and with fewer errors, leaving your time for the business itself.',
     whoFor: [
@@ -95,7 +95,7 @@ export const bookkeeping: ServicePageContent = {
       'Ведение бухгалтерии для малого бизнеса, осек мурша и осек патур в Ор-Акиве и окрестностях. Личное обслуживание на русском и иврите.',
     h1: 'Бухгалтерия для бизнеса в Ор-Акиве и окрестностях',
     intro:
-      'Порядок в бухгалтерии — основа любого дела: вы видите, как идут ваши дела, вовремя сдаёте отчёты и не получаете неприятных сюрпризов в конце года. Мы ведём бухгалтерию для бизнеса в Израиле: малого предприятия, осек мурша и осек патур. Работаем на русском и иврите, а общаться вы будете напрямую с бухгалтером, который знает ваше дело.',
+      'Порядок в бухгалтерии — основа любого дела: вы видите, как идут ваши дела, вовремя сдаёте отчёты и не получаете неприятных сюрпризов в конце года. Мы ведём бухгалтерию для бизнеса в Израиле: малого предприятия, осек мурша и осек патур. Работаем на русском и иврите, а общаться вы будете напрямую с бухгалтером, который знает ваше дело. Всё без бумажной волокиты: документы можно прислать в WhatsApp или по электронной почте.',
     whyMatters:
       'Порядок в бухгалтерии экономит деньги и нервы. Когда учёт ведётся в течение всего года, вы в любой момент видите, сколько бизнес зарабатывает на самом деле, можете планировать расходы и не удивляетесь требованиям налогового управления. Достоверные цифры помогают и в разговоре с банком, если нужен кредит. А когда всё задокументировано, годовой отчёт готовится быстрее и с меньшим числом ошибок — и у вас остаётся время на сам бизнес.',
     whoFor: [

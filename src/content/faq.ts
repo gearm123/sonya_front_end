@@ -61,6 +61,23 @@ export const FAQ_GROUPS: FaqGroup[] = [
     title: { he: 'העבודה עם סוניה', en: 'Working with Sonia', ru: 'Как проходит работа' },
     items: [
       {
+        id: 'documents',
+        text: {
+          he: {
+            q: 'האם צריך להגיע למשרד עם המסמכים?',
+            a: 'לא. השירות ללא ניירת: שולחים את המסמכים בוואטסאפ או במייל, ואנחנו מטפלים בכל השאר. בלי לאסוף ניירות ובלי להגיע למשרד כדי למסור אותם.',
+          },
+          en: {
+            q: 'Do I need to bring my documents to the office?',
+            a: 'No. The service is paperless: send us your documents by WhatsApp or email and we take care of the rest. No piles of paper to collect and no trips to the office to hand them in.',
+          },
+          ru: {
+            q: 'Нужно ли приезжать в офис с документами?',
+            a: 'Нет. Мы работаем без бумажной волокиты: присылайте документы в WhatsApp или по электронной почте, а всё остальное мы берём на себя. Не нужно собирать бумаги и приезжать в офис, чтобы их передать.',
+          },
+        },
+      },
+      {
         id: 'first-meeting',
         link: 'book-meeting',
         text: {

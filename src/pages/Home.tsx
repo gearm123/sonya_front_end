@@ -1,4 +1,4 @@
-import { ArrowRight, Phone } from 'lucide-react'
+import { ArrowRight, FileText, Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Logo from '../components/Logo'
 import Seo from '../components/Seo'
@@ -13,6 +13,7 @@ import { telHref, whatsappHref } from '../components/links'
 import { HOME_AREA_ORDER } from '../content/areas'
 import { FAQ_GROUPS, FAQ_PAGE, HOME_FAQ_IDS } from '../content/faq'
 import { SERVICES } from '../content/services'
+import { PAPERLESS } from '../content/paperless'
 import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
 import { pathFor } from '../routes'
@@ -22,6 +23,7 @@ const previewFaqs = HOME_FAQ_IDS.map((id) => FAQ_GROUPS.flatMap((g) => g.items).
 export default function Home() {
   const { t, locale, format } = useLanguage()
   const h = t.home
+  const paperless = PAPERLESS[locale]
   const book = pathFor('book-meeting', locale)
   const wa = whatsappHref(t.whatsapp.message)
 
@@ -109,6 +111,30 @@ export default function Home() {
           ))}
         </ul>
       </Section>
+
+      {/* Paperless service */}
+      <section className="bg-white py-12 md:py-14">
+        <Container className="flex flex-col items-start gap-6 md:flex-row md:gap-8">
+          <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-offwhite text-navy" aria-hidden="true">
+            <FileText size={40} />
+            <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-white">
+              <WhatsAppIcon size={18} />
+            </span>
+          </span>
+          <div>
+            <h2 className="text-2xl font-bold text-navy md:text-3xl">{paperless.title}</h2>
+            <p className="mt-3 max-w-2xl text-lg text-ink/80">{paperless.message}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <LinkButton href={wa} external variant="gold">
+                <WhatsAppIcon size={18} /> {paperless.whatsapp}
+              </LinkButton>
+              <LinkButton href={`mailto:${siteInfo.email}`} variant="outline">
+                <Mail size={18} aria-hidden="true" /> {paperless.email}
+              </LinkButton>
+            </div>
+          </div>
+        </Container>
+      </section>
 
       {/* How it works */}
       <Section title={h.how.title} tone="offwhite">
