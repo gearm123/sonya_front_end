@@ -10,9 +10,9 @@
 @import '@fontsource/rubik/cyrillic-700.css';
 
 @theme {
-  --color-navy: #0f2a44;
-  --color-gold: #b8924a;
-  --color-gold-dark: #8a6a2f;
+  --color-navy: #012350;
+  --color-gold: #c3922e;
+  --color-gold-dark: #86600f;
   --color-offwhite: #f7f5f0;
   --color-ink: #1c2430;
   --font-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;

@@ -39,7 +39,7 @@ export const AREAS = [
       },
       en: {
         h1: 'Accountant in Or Akiva',
-        metaTitle: 'Accountant in Or Akiva | Sonia Balkind Attias, CPA',
+        metaTitle: 'Accountant in Or Akiva | Sonia Balkind Atias, CPA',
         metaDescription: 'A CPA office in the Northern Industrial Park in Or Akiva. Bookkeeping, payroll, tax refunds and annual reports, in Hebrew and Russian.',
         intro:
           'Our office is right here in Or Akiva, on the first floor in the Northern Industrial Park. Residents and local business owners can simply come in for a face-to-face meeting without traveling far. If you prefer, you can call, message on WhatsApp or work over video and send documents digitally. Either way, you speak with the accountant herself, in Hebrew or Russian.',
@@ -51,7 +51,7 @@ export const AREAS = [
       },
       ru: {
         h1: 'Бухгалтер в Ор-Акиве',
-        metaTitle: 'Бухгалтер в Ор-Акиве | Соня Балкинд Аттиас, CPA',
+        metaTitle: 'Бухгалтер в Ор-Акиве | Соня Балкинд Атиас, CPA',
         metaDescription: 'Бухгалтерский офис в северной промзоне Ор-Акивы. Бухгалтерия, зарплата, возврат налогов и годовые отчёты на русском и иврите.',
         intro:
           'Наш офис находится прямо в Ор-Акиве — на первом этаже в северной промзоне. Жители города и владельцы бизнеса поблизости могут просто прийти на личную встречу, никуда не уезжая далеко. Если удобнее, можно позвонить, написать в WhatsApp или поговорить по видеосвязи, а документы передавать в электронном виде. В любом случае вы общаетесь с самим бухгалтером — на русском или иврите.',
@@ -82,7 +82,7 @@ export const AREAS = [
       },
       en: {
         h1: 'Accountant in Caesarea',
-        metaTitle: 'Accountant in Caesarea | Sonia Balkind Attias, CPA',
+        metaTitle: 'Accountant in Caesarea | Sonia Balkind Atias, CPA',
         metaDescription: 'An accountant for Caesarea residents and businesses: bookkeeping, tax refunds, annual returns and capital declarations. Office in Or Akiva.',
         intro:
           'Caesarea and Or Akiva are neighbors, and our office in Or Akiva’s Northern Industrial Park is a short drive away. Still, many clients from Caesarea prefer to run everything remotely: a quick phone call, documents sent by WhatsApp or email, and a video meeting when needed. It saves time while keeping a direct line to the accountant who knows your affairs. You are, of course, always welcome at the office too.',
@@ -94,7 +94,7 @@ export const AREAS = [
       },
       ru: {
         h1: 'Бухгалтер в Кейсарии',
-        metaTitle: 'Бухгалтер в Кейсарии | Соня Балкинд Аттиас, CPA',
+        metaTitle: 'Бухгалтер в Кейсарии | Соня Балкинд Атиас, CPA',
         metaDescription: 'Бухгалтер для жителей и бизнеса Кейсарии: бухгалтерия, возврат налогов, годовые отчёты и декларации о капитале. Офис в Ор-Акиве, на русском и иврите.',
         intro:
           'Кейсария и Ор-Акива — соседи, и наш офис в северной промзоне Ор-Акивы находится совсем недалеко. Тем не менее многие клиенты из Кейсарии предпочитают решать всё дистанционно: короткий звонок, документы в WhatsApp или на почту и видеовстреча, когда она нужна. Так экономится время, а связь с бухгалтером, который знает ваши дела, остаётся прямой. Приехать на встречу в офис тоже можно в любой момент.',
@@ -125,7 +125,7 @@ export const AREAS = [
       },
       en: {
         h1: 'Accountant in Pardes Hanna-Karkur',
-        metaTitle: 'Accountant in Pardes Hanna-Karkur | Sonia Balkind Attias, CPA',
+        metaTitle: 'Accountant in Pardes Hanna-Karkur | Sonia Balkind Atias, CPA',
         metaDescription: 'An accountant for Pardes Hanna-Karkur residents: tax refunds, annual returns, payroll and bookkeeping for the self-employed and families. Office in Or Akiva.',
         intro:
           'Residents of Pardes Hanna-Karkur can reach our Or Akiva office with a short drive. We work with many self-employed people and families from the area, handling returns, tax refunds and payroll for employees. If you are short on time, everything can be arranged by phone, on WhatsApp or over video. The first meeting is always a simple introduction with no commitment.',
@@ -137,7 +137,7 @@ export const AREAS = [
       },
       ru: {
         h1: 'Бухгалтер в Пардес-Хане-Карку',
-        metaTitle: 'Бухгалтер в Пардес-Хане-Карку | Соня Балкинд Аттиас, CPA',
+        metaTitle: 'Бухгалтер в Пардес-Хане-Карку | Соня Балкинд Атиас, CPA',
         metaDescription: 'Бухгалтер для жителей Пардес-Ханы-Каркура: возврат налогов, годовые отчёты, зарплата и бухгалтерия для самозанятых и семей. Офис в Ор-Акиве.',
         intro:
           'Жителям Пардес-Ханы-Каркура наш офис в Ор-Акиве доступен в пределах недолгой поездки. Мы много работаем с самозанятыми и семьями из этого района: занимаемся отчётами, возвратом налогов и зарплатой для работников. Если времени на поездку нет, всё можно решить по телефону, в WhatsApp или по видеосвязи. Первая встреча — это всегда простое знакомство без обязательств.',
@@ -168,7 +168,7 @@ export const AREAS = [
       },
       en: {
         h1: 'Accountant in Hadera',
-        metaTitle: 'Accountant in Hadera | Sonia Balkind Attias, CPA',
+        metaTitle: 'Accountant in Hadera | Sonia Balkind Atias, CPA',
         metaDescription: 'A Russian-speaking accountant for businesses and families in Hadera: bookkeeping, payroll, annual returns and tax refunds. Office in Or Akiva.',
         intro:
           'Businesses and residents from Hadera come to us in Or Akiva, and anyone who would rather not travel manages everything remotely. For Hadera clients we mostly handle ongoing bookkeeping, payroll and annual returns, and we also support new businesses. A Russian-speaking accountant is available by phone and WhatsApp, and documents are sent digitally. If you prefer to meet face to face, we can arrange it in advance.',
@@ -180,7 +180,7 @@ export const AREAS = [
       },
       ru: {
         h1: 'Бухгалтер в Хадере',
-        metaTitle: 'Бухгалтер в Хадере | Соня Балкинд Аттиас, CPA',
+        metaTitle: 'Бухгалтер в Хадере | Соня Балкинд Атиас, CPA',
         metaDescription: 'Русскоязычный бухгалтер для бизнеса и семей в Хадере: бухгалтерия, зарплата, годовые отчёты и возврат налогов. Офис в Ор-Акиве.',
         intro:
           'Предприниматели и жители Хадеры приезжают к нам в Ор-Акиву, а те, кто не хочет тратить время на дорогу, ведут всё дистанционно. Клиентам из Хадеры мы чаще всего помогаем с текущей бухгалтерией, зарплатой и годовыми отчётами, а также сопровождаем новый бизнес. Русскоязычный бухгалтер на связи по телефону и в WhatsApp, документы передаются в электронном виде. Если удобнее встретиться лично, договоримся заранее.',
@@ -211,7 +211,7 @@ export const AREAS = [
       },
       en: {
         h1: 'Accountant in Binyamina',
-        metaTitle: 'Accountant in Binyamina | Sonia Balkind Attias, CPA',
+        metaTitle: 'Accountant in Binyamina | Sonia Balkind Atias, CPA',
         metaDescription: 'An accountant in Binyamina and the surrounding area: opening a business, bookkeeping, payroll and annual returns for the self-employed and small businesses.',
         intro:
           'Binyamina is close to Or Akiva, so our office in the Northern Industrial Park is easy to reach. Many of those who contact us from Binyamina are opening a business or are self-employed people who want order in their books. We help you choose a suitable structure, set up your files and start off right. After that, things can continue by phone and WhatsApp, in Hebrew or Russian.',
@@ -223,7 +223,7 @@ export const AREAS = [
       },
       ru: {
         h1: 'Бухгалтер в Биньямине',
-        metaTitle: 'Бухгалтер в Биньямине | Соня Балкинд Аттиас, CPA',
+        metaTitle: 'Бухгалтер в Биньямине | Соня Балкинд Атиас, CPA',
         metaDescription: 'Бухгалтер в Биньямине и окрестностях: открытие бизнеса, бухгалтерия, зарплата и годовые отчёты для самозанятых и малого бизнеса. Офис в Ор-Акиве.',
         intro:
           'Биньямина расположена рядом с Ор-Акивой, поэтому до нашего офиса в северной промзоне легко добраться. Многие, кто обращается к нам из Биньямины, только открывают бизнес или работают самостоятельно и хотят навести порядок в учёте. Мы помогаем выбрать подходящую форму, оформить дела в налоговом управлении и начать всё правильно. Дальше работать можно по телефону и в WhatsApp — на русском или иврите.',
@@ -254,7 +254,7 @@ export const AREAS = [
       },
       en: {
         h1: 'Accountant in Zichron Yaakov',
-        metaTitle: 'Accountant in Zichron Yaakov | Sonia Balkind Attias, CPA',
+        metaTitle: 'Accountant in Zichron Yaakov | Sonia Balkind Atias, CPA',
         metaDescription: 'An accountant for Zichron Yaakov residents and businesses: remote support, bookkeeping, tax refunds and annual returns. Office in Or Akiva.',
         intro:
           'From Zichron Yaakov, working with us remotely is especially convenient, so there is no need to drive to Or Akiva every time. A phone call, video, WhatsApp and documents sent by email cover most matters. When it makes sense to meet, our office in the Northern Industrial Park is ready for you. Clients from the area include the self-employed, small business owners and families, in Hebrew and Russian.',
@@ -266,7 +266,7 @@ export const AREAS = [
       },
       ru: {
         h1: 'Бухгалтер в Зихрон-Яакове',
-        metaTitle: 'Бухгалтер в Зихрон-Яакове | Соня Балкинд Аттиас, CPA',
+        metaTitle: 'Бухгалтер в Зихрон-Яакове | Соня Балкинд Атиас, CPA',
         metaDescription: 'Бухгалтер для жителей и бизнеса Зихрон-Яакова: дистанционное сопровождение, бухгалтерия, возврат налогов и годовые отчёты. Офис в Ор-Акиве.',
         intro:
           'Из Зихрон-Яакова с нами особенно удобно работать дистанционно, поэтому ездить в Ор-Акиву каждый раз не придётся. Звонка, видеосвязи, WhatsApp и документов, отправленных по почте, хватает для большинства вопросов. Если встреча всё же нужна, офис в северной промзоне вас ждёт. Среди наших клиентов из этого района — самозанятые, владельцы небольших компаний и семьи, на русском и иврите.',

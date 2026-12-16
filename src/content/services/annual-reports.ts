@@ -45,7 +45,7 @@ export const annualReports: ServicePageContent = {
     ],
   },
   en: {
-    metaTitle: 'Annual Tax Returns and Capital Declarations | Sonia Attias, CPA',
+    metaTitle: 'Annual Tax Returns and Capital Declarations | Sonia Atias, CPA',
     metaDescription:
       'Preparing and filing annual tax returns and capital declarations for the self-employed, companies and individuals in Or Akiva and the surrounding area.',
     h1: 'Annual Tax Returns and Capital Declarations',

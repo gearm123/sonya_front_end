@@ -242,10 +242,10 @@ export const PAGES: Record<Locale, PagesText> = {
   },
   en: {
     about: {
-      metaTitle: 'About Sonia Balkind Attias, CPA in Or Akiva',
+      metaTitle: 'About Sonia Balkind Atias, CPA in Or Akiva',
       metaDescription:
-        'Meet Sonia Balkind Attias, a certified public accountant in Or Akiva. Personal, clear and available service in Hebrew and Russian.',
-      h1: 'About Sonia Balkind Attias, CPA',
+        'Meet Sonia Balkind Atias, a certified public accountant in Or Akiva. Personal, clear and available service in Hebrew and Russian.',
+      h1: 'About Sonia Balkind Atias, CPA',
       bioTitle: 'A little about me',
       approachTitle: 'My approach',
       approach: [
@@ -260,15 +260,15 @@ export const PAGES: Record<Locale, PagesText> = {
       portraitAlt: 'Portrait placeholder',
     },
     certificates: {
-      metaTitle: 'Certificates and Licenses | Sonia Balkind Attias, CPA',
-      metaDescription: 'The professional certificates and licenses of Sonia Balkind Attias, a certified public accountant in Or Akiva.',
+      metaTitle: 'Certificates and Licenses | Sonia Balkind Atias, CPA',
+      metaDescription: 'The professional certificates and licenses of Sonia Balkind Atias, a certified public accountant in Or Akiva.',
       h1: 'Certificates and licenses',
       intro: 'Sonia’s professional certificates and licenses will appear here.',
       placeholderNote: 'Space for the scanned certificate',
       items: ['Certified Public Accountant certificate', 'License to practice accounting', 'Education certificate'],
     },
     contact: {
-      metaTitle: 'Contact | Sonia Balkind Attias, CPA in Or Akiva',
+      metaTitle: 'Contact | Sonia Balkind Atias, CPA in Or Akiva',
       metaDescription:
         'Contact details, address and opening hours of an accounting practice in Or Akiva, plus a contact form. In Hebrew and Russian.',
       h1: 'Contact — Certified Public Accountant in Or Akiva',
@@ -278,8 +278,8 @@ export const PAGES: Record<Locale, PagesText> = {
       mapTitle: 'Map showing how to reach the office',
     },
     book: {
-      metaTitle: 'Book an Introductory Meeting | Sonia Balkind Attias, CPA',
-      metaDescription: 'Book an introductory meeting with Sonia Balkind Attias, CPA in Or Akiva: at the office, by phone or by video call.',
+      metaTitle: 'Book an Introductory Meeting | Sonia Balkind Atias, CPA',
+      metaDescription: 'Book an introductory meeting with Sonia Balkind Atias, CPA in Or Akiva: at the office, by phone or by video call.',
       h1: 'Book an introductory meeting',
       intro:
         'The first meeting is for getting to know each other: we hear about your business or situation and explain how we can help. Fill in the form and Sonia will call you back to confirm a time.',
@@ -319,12 +319,12 @@ export const PAGES: Record<Locale, PagesText> = {
       errorCall: 'Please call us or message us on WhatsApp:',
     },
     accessibility: {
-      metaTitle: 'Accessibility Statement | Sonia Balkind Attias, CPA',
+      metaTitle: 'Accessibility Statement | Sonia Balkind Atias, CPA',
       metaDescription: 'The accessibility statement of this website, based on Israeli Standard 5568 and WCAG 2.0 level AA.',
       h1: 'Accessibility statement',
       updated: 'Statement date: {date}',
       coordinatorTitle: 'Accessibility coordinator',
-      coordinatorName: 'Sonia Balkind Attias',
+      coordinatorName: 'Sonia Balkind Atias',
       sections: [
         {
           title: 'Our commitment',
@@ -353,7 +353,7 @@ export const PAGES: Record<Locale, PagesText> = {
       ],
     },
     privacy: {
-      metaTitle: 'Privacy Policy | Sonia Balkind Attias, CPA',
+      metaTitle: 'Privacy Policy | Sonia Balkind Atias, CPA',
       metaDescription: 'What information the website forms collect, how it is used, and how to ask for its deletion.',
       h1: 'Privacy policy',
       sections: [
@@ -384,10 +384,10 @@ export const PAGES: Record<Locale, PagesText> = {
   },
   ru: {
     about: {
-      metaTitle: 'О Соне Балкинд Аттиас — бухгалтер-аудитор в Ор-Акиве',
+      metaTitle: 'О Соне Балкинд Атиас — бухгалтер-аудитор в Ор-Акиве',
       metaDescription:
-        'Познакомьтесь с Соней Балкинд Аттиас, бухгалтером-аудитором (CPA) в Ор-Акиве. Личное, понятное и доступное обслуживание на иврите и русском.',
-      h1: 'О Соне Балкинд Аттиас — бухгалтер-аудитор',
+        'Познакомьтесь с Соней Балкинд Атиас, бухгалтером-аудитором (CPA) в Ор-Акиве. Личное, понятное и доступное обслуживание на иврите и русском.',
+      h1: 'О Соне Балкинд Атиас — бухгалтер-аудитор',
       bioTitle: 'Немного обо мне',
       approachTitle: 'Мой подход',
       approach: [
@@ -402,15 +402,15 @@ export const PAGES: Record<Locale, PagesText> = {
       portraitAlt: 'Место для фотографии',
     },
     certificates: {
-      metaTitle: 'Сертификаты и лицензии | Соня Балкинд Аттиас, CPA',
-      metaDescription: 'Профессиональные сертификаты и лицензии Сони Балкинд Аттиас, бухгалтера-аудитора в Ор-Акиве.',
+      metaTitle: 'Сертификаты и лицензии | Соня Балкинд Атиас, CPA',
+      metaDescription: 'Профессиональные сертификаты и лицензии Сони Балкинд Атиас, бухгалтера-аудитора в Ор-Акиве.',
       h1: 'Сертификаты и лицензии',
       intro: 'Здесь будут размещены профессиональные сертификаты и лицензии Сони.',
       placeholderNote: 'Место для скана документа',
       items: ['Диплом бухгалтера-аудитора', 'Лицензия на ведение аудиторской практики', 'Документ об образовании'],
     },
     contact: {
-      metaTitle: 'Контакты | Соня Балкинд Аттиас, бухгалтер в Ор-Акиве',
+      metaTitle: 'Контакты | Соня Балкинд Атиас, бухгалтер в Ор-Акиве',
       metaDescription:
         'Телефоны, адрес и часы работы бухгалтерского офиса в Ор-Акиве, а также форма обратной связи. На русском и иврите.',
       h1: 'Контакты — бухгалтер-аудитор в Ор-Акиве',
@@ -420,8 +420,8 @@ export const PAGES: Record<Locale, PagesText> = {
       mapTitle: 'Карта проезда к офису',
     },
     book: {
-      metaTitle: 'Записаться на ознакомительную встречу | Соня Балкинд Аттиас, CPA',
-      metaDescription: 'Запишитесь на ознакомительную встречу с Соней Балкинд Аттиас, бухгалтером-аудитором в Ор-Акиве: в офисе, по телефону или по видеосвязи.',
+      metaTitle: 'Записаться на ознакомительную встречу | Соня Балкинд Атиас, CPA',
+      metaDescription: 'Запишитесь на ознакомительную встречу с Соней Балкинд Атиас, бухгалтером-аудитором в Ор-Акиве: в офисе, по телефону или по видеосвязи.',
       h1: 'Записаться на ознакомительную встречу',
       intro:
         'Первая встреча нужна, чтобы познакомиться: мы выслушаем о вашем бизнесе или ситуации и объясним, чем можем помочь. Заполните форму, и Соня перезвонит вам, чтобы согласовать время.',
@@ -461,12 +461,12 @@ export const PAGES: Record<Locale, PagesText> = {
       errorCall: 'Позвоните нам или напишите в WhatsApp:',
     },
     accessibility: {
-      metaTitle: 'Заявление о доступности | Соня Балкинд Аттиас, CPA',
+      metaTitle: 'Заявление о доступности | Соня Балкинд Атиас, CPA',
       metaDescription: 'Заявление о доступности сайта на основе израильского стандарта 5568 и рекомендаций WCAG 2.0 уровня AA.',
       h1: 'Заявление о доступности',
       updated: 'Дата заявления: {date}',
       coordinatorTitle: 'Координатор по доступности',
-      coordinatorName: 'Соня Балкинд Аттиас',
+      coordinatorName: 'Соня Балкинд Атиас',
       sections: [
         {
           title: 'Наше обязательство',
@@ -495,7 +495,7 @@ export const PAGES: Record<Locale, PagesText> = {
       ],
     },
     privacy: {
-      metaTitle: 'Политика конфиденциальности | Соня Балкинд Аттиас, CPA',
+      metaTitle: 'Политика конфиденциальности | Соня Балкинд Атиас, CPA',
       metaDescription: 'Какие данные собирают формы сайта, как они используются и как запросить их удаление.',
       h1: 'Политика конфиденциальности',
       sections: [

@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { siteInfo } from '../content/siteInfo'
 import { AREAS } from '../content/areas'
 import { FOOTER_ROUTE_IDS, pathFor } from '../routes'
+import Logo from './Logo'
 import WhatsAppIcon from './WhatsAppIcon'
 import { googleMapsHref, telHref, wazeHref, whatsappHref } from './links'
 
@@ -27,7 +28,13 @@ export default function Footer() {
   return (
     <footer className="bg-navy text-offwhite">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2">
-        <p className="text-base font-bold">{siteInfo.name[locale]}</p>
+        <div className="flex items-center gap-2.5">
+          {/* White chip: the navy letters would vanish on the navy footer. */}
+          <span className="shrink-0 rounded-md bg-white px-1.5 py-1">
+            <Logo variant="mark" className="h-7 w-auto" />
+          </span>
+          <p className="text-base font-bold">{siteInfo.name[locale]}</p>
+        </div>
         <div className="ms-auto flex items-center gap-1">
           <a className={iconBtn} href={telHref(siteInfo.phones.mobile)} aria-label={`${t.footer.mobile}: ${siteInfo.phones.mobile}`}>
             <Phone size={20} aria-hidden="true" />
@@ -61,6 +68,9 @@ export default function Footer() {
           <div className="border-t border-white/10">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 gap-y-5 px-4 py-6 text-sm leading-snug lg:grid-cols-[1.1fr_1.3fr_1.3fr_1fr] lg:py-7">
             <div className="col-span-2 lg:col-span-1">
+              <div className="mb-3 w-40 rounded-xl bg-white p-3">
+                <Logo variant="full" className="h-auto w-full" />
+              </div>
               <p className="mb-1 text-lg font-bold">{siteInfo.name[locale]}</p>
               <p className="text-offwhite/80">{t.footer.description}</p>
               <p className="mt-2 text-offwhite/80">{t.footer.languages}</p>

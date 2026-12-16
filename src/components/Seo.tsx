@@ -9,7 +9,6 @@ import { matchRouteId, pathFor, type RouteId } from '../routes'
 
 const OG_LOCALES: Record<Locale, string> = { he: 'he_IL', en: 'en_US', ru: 'ru_RU' }
 
-// TODO(real-data): replace public/og-image.png with a branded image (ideally with her photo)
 const OG_IMAGE = `${siteInfo.domain}/og-image.png`
 
 const absolute = (path: string) => `${siteInfo.domain}${path}`
@@ -83,7 +82,7 @@ export default function Seo({
       <meta charSet="utf-8" />
       <title>{title}</title>
       <meta name="description" content={desc} />
-      <meta name="theme-color" content="#0F2A44" />
+      <meta name="theme-color" content="#012350" />
       {noindex && <meta name="robots" content="noindex" />}
       {!indexable && routeId === null && <meta name="robots" content="noindex" />}
 

@@ -30,6 +30,7 @@ export function baseNodes(locale: Locale, image: string): Json[] {
       name: siteInfo.name[locale],
       url: absoluteUrl(pathFor('home', locale)),
       image,
+      logo: absoluteUrl('/brand/logo-full.png'),
       telephone: INTL_PHONE,
       faxNumber: INTL_FAX,
       email: siteInfo.email,

@@ -36,7 +36,7 @@ export const FAQ_PAGE: Record<
     learnMore: 'לפרטים נוספים:',
   },
   en: {
-    metaTitle: 'Frequently Asked Questions | Sonia Balkind Attias, CPA',
+    metaTitle: 'Frequently Asked Questions | Sonia Balkind Atias, CPA',
     metaDescription: 'Answers to common questions about working with an accountant: tax refunds for employees, exempt and authorized dealers, opening a business and bookkeeping.',
     h1: 'Frequently asked questions',
     intro: 'Here are answers to the questions we hear most often. Not finding yours? Feel free to contact us directly.',
@@ -45,7 +45,7 @@ export const FAQ_PAGE: Record<
     learnMore: 'Learn more:',
   },
   ru: {
-    metaTitle: 'Частые вопросы | Соня Балкинд Аттиас, бухгалтер в Ор-Акиве',
+    metaTitle: 'Частые вопросы | Соня Балкинд Атиас, бухгалтер в Ор-Акиве',
     metaDescription: 'Ответы на частые вопросы о работе с бухгалтером: возврат налогов для наёмных работников, осек патур и осек мурша, открытие бизнеса и бухгалтерия.',
     h1: 'Частые вопросы',
     intro: 'Здесь собраны ответы на вопросы, которые нам задают чаще всего. Не нашли свой? Свяжитесь с нами напрямую.',

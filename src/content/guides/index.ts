@@ -40,7 +40,7 @@ export const GUIDES_UI: Record<
     disclaimer: 'מידע כללי, לא ייעוץ מס אישי.',
   },
   en: {
-    metaTitle: 'Guides and Professional Information | Sonia Balkind Attias, CPA',
+    metaTitle: 'Guides and Professional Information | Sonia Balkind Atias, CPA',
     metaDescription: 'Plain-language guides from an accountant: tax refunds for employees, exempt and authorized dealers, tax benefits for new immigrants and more.',
     h1: 'Guides and professional information',
     intro: 'Short, plain-language articles on tax and bookkeeping topics that concern employees, the self-employed and new immigrants.',
@@ -53,7 +53,7 @@ export const GUIDES_UI: Record<
     disclaimer: 'General information, not personal tax advice.',
   },
   ru: {
-    metaTitle: 'Руководства и полезная информация | Соня Балкинд Аттиас',
+    metaTitle: 'Руководства и полезная информация | Соня Балкинд Атиас',
     metaDescription: 'Руководства простым языком от бухгалтера: возврат налога для наёмных работников, осек патур и осек мурша, налоговые льготы для репатриантов и другое.',
     h1: 'Руководства и полезная информация',
     intro: 'Короткие статьи простым языком о налогах и бухгалтерии — для наёмных работников, самозанятых и новых репатриантов.',

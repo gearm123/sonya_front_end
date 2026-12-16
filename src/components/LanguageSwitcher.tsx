@@ -16,7 +16,7 @@ export default function LanguageSwitcher() {
           aria-pressed={locale === option.code}
           className={`cursor-pointer rounded border border-navy px-3 py-1 max-lg:min-h-11 max-lg:min-w-11 text-sm font-medium transition duration-150 ease-out active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
             locale === option.code
-              ? 'bg-navy text-white hover:bg-[#0a1e33] active:bg-[#06131f]'
+              ? 'bg-navy text-white hover:bg-[#011a3d] active:bg-[#00112a]'
               : 'bg-white text-navy hover:bg-navy/10 active:bg-navy/20'
           }`}
         >

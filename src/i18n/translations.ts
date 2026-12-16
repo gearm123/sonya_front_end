@@ -3,7 +3,7 @@ import { mergeTranslations } from './mergeTranslations'
 
 const en = {
   meta: {
-    title: 'Sonia Balkind Attias, CPA',
+    title: 'Sonia Balkind Atias, CPA',
     description: 'Accounting, payroll, tax refund and annual report services in Or Akiva, Israel, in Hebrew and Russian.',
   },
   lang: {
@@ -41,7 +41,7 @@ const en = {
     related: 'Related services',
   },
   servicesIndex: {
-    metaTitle: 'Accounting & CPA services in Or Akiva | Sonia Balkind Attias, CPA',
+    metaTitle: 'Accounting & CPA services in Or Akiva | Sonia Balkind Atias, CPA',
     metaDescription:
       'Bookkeeping, payroll, tax refunds, annual reports, audit and business consulting in Or Akiva. Personal service in Hebrew and Russian.',
     h1: 'Accounting & CPA services in Or Akiva',
@@ -82,9 +82,9 @@ const en = {
     book: 'Book a meeting',
   },
   home: {
-    metaTitle: 'Accountant (CPA) in Or Akiva | Sonia Balkind Attias, CPA',
+    metaTitle: 'Accountant (CPA) in Or Akiva | Sonia Balkind Atias, CPA',
     metaDescription:
-      'Sonia Balkind Attias, CPA in Or Akiva: bookkeeping, payroll, tax refunds and annual reports. Personal service in Hebrew and Russian.',
+      'Sonia Balkind Atias, CPA in Or Akiva: bookkeeping, payroll, tax refunds and annual reports. Personal service in Hebrew and Russian.',
     hero: {
       title: 'Certified Public Accountant in Or Akiva — personal service in Hebrew and Russian',
       subtitle:
@@ -313,7 +313,7 @@ const he: TranslationTree = {
 
 const ruPatch = {
   meta: {
-    title: 'Соня Балкинд Аттиас, бухгалтер-аудитор (CPA)',
+    title: 'Соня Балкинд Атиас, бухгалтер-аудитор (CPA)',
     description: 'Бухгалтерия, зарплата, возврат налогов и годовые отчёты в Ор-Акиве, Израиль, на русском и иврите.',
   },
   lang: {
@@ -348,7 +348,7 @@ const ruPatch = {
     related: 'Другие услуги',
   },
   servicesIndex: {
-    metaTitle: 'Бухгалтерские услуги в Ор-Акиве | Соня Балкинд Аттиас, CPA',
+    metaTitle: 'Бухгалтерские услуги в Ор-Акиве | Соня Балкинд Атиас, CPA',
     metaDescription:
       'Бухгалтерия, зарплата, возврат налогов, годовые отчёты, аудит и бизнес-консультации в Ор-Акиве. Личное обслуживание на русском и иврите.',
     h1: 'Бухгалтерские услуги в Ор-Акиве',
@@ -389,9 +389,9 @@ const ruPatch = {
     book: 'Записаться на встречу',
   },
   home: {
-    metaTitle: 'Бухгалтер в Ор-Акиве | Соня Балкинд Аттиас, CPA',
+    metaTitle: 'Бухгалтер в Ор-Акиве | Соня Балкинд Атиас, CPA',
     metaDescription:
-      'Соня Балкинд Аттиас, бухгалтер-аудитор (CPA) в Ор-Акиве: бухгалтерия, зарплата, возврат налогов и годовой отчёт. Личное обслуживание на иврите и русском.',
+      'Соня Балкинд Атиас, бухгалтер-аудитор (CPA) в Ор-Акиве: бухгалтерия, зарплата, возврат налогов и годовой отчёт. Личное обслуживание на иврите и русском.',
     hero: {
       title: 'Бухгалтер-аудитор (CPA) в Ор-Акиве — личное обслуживание на иврите и русском',
       subtitle:

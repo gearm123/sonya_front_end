@@ -5,8 +5,8 @@ type L10n = Record<Locale, string>
 export const siteInfo = {
   name: {
     he: 'סוניה בלקינד אטיאס, רואת חשבון',
-    en: 'Sonia Balkind Attias, CPA',
-    ru: 'Соня Балкинд Аттиас, бухгалтер-аудитор (CPA)',
+    en: 'Sonia Balkind Atias, CPA',
+    ru: 'Соня Балкинд Атиас, бухгалтер-аудитор (CPA)',
   } satisfies L10n,
 
   phones: {
@@ -32,8 +32,8 @@ export const siteInfo = {
   person: {
     name: {
       he: 'סוניה בלקינד אטיאס',
-      en: 'Sonia Balkind Attias',
-      ru: 'Соня Балкинд Аттиас',
+      en: 'Sonia Balkind Atias',
+      ru: 'Соня Балкинд Атиас',
     } satisfies L10n,
     jobTitle: {
       he: 'רואת חשבון (CPA)',

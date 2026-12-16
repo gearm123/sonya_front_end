@@ -5,14 +5,15 @@ import { useLanguage } from '../context/LanguageContext'
 import { siteInfo } from '../content/siteInfo'
 import { LOCALE_OPTIONS } from '../i18n/locales'
 import { pathFor } from '../routes'
+import Logo from './Logo'
 import { telHref } from './links'
 
 const fb = 'cursor-pointer transition duration-150 ease-out active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold'
 
 const LOGO = {
   he: { name: 'סוניה בלקינד אטיאס', sub: 'רואת חשבון · אור עקיבא' },
-  en: { name: 'Sonia Balkind Attias', sub: 'CPA · Or Akiva' },
-  ru: { name: 'Соня Балкинд Аттиас', sub: 'CPA · Ор-Акива' },
+  en: { name: 'Sonia Balkind Atias', sub: 'CPA · Or Akiva' },
+  ru: { name: 'Соня Балкинд Атиас', sub: 'CPA · Ор-Акива' },
 } as const
 const LANG_NAMES = { he: 'עברית', en: 'English', ru: 'Русский' } as const
 
@@ -53,9 +54,9 @@ function LangMenu() {
         aria-haspopup="true"
         aria-label={t.lang.groupAria}
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-navy hover:bg-navy/10 active:bg-navy/20 ${fb}`}
+        className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-1.5 text-sm font-medium text-navy sm:px-2.5 hover:bg-navy/10 active:bg-navy/20 ${fb}`}
       >
-        <Globe size={16} aria-hidden="true" />
+        <Globe size={16} aria-hidden="true" className="max-sm:hidden" />
         <span dir="ltr" className="inline-block w-6 text-center">{LOCALE_OPTIONS.find((o) => o.code === locale)?.label}</span>
         <ChevronDown size={14} aria-hidden="true" className={`transition-transform duration-150 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -140,7 +141,7 @@ export default function Header() {
   const headerBook = (
     <Link
       to={pathFor('book-meeting', locale)}
-      className={`hidden whitespace-nowrap rounded-full bg-gold px-4 py-2 text-center text-sm font-medium text-navy hover:bg-[#a98040] hover:shadow-md active:bg-[#8f6d30] sm:inline-block xl:min-w-48 ${fb}`}
+      className={`hidden whitespace-nowrap rounded-full bg-gold px-4 py-2 text-center text-sm font-medium text-navy hover:bg-[#b4862a] hover:shadow-md active:bg-[#9d7524] md:inline-block ${fb}`}
     >
       {t.nav.bookMeeting}
     </Link>
@@ -149,7 +150,7 @@ export default function Header() {
   const bookBtn = (
     <Link
       to={pathFor('book-meeting', locale)}
-      className={`rounded-full bg-gold px-5 py-2 text-center font-medium text-navy hover:bg-[#a98040] hover:shadow-md active:bg-[#8f6d30] ${fb}`}
+      className={`rounded-full bg-gold px-5 py-2 text-center font-medium text-navy hover:bg-[#b4862a] hover:shadow-md active:bg-[#9d7524] ${fb}`}
     >
       {t.nav.bookMeeting}
     </Link>
@@ -159,14 +160,17 @@ export default function Header() {
     <header
       className={`sticky top-0 ${menuOpen ? 'z-[60]' : 'z-40'} border-b border-gray-200 bg-white transition-shadow ${scrolled ? 'shadow-sm' : ''}`}
     >
-      <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-3 px-4 xl:gap-4 xl:px-5">
-        <Link to={pathFor('home', locale)} className={`me-auto flex min-h-11 shrink-0 flex-col justify-center whitespace-nowrap rounded-sm leading-tight xl:me-0 ${fb}`}>
-          <span className="text-base font-bold text-navy sm:text-[17px]">{LOGO[locale].name}</span>
-          <span className="text-xs text-navy/60">{LOGO[locale].sub}</span>
+      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-2 px-2.5 sm:gap-3 sm:px-4 xl:gap-4 xl:px-5">
+        <Link to={pathFor('home', locale)} className={`me-auto flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm leading-tight sm:gap-2.5 xl:me-0 ${fb}`}>
+          <Logo variant="mark" className="h-[26px] w-auto sm:h-10" />
+          <span className="flex flex-col">
+          <span className="text-[13px] font-bold text-navy sm:text-[17px]">{LOGO[locale].name}</span>
+          <span className="text-[11px] text-navy/60 sm:text-xs">{LOGO[locale].sub}</span>
+          </span>
         </Link>
 
         <nav aria-label={t.nav.mainAria} className="hidden xl:mx-auto xl:block">
-          <ul className="flex items-center gap-5 min-[1400px]:gap-7">
+          <ul className="flex items-center gap-4 min-[1500px]:gap-6">
             <li><Link className={linkCls('home')} aria-current={aria('home')} to={pathFor('home', locale)}>{t.nav.home}</Link></li>
             <li ref={dropdownRef} className="relative flex items-center">
               <Link className={linkCls('about')} aria-current={aria('about')} to={pathFor('about', locale)}>{t.nav.about}</Link>
@@ -199,7 +203,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3 xl:gap-4">
-          <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className={`hidden items-center gap-1.5 whitespace-nowrap rounded px-1 py-1 text-sm font-medium text-navy hover:text-gold-dark xl:inline-flex ${fb}`}>
+          <a href={telHref(siteInfo.phones.mobile)} dir="ltr" className={`hidden items-center gap-1.5 whitespace-nowrap rounded px-1 py-1 text-sm font-medium text-navy hover:text-gold-dark min-[1500px]:inline-flex ${fb}`}>
             <Phone size={15} aria-hidden="true" />
             {siteInfo.phones.mobile}
           </a>

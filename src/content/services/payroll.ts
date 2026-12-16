@@ -46,7 +46,7 @@ export const payroll: ServicePageContent = {
     ],
   },
   en: {
-    metaTitle: 'Payroll Services for Businesses | Sonia Balkind Attias, CPA',
+    metaTitle: 'Payroll Services for Businesses | Sonia Balkind Atias, CPA',
     metaDescription:
       'Payslips, National Insurance and income tax reporting and employer support in Or Akiva and the surrounding area. Service in Hebrew and Russian.',
     h1: 'Payroll Services for Businesses',
@@ -90,7 +90,7 @@ export const payroll: ServicePageContent = {
     ],
   },
   ru: {
-    metaTitle: 'Расчёт зарплаты для бизнеса в Израиле | Соня Балкинд Аттиас, CPA',
+    metaTitle: 'Расчёт зарплаты для бизнеса в Израиле | Соня Балкинд Атиас, CPA',
     metaDescription:
       'Расчётные листки, отчётность в Битуах Леуми и налоговое управление, консультации для работодателей в Ор-Акиве и окрестностях. На русском и иврите.',
     h1: 'Расчёт зарплаты для бизнеса',
