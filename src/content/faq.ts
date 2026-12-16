@@ -305,4 +305,4 @@ export const FAQ_GROUPS: FaqGroup[] = [
 ]
 
 /** Ids shown in the Home preview, in order. */
-export const HOME_FAQ_IDS = ['first-meeting', 'russian', 'refund-entitled', 'exempt-vs-licensed']
+export const HOME_FAQ_IDS = ['first-meeting', 'refund-entitled', 'exempt-vs-licensed']

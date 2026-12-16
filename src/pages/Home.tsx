@@ -1,8 +1,7 @@
 import { ArrowRight, FileText, Mail, Phone } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import Logo from '../components/Logo'
+import HeroPhoto from '../components/HeroPhoto'
 import Seo from '../components/Seo'
-import { Container, LinkButton, Section, cardCls } from '../components/ui'
+import { Container, LinkButton, Section } from '../components/ui'
 import CtaBand from '../components/CtaBand'
 import FaqAccordion from '../components/FaqAccordion'
 import { toAccordionFaqs } from '../components/faqUtils'
@@ -10,7 +9,6 @@ import ServiceCard from '../components/ServiceCard'
 import { TRUST_ICONS } from '../components/Icons'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { telHref, whatsappHref } from '../components/links'
-import { HOME_AREA_ORDER } from '../content/areas'
 import { FAQ_GROUPS, FAQ_PAGE, HOME_FAQ_IDS } from '../content/faq'
 import { SERVICES } from '../content/services'
 import { PAPERLESS } from '../content/paperless'
@@ -33,7 +31,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="bg-offwhite py-6 md:py-20">
-        <Container className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+        <Container className="grid items-center gap-8 md:grid-cols-[1.25fr_1fr] md:gap-10">
           <div>
             <p className="mb-3 text-sm text-ink/70">{h.hero.eyebrow}</p>
             <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">
@@ -52,14 +50,12 @@ export default function Home() {
               </LinkButton>
             </div>
           </div>
-          {/* TODO(real-data): replace with her photo. When it arrives, show it on mobile as a small round avatar (~72px) next to the H1; the card below is desktop-only (hidden below md). */}
-          <div
-            role="img"
-            aria-label={h.hero.portraitAlt}
-            className="mx-auto hidden md:flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-white shadow-xl ring-1 ring-gold/40"
-          >
-            <Logo variant="full" className="h-auto w-[80%]" />
-          </div>
+          {/*
+            Photo: "Desk with calculator, notebook, pencil, and plant" by Cht Gsml, Unsplash License (free for commercial use).
+            https://unsplash.com/photos/desk-with-calculator-notebook-pencil-and-plant-QfQW294I8sQ
+            TODO(real-data): can be replaced by a photo of Sonia or her office
+          */}
+          <HeroPhoto alt={h.hero.photoAlt} />
         </Container>
       </section>
 
@@ -112,7 +108,7 @@ export default function Home() {
       </Section>
 
       {/* Paperless service */}
-      <section className="bg-white py-12 md:py-14">
+      <section className="bg-white py-16 md:py-20">
         <Container className="flex flex-col items-start gap-6 md:flex-row md:gap-8">
           <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-offwhite text-navy" aria-hidden="true">
             <FileText size={40} />
@@ -134,42 +130,6 @@ export default function Home() {
           </div>
         </Container>
       </section>
-
-      {/* How it works */}
-      <Section title={h.how.title} tone="offwhite">
-        <ol className="grid gap-5 md:grid-cols-3">
-          {h.how.steps.map((step, i) => (
-            <li key={i} className={cardCls}>
-              <span className="mb-4 flex size-10 items-center justify-center rounded-full bg-navy font-bold text-gold">
-                {i + 1}
-              </span>
-              <h3 className="mb-2 text-lg font-bold text-navy">{step.title}</h3>
-              <p className="text-sm text-ink/80">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* Areas */}
-      <Section title={h.areas.title} subtitle={h.areas.subtitle}>
-        <ul className="flex flex-wrap gap-3">
-          {h.areas.list.map((area, i) => {
-            const areaSlug = HOME_AREA_ORDER[i]
-            const chip = 'rounded-full border border-navy/15 bg-offwhite px-4 py-2 text-navy max-lg:inline-flex max-lg:min-h-11 max-lg:items-center'
-            return (
-              <li key={area}>
-                {areaSlug ? (
-                  <Link className={`${chip} block transition hover:border-gold hover:text-gold-dark`} to={pathFor(`area-${areaSlug}`, locale)}>
-                    {area}
-                  </Link>
-                ) : (
-                  <span className={`${chip} block`}>{area}</span>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-      </Section>
 
       {/* FAQ preview */}
       <Section title={FAQ_PAGE[locale].previewTitle} tone="offwhite">
