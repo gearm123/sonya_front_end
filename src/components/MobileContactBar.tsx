@@ -5,7 +5,7 @@ import { pathFor } from '../routes'
 import WhatsAppIcon from './WhatsAppIcon'
 import { telHref, whatsappHref } from './links'
 
-const btn = 'flex min-h-16 flex-col items-center justify-center gap-1 py-2 text-xs font-medium text-center'
+const btn = 'flex min-h-16 flex-col items-center justify-center gap-0.5 py-1 text-xs leading-[1.15] font-medium text-center'
 
 export default function MobileContactBar() {
   const { t, locale } = useLanguage()
