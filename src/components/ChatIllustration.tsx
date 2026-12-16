@@ -1,42 +1,48 @@
 import { Check, FileText } from 'lucide-react'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useRef } from 'react'
 import { PAPERLESS } from '../content/paperless'
 import { useLanguage } from '../context/LanguageContext'
+import { drift, useMotion } from './useMotion'
 import WhatsAppIcon from './WhatsAppIcon'
 
-/** Delay of each step of the intro, read by the .chat-pop rules in index.css. */
-const at = (seconds: number) => ({ '--d': `${seconds}s` }) as CSSProperties
+// One loop: the intro (2.9s), a 3s hold, a 400ms fade out, then a short blank before the replay.
+const FADE_START = 5900
+const CYCLE = 6400
+
+function animateChat(root: HTMLElement) {
+  const hidden = { opacity: 0, transform: 'translateY(10px)' }
+  const shown = { opacity: 1, transform: 'none' }
+  const pops = [...root.querySelectorAll<HTMLElement>('[data-pop]')].map((el) => {
+    const start = Number(el.dataset.pop)
+    return el.animate(
+      [
+        { ...hidden, offset: 0 },
+        { ...hidden, offset: start / CYCLE, easing: 'ease-out' },
+        { ...shown, offset: (start + 400) / CYCLE },
+        { ...shown, offset: FADE_START / CYCLE },
+        { opacity: 0, transform: 'none', offset: (FADE_START + 400) / CYCLE },
+        { ...hidden, offset: 1 },
+      ],
+      { duration: CYCLE, iterations: Infinity },
+    )
+  })
+  return [...pops, ...[...root.querySelectorAll('[data-float]')].map((el, i) => drift(el, 6000, i * 700))]
+}
 
 const card = 'rounded-xl bg-white shadow-[0_8px_24px_rgba(1,35,80,0.16)]'
 
 /**
- * Animated "send your documents" chat. The markup is the final state, so it is complete in the
- * prerendered HTML; the intro only plays once the script sees it scroll into view.
+ * Looping "send your documents" chat. The markup is the final state, so it is complete in the
+ * prerendered HTML and stays static with prefers-reduced-motion.
  */
 export default function ChatIllustration() {
   const { locale } = useLanguage()
   const c = PAPERLESS[locale].chat
   const ref = useRef<HTMLDivElement>(null)
-  const [state, setState] = useState<'waiting' | 'play'>()
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= 0.35) {
-          setState('play')
-          observer.disconnect()
-        } else if (!entry.isIntersecting) setState('waiting')
-      },
-      { threshold: [0, 0.35] },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+  useMotion(ref, animateChat, locale)
 
   return (
-    <div ref={ref} role="img" aria-label={c.aria} data-state={state} className="chat-anim @container mx-auto h-[260px] w-full max-w-[360px] md:aspect-[4/3] md:h-auto md:max-w-none">
+    <div ref={ref} role="img" aria-label={c.aria} className="@container mx-auto h-[260px] w-full max-w-[360px] md:aspect-[4/3] md:h-auto md:max-w-none">
       <div aria-hidden="true" className="relative h-full w-full text-[clamp(12px,2.7cqw,15px)] leading-snug">
         {/* Phone */}
         <div className="mx-auto flex h-full w-[70%] flex-col md:w-[62%] rounded-[2em] border-[0.45em] border-navy bg-offwhite shadow-[0_12px_32px_rgba(1,35,80,0.14)]">
@@ -49,29 +55,29 @@ export default function ChatIllustration() {
           </div>
           <div className="flex flex-1 flex-col gap-[0.5em] px-[0.7em] py-[0.7em] md:justify-center">
             {c.files.map((file, i) => (
-              <span key={file} style={at(i * 0.4)} className="chat-pop flex max-w-[92%] items-center gap-[0.5em] self-end rounded-[1em] rounded-ee-sm bg-navy px-[0.8em] py-[0.45em] text-white">
+              <span key={file} data-pop={i * 400} className="flex max-w-[92%] items-center gap-[0.5em] self-end rounded-[1em] rounded-ee-sm bg-navy px-[0.8em] py-[0.45em] text-white">
                 <FileText className="size-[1.2em] shrink-0 text-gold" />
                 <span className="font-medium">{file}</span>
                 <span className="shrink-0 text-white/70"><WhatsAppIcon size={12} /></span>
               </span>
             ))}
-            <span style={at(1.4)} className="chat-pop max-w-[92%] self-start rounded-[1em] rounded-es-sm border border-navy/10 bg-white px-[0.8em] py-[0.45em] text-ink">
+            <span data-pop={1400} className="max-w-[92%] self-start rounded-[1em] rounded-es-sm border border-navy/10 bg-white px-[0.8em] py-[0.45em] text-ink">
               {c.reply}
             </span>
           </div>
         </div>
 
         {/* Floating cards */}
-        <div style={at(2.1)} className="chat-float absolute bottom-[4%] end-0 md:bottom-[6%]">
-          <div style={at(2.1)} className={`chat-pop flex items-center gap-[0.5em] px-[0.9em] py-[0.7em] font-bold text-navy ${card}`}>
+        <div data-float className="absolute bottom-[4%] end-0 md:bottom-[6%]">
+          <div data-pop={2100} className={`flex items-center gap-[0.5em] px-[0.9em] py-[0.7em] font-bold text-navy ${card}`}>
             {c.received}
             <span className="flex size-[1.5em] shrink-0 items-center justify-center rounded-full bg-[#0e7466] text-white">
               <Check className="size-[1em]" strokeWidth={3} />
             </span>
           </div>
         </div>
-        <div style={at(2.5)} className="chat-float absolute start-[5%] top-[34%] max-[399px]:hidden">
-          <div dir="ltr" style={at(2.5)} className={`chat-pop flex h-[5em] items-end gap-[0.45em] p-[0.9em] ${card}`}>
+        <div data-float className="absolute start-[5%] top-[34%] max-[399px]:hidden">
+          <div dir="ltr" data-pop={2500} className={`flex h-[5em] items-end gap-[0.45em] p-[0.9em] ${card}`}>
             {['h-[40%]', 'h-[68%]', 'h-full'].map((h) => (
               <span key={h} className={`w-[0.8em] rounded-t-sm bg-gold ${h}`} />
             ))}

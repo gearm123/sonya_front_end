@@ -1,6 +1,7 @@
 import { ArrowRight, FileText, Mail, Phone } from 'lucide-react'
 import ChatIllustration from '../components/ChatIllustration'
 import Logo from '../components/Logo'
+import HeroCards from '../components/HeroCards'
 import Seo from '../components/Seo'
 import { Container, LinkButton, Section } from '../components/ui'
 import CtaBand from '../components/CtaBand'
@@ -52,12 +53,15 @@ export default function Home() {
             </div>
           </div>
           {/* TODO(real-data): replace with her photo. When it arrives, show it on mobile as a small round avatar (~72px) next to the H1; the card below is desktop-only (hidden below md). */}
-          <div
-            role="img"
-            aria-label={h.hero.portraitAlt}
-            className="mx-auto hidden md:flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-white shadow-xl ring-1 ring-gold/40"
-          >
-            <Logo variant="full" className="h-auto w-[80%]" />
+          <div className="relative mx-auto hidden w-full max-w-xs md:block">
+            <div
+              role="img"
+              aria-label={h.hero.portraitAlt}
+              className="mx-auto hidden md:flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-white shadow-xl ring-1 ring-gold/40"
+            >
+              <Logo variant="full" className="h-auto w-[80%]" />
+            </div>
+            <HeroCards />
           </div>
         </Container>
       </section>

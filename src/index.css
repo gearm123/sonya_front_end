@@ -27,29 +27,3 @@ h3 {
 body {
   @apply bg-offwhite font-sans text-ink antialiased;
 }
-
-/* Paperless chat illustration: without data-state (prerender, reduced motion) everything just shows. */
-@media (prefers-reduced-motion: no-preference) {
-  .chat-anim[data-state='waiting'] .chat-pop {
-    opacity: 0;
-  }
-  .chat-anim[data-state='play'] .chat-pop {
-    animation: chat-pop 0.4s ease-out var(--d) both;
-  }
-  .chat-anim[data-state='play'] .chat-float {
-    animation: chat-float 6s ease-in-out calc(var(--d) + 0.4s) infinite;
-  }
-}
-
-@keyframes chat-pop {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-@keyframes chat-float {
-  50% {
-    transform: translateY(-6px);
-  }
-}
