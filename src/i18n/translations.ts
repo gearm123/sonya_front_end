@@ -95,7 +95,6 @@ const en = {
       call: 'Call',
       whatsapp: 'WhatsApp',
       portraitAlt: 'Portrait placeholder',
-      photoAlt: 'Accounting office in Or Akiva',
     },
     trust: {
       aria: 'Why clients trust us',
@@ -252,7 +251,6 @@ const he: TranslationTree = {
       call: 'התקשרו',
       whatsapp: 'וואטסאפ',
       portraitAlt: 'מקום לתמונה',
-      photoAlt: 'משרד רואת חשבון באור עקיבא',
     },
     trust: {
       aria: 'למה לקוחות סומכים עלינו',
@@ -404,7 +402,6 @@ const ruPatch = {
       call: 'Позвонить',
       whatsapp: 'WhatsApp',
       portraitAlt: 'Место для фотографии',
-      photoAlt: 'Бухгалтерский офис в Ор-Акиве',
     },
     trust: {
       aria: 'Почему нам доверяют',

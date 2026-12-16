@@ -1,5 +1,5 @@
 import { ArrowRight, FileText, Mail, Phone } from 'lucide-react'
-import OfficePhoto from '../components/OfficePhoto'
+import ChatIllustration from '../components/ChatIllustration'
 import Logo from '../components/Logo'
 import Seo from '../components/Seo'
 import { Container, LinkButton, Section } from '../components/ui'
@@ -113,12 +113,7 @@ export default function Home() {
       {/* Paperless service */}
       <section className="bg-white py-16 md:py-20">
         <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          {/*
-            Photo: "Desk with calculator, notebook, pencil, and plant" by Cht Gsml, Unsplash License (free for commercial use).
-            https://unsplash.com/photos/desk-with-calculator-notebook-pencil-and-plant-QfQW294I8sQ
-            TODO(real-data): can be replaced by a photo of Sonia or her office
-          */}
-          <OfficePhoto alt={h.hero.photoAlt} />
+          <ChatIllustration />
           <div className="flex flex-col items-start gap-6">
             <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-offwhite text-navy" aria-hidden="true">
               <FileText size={40} />
