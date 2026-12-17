@@ -31,3 +31,10 @@ h3 {
 body {
   @apply bg-offwhite font-sans text-ink antialiased;
 }
+
+/* Third-party chat widget bubble (fixed bottom, root has no id): on mobile keep it above our fixed contact bar. */
+@media (max-width: 767px) {
+  body > div[style*="2147483000"][style*="bottom: 20px"] {
+    bottom: calc(5rem + env(safe-area-inset-bottom)) !important;
+  }
+}

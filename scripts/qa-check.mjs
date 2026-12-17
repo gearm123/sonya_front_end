@@ -41,6 +41,9 @@ for (const file of htmlFiles(dist)) {
   const head = html.slice(0, html.indexOf('</head>'))
   const isNotFound = /\/404\/$/.test(page)
 
+  // AI chat widget script on every page
+  if (!html.includes('src="https://bot-system-n13c.onrender.com/widget.js"')) fail(page, 'missing chat widget script')
+
   // exactly one H1
   const h1s = (html.match(/<h1[\s>]/g) || []).length
   if (h1s !== 1) fail(page, `${h1s} <h1> elements (expected 1)`)
