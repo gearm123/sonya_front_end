@@ -12,13 +12,12 @@ import CtaBand from '../components/CtaBand'
 import FaqAccordion from '../components/FaqAccordion'
 import { toAccordionFaqs } from '../components/faqUtils'
 import ServiceCard from '../components/ServiceCard'
-import { TRUST_ICONS } from '../components/Icons'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { telHref, whatsappHref } from '../components/links'
 import { FAQ_GROUPS, FAQ_PAGE, HOME_FAQ_IDS } from '../content/faq'
 import { SERVICES } from '../content/services'
 import { LABELS } from '../content/labels'
-import { MEET_SONIA, TRUST, WHO_WE_HELP } from '../content/clients'
+import { CREDENTIALS_LINE, MEET_SONIA, WHO_WE_HELP } from '../content/clients'
 import { PAPERLESS } from '../content/paperless'
 import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
@@ -82,30 +81,18 @@ export default function Home() {
                 <WhatsAppIcon size={18} /> {h.hero.whatsapp}
               </LinkButton>
             </div>
+            <ul aria-label={h.trust.aria} className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink/80 md:mt-8">
+              {CREDENTIALS_LINE[locale].map((c) => (
+                <li key={c} className="flex items-center gap-1.5">
+                  <Check size={16} className="shrink-0 text-gold" strokeWidth={3} aria-hidden="true" />
+                  {c}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="mb-12 md:mb-8">
             <ClientFileDashboard />
           </div>
-        </Container>
-      </section>
-
-      {/* Trust strip */}
-      <section className="border-y border-navy/10 bg-cream py-8 md:py-10" aria-label={h.trust.aria}>
-        <Container>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TRUST[locale].map((item, i) => {
-              const Icon = TRUST_ICONS[i]
-              return (
-                <li key={i} className="flex items-start gap-3">
-                  <Icon className="mt-0.5 shrink-0 text-gold" size={28} aria-hidden="true" />
-                  <div>
-                    <p className="font-bold text-navy">{item.title}</p>
-                    <p className="text-sm text-ink/70">{item.text}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
         </Container>
       </section>
 
@@ -171,20 +158,16 @@ export default function Home() {
 
       {/* Why */}
       <Section title={h.why.title} tone="navy" large>
-        <div className="grid items-center gap-12 md:grid-cols-[1.1fr_1fr] md:gap-16">
-          <ul className="flex flex-col gap-10">
-            {h.why.items.map((item, i) => (
-              <li key={i}>
-                <span className="mb-3 block h-[3px] w-11 bg-gold" aria-hidden="true" />
-                <h3 className="mb-2 text-lg font-bold text-white">{item.title}</h3>
-                <p className="text-[17px] text-white/80">{item.text}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="relative mx-auto w-full max-w-md">
-            <Photo name="consultation" alt={who.consultAlt} sizes="(min-width: 768px) 440px, 90vw" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-gold/40" />
-          </div>
-        </div>
+        {/* TODO: her real photo can go here later. */}
+        <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
+          {h.why.items.map((item, i) => (
+            <li key={i}>
+              <span className="mb-3 block h-[3px] w-11 bg-gold" aria-hidden="true" />
+              <h3 className="mb-2 text-lg font-bold text-white">{item.title}</h3>
+              <p className="text-[17px] text-white/80">{item.text}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* Meet Sonia */}

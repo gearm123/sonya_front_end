@@ -7,7 +7,6 @@ Photos are from Unsplash ([Unsplash License](https://unsplash.com/license)) or P
 | freelancer-cafe | Who we help: freelancers | Man smiling while working on laptop in cafe | İlker Kurtel (https://unsplash.com/@ilkerkurtel) | https://unsplash.com/photos/RPCgAsRHh34 | Unsplash License |
 | business-owner | Who we help: small businesses | Man smiling in modern office setting | Vitaly Gariev (https://unsplash.com/@silverkblack) | https://unsplash.com/photos/o0WJ8AlIPJE | Unsplash License |
 | couple-home | Who we help: employees and families | A Couple Discussing their Bills while Sitting Near the Wooden Table | Mikhail Nilov (https://www.pexels.com/@mikhail-nilov/) | https://www.pexels.com/photo/6963047/ | Pexels License (free for commercial use; https://www.pexels.com/license/) |
-| consultation | Why choose us | Two men talking in sunlit room | LinkedIn Sales Solutions (https://unsplash.com/@linkedinsalesnavigator) | https://unsplash.com/photos/W3Jl3jREpDY | Unsplash License |
 | cta-owner | Closing call-to-action | Young man smiling with arms outstretched outdoors | Sanket Mishra (https://unsplash.com/@sanketgraphy) | https://unsplash.com/photos/zhz_mFM2ecc | Unsplash License |
 
 ## Inner pages

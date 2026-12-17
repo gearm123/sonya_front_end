@@ -13,7 +13,6 @@ const PHOTOS = {
   'freelancer-cafe': { file: 'RPCgAsRHh34.jpg', ratio: 4 / 3, x: 0.78, y: 0.45 },
   'business-owner': { file: 'o0WJ8AlIPJE.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 },
   'couple-home': { file: 'px6963047.jpg', ratio: 4 / 3, x: 0.5, y: 0.45 },
-  'consultation': { file: 'W3Jl3jREpDY.jpg', ratio: 4 / 5, x: 0.72, y: 0.4, scale: 0.78 },
   'cta-owner': { file: 'zhz_mFM2ecc.jpg', ratio: 3 / 2, x: 0.5, y: 0.5 },
 }
 
