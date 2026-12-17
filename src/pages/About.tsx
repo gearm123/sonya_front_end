@@ -1,5 +1,5 @@
 import { ArrowRight, BadgeCheck, Check } from 'lucide-react'
-import Logo from '../components/Logo'
+import SoniaPortrait from '../components/SoniaPortrait'
 import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
@@ -21,13 +21,7 @@ export default function About() {
       <section className="bg-white py-16">
         <Container className="grid items-start gap-10 md:grid-cols-[1fr_1.6fr]">
           {/* TODO(real-data): replace with her photo */}
-          <div
-            role="img"
-            aria-label={p.portraitAlt}
-            className="mx-auto flex aspect-[4/5] w-full max-w-xs items-center justify-center rounded-2xl bg-white shadow-xl ring-1 ring-gold/40"
-          >
-            <Logo variant="full" className="h-auto w-[80%]" />
-          </div>
+          <SoniaPortrait alt={p.portraitAlt} className="mx-auto aspect-[4/5] w-full max-w-xs" />
           <div>
             <h2 className="text-2xl font-bold text-navy">{p.bioTitle}</h2>
             <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />

@@ -1,7 +1,9 @@
 import { ArrowRight, FileText, Mail, Phone } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ChatIllustration from '../components/ChatIllustration'
-import Logo from '../components/Logo'
+import SoniaPortrait from '../components/SoniaPortrait'
+import IntroVideo from '../components/IntroVideo'
 import HeroCards, { PayslipsCard } from '../components/HeroCards'
 import Photo from '../components/Photo'
 import Seo from '../components/Seo'
@@ -16,7 +18,7 @@ import { telHref, whatsappHref } from '../components/links'
 import { FAQ_GROUPS, FAQ_PAGE, HOME_FAQ_IDS } from '../content/faq'
 import { SERVICES } from '../content/services'
 import { LABELS } from '../content/labels'
-import { WHO_WE_HELP } from '../content/clients'
+import { MEET_SONIA, WHO_WE_HELP } from '../content/clients'
 import { PAPERLESS } from '../content/paperless'
 import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
@@ -29,6 +31,7 @@ export default function Home() {
   const h = t.home
   const labels = LABELS[locale]
   const who = WHO_WE_HELP[locale]
+  const meet = MEET_SONIA[locale]
   const paperless = PAPERLESS[locale]
   const book = pathFor('book-meeting', locale)
   const wa = whatsappHref(t.whatsapp.message)
@@ -64,13 +67,7 @@ export default function Home() {
           <div className="relative mx-auto w-[70%] max-w-xs md:w-full">
             {/* Soft gold and navy glow behind the logo card. */}
             <span aria-hidden="true" className="pointer-events-none absolute -inset-32 -z-10 bg-[radial-gradient(circle_closest-side_at_42%_42%,rgb(195_146_46/0.18),transparent),radial-gradient(circle_closest-side_at_60%_60%,rgb(1_35_80/0.10),transparent)]" />
-            <div
-              role="img"
-              aria-label={h.hero.portraitAlt}
-              className="mx-auto flex aspect-[5/3] w-full items-center justify-center rounded-2xl bg-white shadow-xl ring-1 ring-gold/40 md:aspect-[4/5] md:max-w-xs"
-            >
-              <Logo variant="full" className="h-auto w-[55%] md:w-[80%]" />
-            </div>
+            <SoniaPortrait alt={h.hero.portraitAlt} className="mx-auto aspect-[5/3] w-full md:aspect-[4/5] md:max-w-xs" />
             <HeroCards />
           </div>
         </Container>
@@ -121,13 +118,13 @@ export default function Home() {
       </Section>
 
       {/* Paperless service */}
-      <section className="bg-offwhite py-16 md:py-24">
+      <section className="bg-white py-16 md:py-24">
         <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <ChatIllustration />
           <div className="flex flex-col items-start gap-6">
             <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-white text-navy" aria-hidden="true">
               <FileText size={40} />
-              <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-offwhite">
+              <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-white">
                 <WhatsAppIcon size={18} />
               </span>
             </span>
@@ -149,7 +146,7 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <Section label={labels.services} title={h.services.title} subtitle={h.services.subtitle} tone="white">
+      <Section label={labels.services} title={h.services.title} subtitle={h.services.subtitle} tone="offwhite">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((svc) => (
             <li key={svc.slug}><ServiceCard service={svc} /></li>
@@ -177,6 +174,30 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-md">
             <Photo name="consultation" alt={who.consultAlt} sizes="(min-width: 768px) 440px, 90vw" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-gold/40" />
             <PayslipsCard position="-start-3 bottom-8 md:-start-8" />
+          </div>
+        </div>
+      </Section>
+
+      {/* Meet Sonia */}
+      <Section title={meet.title} tone="white">
+        <div className="grid items-center gap-10 md:grid-cols-[1fr_1.6fr] md:gap-14">
+          <SoniaPortrait alt={h.hero.portraitAlt} className="mx-auto aspect-[5/3] w-full max-w-xs md:aspect-[4/5]" />
+          <div>
+            <p className="line-clamp-3 max-w-2xl text-lg text-ink/80">{siteInfo.bio[locale]}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {siteInfo.credentials.map((c) => (
+                <li key={c.en} className="flex items-center gap-2 rounded-full bg-gold/12 px-3.5 py-1.5 text-sm font-medium text-navy">
+                  <Check size={16} className="shrink-0 text-gold" strokeWidth={3} aria-hidden="true" />
+                  {c[locale]}
+                </li>
+              ))}
+            </ul>
+            <IntroVideo />
+            <div className="mt-8">
+              <LinkButton to={pathFor('about', locale)} variant="outline">
+                {t.nav.about} <ArrowRight size={18} className="rtl:-scale-x-100" aria-hidden="true" />
+              </LinkButton>
+            </div>
           </div>
         </div>
       </Section>

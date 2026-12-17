@@ -46,3 +46,10 @@ export const WHO_WE_HELP: Record<Locale, { label: string; title: string; cards: 
     ctaAlt: 'Улыбающийся владелец бизнеса на улице',
   },
 }
+
+/** "Meet Sonia" section heading on Home. */
+export const MEET_SONIA: Record<Locale, { label: string; title: string }> = {
+  he: { label: 'נעים להכיר', title: 'נעים להכיר' },
+  en: { label: 'Meet Sonia', title: 'Meet Sonia' },
+  ru: { label: 'Знакомьтесь: Соня', title: 'Знакомьтесь: Соня' },
+}
