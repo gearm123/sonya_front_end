@@ -3,6 +3,7 @@ import SoniaPortrait from '../components/SoniaPortrait'
 import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
+import IntroVideo from '../components/IntroVideo'
 import { Container, LinkButton, Section, cardCls } from '../components/ui'
 import { PAGES } from '../content/pages'
 import { siteInfo } from '../content/siteInfo'
@@ -21,12 +22,13 @@ export default function About() {
       <section className="bg-white py-16">
         <Container className="grid items-start gap-10 md:grid-cols-[1fr_1.6fr]">
           {/* TODO(real-data): replace with her photo */}
-          <SoniaPortrait alt={p.portraitAlt} className="mx-auto aspect-[4/5] w-full max-w-xs" />
+          <SoniaPortrait alt={p.portraitAlt} className="mx-auto aspect-[4/5] w-full max-w-xs" logoClass="w-[80%]" />
           <div>
             <h2 className="text-2xl font-bold text-navy">{p.bioTitle}</h2>
             <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />
             {/* TODO(real-data): the bio text comes from siteInfo.bio (stub) */}
             <p className="mt-5 text-lg text-ink/80">{siteInfo.bio[locale]}</p>
+            <IntroVideo />
 
             <h2 className="mt-10 text-2xl font-bold text-navy">{p.qualificationsTitle}</h2>
             <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />

@@ -4,6 +4,9 @@ import CtaBand from '../components/CtaBand'
 import FaqAccordion from '../components/FaqAccordion'
 import Seo from '../components/Seo'
 import { Container, Section } from '../components/ui'
+import Photo from '../components/Photo'
+import SoniaPortrait from '../components/SoniaPortrait'
+import { GUIDE_PHOTO } from '../content/innerPhotos'
 import { GUIDES, GUIDES_UI, type GuideSlug } from '../content/guides'
 import { SERVICES } from '../content/services'
 import { siteInfo } from '../content/siteInfo'
@@ -48,15 +51,28 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
           </nav>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-navy md:text-4xl">{c.h1}</h1>
           <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
-          <p className="mt-5 text-sm text-ink/70">
+          <p className="mt-5 flex items-center gap-3 text-sm text-ink/70">
+            <SoniaPortrait className="size-10 shrink-0 !rounded-full !shadow-none" logoClass="w-[78%]" />
+            <span>
             {ui.by}{' '}
             <Link className="font-medium text-navy underline hover:text-gold-dark" to={pathFor('about', locale)}>
               {siteInfo.person.name[locale]}, {siteInfo.person.jobTitle[locale]}
             </Link>
             {' · '}
             {ui.updated} <time dateTime={guide.updated}>{updated}</time>
+            </span>
           </p>
           <p className="mt-5 max-w-3xl text-lg text-ink/80">{c.intro}</p>
+          <div className="mt-8">
+            <Photo
+              name={`${GUIDE_PHOTO[slug].name}-wide`}
+              mobile={GUIDE_PHOTO[slug].name}
+              alt={GUIDE_PHOTO[slug].alt[locale]}
+              sizes="(min-width: 1200px) 1152px, 100vw"
+              priority
+              className="aspect-[16/9] w-full rounded-3xl object-cover shadow-[0_8px_30px_rgba(1,35,80,0.10)] md:aspect-[21/9]"
+            />
+          </div>
         </Container>
       </section>
 

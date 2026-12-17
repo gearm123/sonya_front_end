@@ -28,6 +28,8 @@ Banners are cropped twice from each source: 16:9 (`svc-*`, `area-*`; mobile and 
 | area-sea | Caesarea area page | The sun is setting over the beach as people walk on the boardwalk (Alvor, Portugal) | Simon Moore (https://unsplash.com/@veedubsimon) | https://unsplash.com/photos/cGp4gJAG2Fw | Unsplash License |
 | area-street | Other area pages | An empty street with buildings and a palm tree (Zalea, Spain) | Elvira Blumfelde (https://unsplash.com/@perlamutrs) | https://unsplash.com/photos/UaGnwqb-Kqg | Unsplash License |
 
+Guide covers reuse existing photos: exempt-vs-licensed-dealer uses svc-bookkeeping, tax-benefits-new-immigrants uses area-street, tax-refund-for-employees uses svc-tax-refunds (credited above).
+
 The area photos are generic Mediterranean scenes taken outside Israel; their alt text never names a place. The financial-audit, bookkeeping and internal-audit photos are only loose matches for their topics. Replace with local photos of real clients and places when available.
 
 None of the photos shows a visible brand or foreign-language text. Subjects are not Israeli-specific; replace with local photos of real clients when available.

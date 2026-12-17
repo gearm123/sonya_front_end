@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/types'
+import type { GuideSlug } from './guides'
 import type { ServiceSlug } from './services'
 import type { BannerName } from './photos'
 
@@ -56,5 +57,21 @@ export const AREA_PHOTO: Record<'sea' | 'street', { name: BannerName; alt: Alt }
   street: {
     name: 'area-street',
     alt: { he: 'רחוב שקט עם בתים לבנים באור חם', en: 'A quiet street with white houses in warm light', ru: 'Тихая улица с белыми домами в тёплом свете' },
+  },
+}
+
+/** Cover photos of the guides; they reuse banners already credited in public/photos/CREDITS.md. */
+export const GUIDE_PHOTO: Record<GuideSlug, { name: BannerName; alt: Alt }> = {
+  'exempt-vs-licensed-dealer': {
+    name: 'svc-bookkeeping',
+    alt: { he: 'בעל עסק קטן מכין חבילה למשלוח בחנות', en: 'A small business owner preparing a parcel in their shop', ru: 'Владелец малого бизнеса готовит посылку в своём магазине' },
+  },
+  'tax-benefits-new-immigrants': {
+    name: 'area-street',
+    alt: { he: 'רחוב שקט עם בתים לבנים באור חם', en: 'A quiet street with white houses in warm light', ru: 'Тихая улица с белыми домами в тёплом свете' },
+  },
+  'tax-refund-for-employees': {
+    name: 'svc-tax-refunds',
+    alt: { he: 'זוג בבית עובר על מסמכים', en: 'A couple at home going over documents', ru: 'Пара дома разбирает документы' },
   },
 }
