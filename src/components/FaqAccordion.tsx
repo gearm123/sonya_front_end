@@ -10,7 +10,7 @@ export default function FaqAccordion({ faqs }: { faqs: AccordionFaq[] }) {
   const baseId = useId()
   const [open, setOpen] = useState<number | null>(null)
   return (
-    <div className="divide-y divide-navy/10 rounded-2xl border border-navy/10 bg-white">
+    <div className="divide-y divide-navy/10 rounded-[20px] border border-navy/10 bg-white">
       {faqs.map((faq, i) => {
         const isOpen = open === i
         const buttonId = `${baseId}-q${i}`

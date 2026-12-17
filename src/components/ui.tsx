@@ -20,24 +20,27 @@ export function Section({
   subtitle,
   tone = 'white',
   tight = false,
+  large = false,
   children,
 }: {
   /** Pill above the heading; it replaces the gold underline. */
   label?: string
   title: string
   subtitle?: string
-  tone?: 'white' | 'offwhite' | 'navy'
+  tone?: 'white' | 'offwhite' | 'cream' | 'navy'
   /** Smaller bottom padding, for a section followed directly by the closing CTA. */
   tight?: boolean
+  /** Bigger heading and body text (Home). */
+  large?: boolean
   children: ReactNode
 }) {
   return (
-    <section className={`pt-16 md:pt-24 ${tight ? 'pb-8 md:pb-12' : 'pb-16 md:pb-24'} ${{ white: 'bg-white', offwhite: 'bg-offwhite', navy: 'bg-navy' }[tone]}`}>
+    <section className={`pt-16 md:pt-24 ${tight ? 'pb-8 md:pb-12' : 'pb-16 md:pb-24'} ${{ white: 'bg-white', offwhite: 'bg-offwhite', cream: 'bg-cream', navy: 'bg-navy' }[tone]}`}>
       <Container>
         {label && <div><Pill>{label}</Pill></div>}
-        <h2 className={`font-bold ${tone === 'navy' ? 'text-3xl text-white md:text-4xl' : 'text-2xl text-navy md:text-3xl'}`}>{title}</h2>
+        <h2 className={`font-bold ${large ? 'text-3xl md:text-[40px] md:leading-tight' : tone === 'navy' ? 'text-3xl md:text-4xl' : 'text-2xl md:text-3xl'} ${tone === 'navy' ? 'text-white' : 'text-navy'}`}>{title}</h2>
         {tone !== 'navy' && !label && <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />}
-        {subtitle && <p className="mt-4 max-w-2xl text-ink/80">{subtitle}</p>}
+        {subtitle && <p className={`mt-4 max-w-2xl text-ink/80 ${large ? 'text-[17px]' : ''}`}>{subtitle}</p>}
         <div className={tone === 'navy' ? 'mt-14' : 'mt-10'}>{children}</div>
       </Container>
     </section>

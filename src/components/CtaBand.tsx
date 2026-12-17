@@ -12,7 +12,7 @@ export default function CtaBand({ label, photo = false, flush = false }: { label
   const c = t.home.cta
   const ctaAlt = WHO_WE_HELP[locale].ctaAlt
   return (
-    <section className={flush ? 'pb-12 md:pb-20' : 'py-12 md:py-20'}>
+    <section className={flush ? 'bg-white pb-12 md:pb-20' : 'py-12 md:py-20'}>
       <Container>
         <div className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-navy to-[#000d24] px-6 py-12 text-center text-offwhite md:px-12 md:py-16">
           {photo && (

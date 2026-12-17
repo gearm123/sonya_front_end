@@ -1,4 +1,4 @@
-import { ArrowRight, FileText, Mail, Phone } from 'lucide-react'
+import { ArrowRight, Mail, Phone } from 'lucide-react'
 import { Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ChatIllustration from '../components/ChatIllustration'
@@ -52,7 +52,7 @@ export default function Home() {
               <span className="mb-2 block text-base font-medium text-gold-dark">{h.hero.kicker}</span>{' '}
               {h.hero.title}
             </h1>
-            <p className="mt-3 max-w-xl text-lg text-ink/80">{h.hero.subtitle}</p>
+            <p className="mt-3 max-w-xl text-[17px] text-ink/80">{h.hero.subtitle}</p>
             {/* Below md the fixed bottom contact bar already offers these actions. */}
             <div className="mt-8 hidden gap-3 md:flex md:flex-row md:flex-wrap">
               <LinkButton to={book} variant="gold">{h.hero.book}</LinkButton>
@@ -76,7 +76,7 @@ export default function Home() {
               className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl md:aspect-[4/5]"
             />
             {/* Her logo stays in the hero as a small badge. */}
-            <div className="absolute end-3 top-3 w-[6.5rem] rounded-xl bg-white p-2 shadow-lg ring-1 ring-gold/40 md:end-4 md:top-4 md:w-[8.75rem]">
+            <div className="absolute end-3 top-3 w-[6.5rem] rounded-[20px] bg-white p-2 shadow-lg ring-1 ring-gold/40 md:end-4 md:top-4 md:w-[8.75rem]">
               <Logo variant="full" className="h-auto w-full" />
             </div>
             <HeroCards />
@@ -85,7 +85,7 @@ export default function Home() {
       </section>
 
       {/* Trust strip */}
-      <section className="border-y border-navy/10 bg-offwhite py-8 md:py-10" aria-label={h.trust.aria}>
+      <section className="border-y border-navy/10 bg-cream py-8 md:py-10" aria-label={h.trust.aria}>
         <Container>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TRUST[locale].map((item, i) => {
@@ -105,7 +105,7 @@ export default function Home() {
       </section>
 
       {/* Who we help */}
-      <Section label={who.label} title={who.title} tone="white">
+      <Section label={who.label} title={who.title} tone="white" large>
         <ul className="grid gap-6 md:grid-cols-3 md:gap-8">
           {who.cards.map((card) => (
             <li key={card.photo}>
@@ -115,7 +115,7 @@ export default function Home() {
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-navy">{card.title}</h3>
-                  <p className="mt-2 text-ink/80">{card.text}</p>
+                  <p className="mt-2 text-[17px] text-ink/80">{card.text}</p>
                   <span className="mt-4 flex items-center gap-1.5 text-sm font-medium text-gold-dark">
                     {labels.readMore}
                     <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
@@ -128,20 +128,14 @@ export default function Home() {
       </Section>
 
       {/* Paperless service */}
-      <section className="bg-offwhite py-16 md:py-24">
+      <section className="bg-cream py-16 md:py-24">
         <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <ChatIllustration />
           <div className="flex flex-col items-start gap-6">
-            <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-white text-navy" aria-hidden="true">
-              <FileText size={40} />
-              <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-offwhite">
-                <WhatsAppIcon size={18} />
-              </span>
-            </span>
             <div>
               <Pill>{labels.paperless}</Pill>
-              <h2 className="text-2xl font-bold text-navy md:text-3xl">{paperless.title}</h2>
-              <p className="mt-3 max-w-2xl text-lg text-ink/80">{paperless.bandText}</p>
+              <h2 className="text-3xl font-bold text-navy md:text-[40px] md:leading-tight">{paperless.title}</h2>
+              <p className="mt-3 max-w-2xl text-[17px] text-ink/80">{paperless.bandText}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <LinkButton href={wa} external variant="gold">
                   <WhatsAppIcon size={18} /> {paperless.whatsapp}
@@ -156,28 +150,29 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <Section label={labels.services} title={h.services.title} subtitle={h.services.subtitle} tone="white">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <Section label={labels.services} title={h.services.title} subtitle={h.services.subtitle} tone="white" large>
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((svc) => (
-            <li key={svc.slug}><ServiceCard service={svc} /></li>
+            <li key={svc.slug}><ServiceCard service={svc} photo /></li>
           ))}
+          <li>
+            <Link to={pathFor('services', locale)} className="group flex h-full min-h-32 items-center justify-center gap-2 rounded-3xl bg-navy p-6 text-lg font-bold text-white transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+              {h.services.all}
+              <ArrowRight size={20} className="text-gold transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+            </Link>
+          </li>
         </ul>
-        <div className="mt-8">
-          <LinkButton to={pathFor('services', locale)} variant="outline">
-            {h.services.all} <ArrowRight size={18} className="rtl:-scale-x-100" aria-hidden="true" />
-          </LinkButton>
-        </div>
       </Section>
 
       {/* Why */}
-      <Section title={h.why.title} tone="navy">
+      <Section title={h.why.title} tone="navy" large>
         <div className="grid items-center gap-12 md:grid-cols-[1.1fr_1fr] md:gap-16">
           <ul className="flex flex-col gap-10">
             {h.why.items.map((item, i) => (
               <li key={i}>
                 <span className="mb-3 block h-[3px] w-11 bg-gold" aria-hidden="true" />
                 <h3 className="mb-2 text-lg font-bold text-white">{item.title}</h3>
-                <p className="text-white/80">{item.text}</p>
+                <p className="text-[17px] text-white/80">{item.text}</p>
               </li>
             ))}
           </ul>
@@ -190,11 +185,11 @@ export default function Home() {
 
       {/* Meet Sonia */}
       {showMeet && (
-      <Section title={meet.title} tone="white">
+      <Section title={meet.title} tone="white" large>
         <div className="grid items-center gap-10 md:grid-cols-[1fr_1.6fr] md:gap-14">
           <SoniaPortrait alt={h.hero.portraitAlt} className="mx-auto aspect-[5/3] w-full max-w-xs md:aspect-[4/5]" />
           <div>
-            <p className="line-clamp-3 max-w-2xl text-lg text-ink/80">{siteInfo.bio[locale]}</p>
+            <p className="line-clamp-3 max-w-2xl text-[17px] text-ink/80">{siteInfo.bio[locale]}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {siteInfo.credentials.map((c) => (
                 <li key={c.en} className="flex items-center gap-2 rounded-full bg-gold/12 px-3.5 py-1.5 text-sm font-medium text-navy">
@@ -215,7 +210,7 @@ export default function Home() {
       )}
 
       {/* FAQ preview */}
-      <Section label={labels.faq} title={FAQ_PAGE[locale].previewTitle} tone="offwhite" tight>
+      <Section label={labels.faq} title={FAQ_PAGE[locale].previewTitle} tone="cream" tight large>
         <FaqAccordion faqs={toAccordionFaqs(previewFaqs, locale, t)} />
         <div className="mt-8">
           <LinkButton to={pathFor('faq', locale)} variant="outline">

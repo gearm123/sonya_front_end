@@ -29,7 +29,7 @@ function animateChat(root: HTMLElement) {
   return [...pops, ...[...root.querySelectorAll('[data-float]')].map((el, i) => drift(el, 6000, i * 700))]
 }
 
-const card = 'rounded-2xl bg-white shadow-[0_8px_24px_rgba(1,35,80,0.16)]'
+const card = 'rounded-[20px] bg-white shadow-[0_8px_24px_rgba(1,35,80,0.16)]'
 
 /**
  * Looping "send your documents" chat. The markup is the final state, so it is complete in the
@@ -42,10 +42,12 @@ export default function ChatIllustration() {
   useMotion(ref, animateChat, locale)
 
   return (
-    <div ref={ref} role="img" aria-label={c.aria} className="@container mx-auto h-[260px] w-full max-w-[360px] md:aspect-[4/3] md:h-auto md:max-w-none">
-      <div aria-hidden="true" className="relative h-full w-full text-[clamp(12px,2.7cqw,15px)] leading-snug">
+    <div ref={ref} role="img" aria-label={c.aria} className="@container isolate mx-auto w-full max-w-[360px] md:max-w-none">
+      <div aria-hidden="true" className="relative w-full py-[1.2em] text-[clamp(12px,2.7cqw,15px)] leading-snug md:py-[1.6em]">
+        {/* Soft gold glow behind the phone. */}
+        <span className="absolute inset-x-[18%] inset-y-[8%] -z-10 rounded-full bg-gold/30 blur-3xl" />
         {/* Phone */}
-        <div className="mx-auto flex h-full w-[70%] flex-col md:w-[62%] rounded-[2em] border-[0.45em] border-navy bg-offwhite shadow-[0_12px_32px_rgba(1,35,80,0.14)]">
+        <div className="mx-auto flex w-[70%] flex-col md:w-[62%] rounded-[2em] border-[0.45em] border-navy bg-cream shadow-[0_12px_32px_rgba(1,35,80,0.14)]">
           <div className="flex items-center gap-[0.5em] rounded-t-[1.5em] border-b border-navy/10 bg-white px-[0.8em] py-[0.6em]">
             <span className="h-[1.6em] w-[4.4em] shrink-0 bg-[url(/brand/logo-mark.webp)] bg-contain bg-center bg-no-repeat" />
             <span className="min-w-0 text-[0.85em]">
@@ -53,7 +55,8 @@ export default function ChatIllustration() {
               <span className="block text-ink/70">{c.role}</span>
             </span>
           </div>
-          <div className="flex flex-1 flex-col gap-[0.5em] px-[0.7em] py-[0.7em] md:justify-center">
+          <div className="flex flex-col gap-[0.5em] px-[0.7em] pb-[1.4em] pt-[0.6em]">
+            <span className="mb-[0.2em] self-center rounded-full bg-navy/8 px-[0.8em] py-[0.15em] text-[0.8em] font-medium text-ink/70">{c.today}</span>
             {c.files.map((file, i) => (
               <span key={file} data-pop={i * 400} className="flex max-w-[92%] items-center gap-[0.5em] self-end rounded-[1em] rounded-ee-sm bg-navy px-[0.8em] py-[0.45em] text-white">
                 <FileText className="size-[1.2em] shrink-0 text-gold" />

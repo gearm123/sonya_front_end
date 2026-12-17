@@ -9,9 +9,28 @@ import { cardCls } from './ui'
 import Photo from './Photo'
 import { SERVICE_PHOTO } from '../content/innerPhotos'
 
-export default function ServiceCard({ service, thumb = false }: { service: Service & { slug: ServiceSlug }; thumb?: boolean }) {
+export default function ServiceCard({ service, thumb = false, photo = false }: { service: Service & { slug: ServiceSlug }; thumb?: boolean; photo?: boolean }) {
   const { locale } = useLanguage()
   const { title, short } = service.text[locale]
+  if (photo) {
+    // Compact photo card: edge-to-edge image on top, title and one line underneath.
+    return (
+      <Link to={pathFor(`service-${service.slug}` as const, locale)} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white transition duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+        <div className="overflow-hidden">
+          <Photo
+            name={SERVICE_PHOTO[service.slug].name}
+            alt={SERVICE_PHOTO[service.slug].alt[locale]}
+            sizes="(min-width: 1200px) 280px, (min-width: 640px) 45vw, 100vw"
+            className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+          />
+        </div>
+        <div className="p-4">
+          <h3 className="text-base font-extrabold text-navy">{title}</h3>
+          <p className="mt-1 line-clamp-2 text-sm text-ink/80">{short}</p>
+        </div>
+      </Link>
+    )
+  }
   return (
     <Link to={pathFor(`service-${service.slug}` as const, locale)} className={`${cardCls} group flex h-full flex-col`}>
       {thumb && (
