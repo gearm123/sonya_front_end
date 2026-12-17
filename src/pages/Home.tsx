@@ -67,6 +67,7 @@ export default function Home() {
       <section className="relative isolate overflow-hidden bg-white pb-12 pt-6 md:py-20">
         <Container className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr] md:gap-10">
           <div>
+            <Logo variant="full" className="mb-6 h-auto w-[140px] md:mb-8 md:w-[180px]" />
             <p className="mb-3 text-sm text-ink/70">{h.hero.eyebrow}</p>
             <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">
               <span className="mb-2 block text-base font-medium text-gold-dark">{h.hero.kicker}</span>{' '}
@@ -95,10 +96,6 @@ export default function Home() {
               priority
               className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl md:aspect-[4/5]"
             />
-            {/* Her logo badge straddles the bottom edge, on the side away from the person's face. */}
-            <div className="absolute -bottom-8 left-3 w-[6.5rem] rounded-[20px] bg-white p-2 shadow-lg ring-1 ring-gold/40 md:-bottom-12 md:left-auto md:right-4 md:w-[8.75rem]">
-              <Logo variant="full" className="h-auto w-full" />
-            </div>
             <HeroCards />
           </div>
         </Container>
