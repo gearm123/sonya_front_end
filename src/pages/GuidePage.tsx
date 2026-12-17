@@ -52,7 +52,7 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-navy md:text-4xl">{c.h1}</h1>
           <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
           <p className="mt-5 flex items-center gap-3 text-sm text-ink/70">
-            <SoniaPortrait className="size-10 shrink-0 !rounded-full !shadow-none" logoClass="w-[78%]" />
+            <SoniaPortrait avatar className="size-10 shrink-0" />
             <span>
             {ui.by}{' '}
             <Link className="font-medium text-navy underline hover:text-gold-dark" to={pathFor('about', locale)}>

@@ -4,6 +4,7 @@ import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
 import IntroVideo from '../components/IntroVideo'
+import { ABOUT_INTRO } from '../content/clients'
 import { Container, LinkButton, Section, cardCls } from '../components/ui'
 import { PAGES } from '../content/pages'
 import { siteInfo } from '../content/siteInfo'
@@ -22,8 +23,10 @@ export default function About() {
       <section className="bg-white py-16">
         <Container className="grid items-start gap-10 md:grid-cols-[1fr_1.6fr]">
           {/* TODO(real-data): replace with her photo */}
-          <SoniaPortrait alt={p.portraitAlt} className="mx-auto aspect-[4/5] w-full max-w-xs" logoClass="w-[80%]" />
+          <SoniaPortrait alt={p.portraitAlt} className="mx-auto aspect-[4/5] w-full max-w-xs" />
           <div>
+            {/* TODO(real-data): replace this intro with her real bio once confirmed */}
+            <p className="mb-10 text-lg text-ink/80">{ABOUT_INTRO[locale]}</p>
             {siteInfo.confirmed.bio && (
               <>
                 <h2 className="text-2xl font-bold text-navy">{p.bioTitle}</h2>
@@ -33,7 +36,7 @@ export default function About() {
             )}
             <IntroVideo />
 
-            <h2 className={`${siteInfo.confirmed.bio ? 'mt-10 ' : ''}text-2xl font-bold text-navy`}>{p.qualificationsTitle}</h2>
+            <h2 className="text-2xl font-bold text-navy">{p.qualificationsTitle}</h2>
             <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />
             <ul className="mt-5 space-y-3 text-lg text-ink/80">
               {siteInfo.credentials.map((c) => (

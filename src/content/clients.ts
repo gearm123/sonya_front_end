@@ -81,3 +81,17 @@ export const HERO_ALT: Record<Locale, string> = {
   en: 'A smiling small-business owner in her shop',
   ru: 'Улыбающаяся владелица небольшого магазина',
 }
+
+/** Service-page sidebar. */
+export const SIDEBAR: Record<Locale, { title: string }> = {
+  he: { title: 'יש לכם שאלה? דברו עם סוניה' },
+  en: { title: 'Have a question? Talk to Sonia' },
+  ru: { title: 'Есть вопрос? Поговорите с Соней' },
+}
+
+/** About intro, written only from known facts. TODO(real-data): replace with her real bio (siteInfo.bio). */
+export const ABOUT_INTRO: Record<Locale, string> = {
+  he: 'סוניה בלקינד אטיאס היא רואת חשבון מוסמכת באור עקיבא, בעלת תעודת בודקת שכר ובוגרת קורס דירקטורים, המכהנת כחברת ועד מנהל בעמותות. היא מעניקה שירות בעברית וברוסית, כולל שירות ללא ניירת בוואטסאפ ובמייל. יחס אישי, זמינות גבוהה ושקיפות מלאה בכל שלב.',
+  en: 'Sonia Balkind Atias is a licensed CPA in Or Akiva. She holds a payroll auditor certificate, is a graduate of a directors course and serves on the boards of non-profit organizations. She works in Hebrew and Russian, with a paperless service by WhatsApp and email. Personal attention, high availability and full transparency at every step.',
+  ru: 'Соня Балкинд-Атиас — лицензированный бухгалтер-аудитор (CPA) в Ор-Акиве. У неё есть удостоверение аудитора по заработной плате, она выпускница курса директоров и входит в правление некоммерческих организаций. Работает на иврите и русском, в том числе без бумажной волокиты — через WhatsApp и электронную почту. Личное внимание, высокая доступность и полная прозрачность на каждом этапе.',
+}

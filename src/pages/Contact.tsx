@@ -8,7 +8,7 @@ import ServiceSelect from '../components/ServiceSelect'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { Field, NetlifyForm } from '../components/forms'
 import { telHref, wazeHref, whatsappHref } from '../components/links'
-import { LinkButton, Section, cardCls } from '../components/ui'
+import { Container, LinkButton, Section, cardCls } from '../components/ui'
 import { PAGES } from '../content/pages'
 import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
@@ -41,7 +41,8 @@ export default function Contact() {
       <Seo title={p.metaTitle} description={p.metaDescription} crumbs={[{ routeId: 'contact' }]} />
       <PageHeader h1={p.h1} intro={p.intro} photo={<Photo name={PAGE_PHOTO.contact.name} alt={PAGE_PHOTO.contact.alt[locale]} sizes="(min-width: 1200px) 440px, 40vw" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-[0_8px_30px_rgba(1,35,80,0.12)]" />} />
 
-      <Section title={t.footer.contactTitle}>
+      <section className="bg-white py-16 md:py-24">
+        <Container>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((c, i) => (
             <li key={i} className={`${cardCls} flex items-start gap-4`}>
@@ -67,7 +68,8 @@ export default function Contact() {
         <div className="mt-4">
           <LinkButton href={wazeHref()} external variant="outline">{t.footer.waze}</LinkButton>
         </div>
-      </Section>
+      </Container>
+      </section>
 
       <Section title={p.formTitle} tone="offwhite">
         <div className="max-w-2xl">

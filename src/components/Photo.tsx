@@ -22,7 +22,7 @@ export default function Photo({
   const set = (ext: string) => setOf(p, ext)
   const m = mobile ? PHOTOS[mobile] : undefined
   return (
-    <picture>
+    <picture className="contents">
       {m && <source media="(max-width: 767px)" type="image/avif" srcSet={setOf(m, 'avif')} sizes={sizes} />}
       {m && <source media="(max-width: 767px)" type="image/webp" srcSet={setOf(m, 'webp')} sizes={sizes} />}
       <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
