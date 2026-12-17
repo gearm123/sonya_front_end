@@ -27,6 +27,26 @@ import { pathFor } from '../routes'
 
 const previewFaqs = HOME_FAQ_IDS.map((id) => FAQ_GROUPS.flatMap((g) => g.items).find((i) => i.id === id)!)
 
+const HERO_ACCENT = { he: 'בטוחות', en: 'safe hands', ru: 'надёжных руках' } as const
+
+/** Headline with one gold-highlighted phrase and a hand-drawn swoosh underneath. */
+function AccentTitle({ title, accent }: { title: string; accent: string }) {
+  const i = title.indexOf(accent)
+  if (i < 0) return <>{title}</>
+  return (
+    <>
+      {title.slice(0, i)}
+      <span className="relative inline-block whitespace-nowrap text-gold-dark">
+        {accent}
+        <svg aria-hidden="true" viewBox="0 0 120 10" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-1.5 h-2 w-full text-gold md:-bottom-2 md:h-2.5">
+          <path d="M2 7 C 30 2, 70 2, 118 5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      </span>
+      {title.slice(i + accent.length)}
+    </>
+  )
+}
+
 export default function Home() {
   const { t, locale } = useLanguage()
   const h = t.home
@@ -44,13 +64,13 @@ export default function Home() {
       <Seo title={h.metaTitle} description={h.metaDescription} />
 
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-white py-6 md:py-20">
+      <section className="relative isolate overflow-hidden bg-white pb-12 pt-6 md:py-20">
         <Container className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr] md:gap-10">
           <div>
             <p className="mb-3 text-sm text-ink/70">{h.hero.eyebrow}</p>
             <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">
               <span className="mb-2 block text-base font-medium text-gold-dark">{h.hero.kicker}</span>{' '}
-              {h.hero.title}
+              <AccentTitle title={h.hero.title} accent={HERO_ACCENT[locale]} />
             </h1>
             <p className="mt-3 max-w-xl text-[17px] text-ink/80">{h.hero.subtitle}</p>
             {/* Below md the fixed bottom contact bar already offers these actions. */}
@@ -75,8 +95,8 @@ export default function Home() {
               priority
               className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl md:aspect-[4/5]"
             />
-            {/* Her logo stays in the hero as a small badge. */}
-            <div className="absolute end-3 top-3 w-[6.5rem] rounded-[20px] bg-white p-2 shadow-lg ring-1 ring-gold/40 md:end-4 md:top-4 md:w-[8.75rem]">
+            {/* Her logo badge straddles the bottom edge, on the side away from the person's face. */}
+            <div className="absolute -bottom-8 left-3 w-[6.5rem] rounded-[20px] bg-white p-2 shadow-lg ring-1 ring-gold/40 md:-bottom-12 md:left-auto md:right-4 md:w-[8.75rem]">
               <Logo variant="full" className="h-auto w-full" />
             </div>
             <HeroCards />
