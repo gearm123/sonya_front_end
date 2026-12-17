@@ -11,7 +11,7 @@ import { SERVICE_PHOTO } from '../content/innerPhotos'
 
 export default function ServiceCard({ service, thumb = false, photo = false }: { service: Service & { slug: ServiceSlug }; thumb?: boolean; photo?: boolean }) {
   const { locale } = useLanguage()
-  const { title, short } = service.text[locale]
+  const { title, short, cardLine } = service.text[locale]
   if (photo) {
     // Compact photo card: edge-to-edge image on top, title and one line underneath.
     return (
@@ -26,7 +26,7 @@ export default function ServiceCard({ service, thumb = false, photo = false }: {
         </div>
         <div className="p-4">
           <h3 className="text-base font-extrabold text-navy">{title}</h3>
-          <p className="mt-1 line-clamp-2 text-sm text-ink/80">{short}</p>
+          <p className="mt-1 text-sm text-ink/80">{cardLine}</p>
         </div>
       </Link>
     )

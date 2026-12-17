@@ -10,9 +10,9 @@ mkdirSync(out, { recursive: true })
 
 // name -> source file, aspect ratio (w/h) of the crop, focal point (0-1) the crop is centred on.
 const PHOTOS = {
-  'freelancer-cafe': { file: '98nWslqK3Cg.jpg', ratio: 4 / 3, x: 0.68, y: 0.5 },
+  'freelancer-cafe': { file: 'RPCgAsRHh34.jpg', ratio: 4 / 3, x: 0.78, y: 0.45 },
   'business-owner': { file: 'o0WJ8AlIPJE.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 },
-  'couple-home': { file: 'DQdilc0v6u8.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 },
+  'couple-home': { file: 'px6963047.jpg', ratio: 4 / 3, x: 0.5, y: 0.45 },
   'consultation': { file: 'W3Jl3jREpDY.jpg', ratio: 4 / 5, x: 0.72, y: 0.4, scale: 0.78 },
   'cta-owner': { file: 'zhz_mFM2ecc.jpg', ratio: 3 / 2, x: 0.5, y: 0.5 },
 }
@@ -34,8 +34,8 @@ for (const [name, b] of Object.entries(BANNERS)) {
   PHOTOS[name] = { file: b.file, ratio: 16 / 9, x: b.x ?? 0.5, y: b.y }
   PHOTOS[`${name}-wide`] = { file: b.file, ratio: 21 / 9, x: b.x ?? 0.5, y: b.y }
 }
-PHOTOS['hero-owner'] = { file: 'PqZNF90tfyU.jpg', ratio: 4 / 5, x: 0.52, y: 0.5 }
-PHOTOS['hero-owner-43'] = { file: 'PqZNF90tfyU.jpg', ratio: 4 / 3, x: 0.52, y: 0.5 }
+PHOTOS['hero-owner'] = { file: 'px4473399.jpg', ratio: 4 / 5, x: 0.74, y: 0.5 }
+PHOTOS['hero-owner-43'] = { file: 'px4473399.jpg', ratio: 4 / 3, x: 0.7, y: 0.5 }
 PHOTOS['contact-office'] = { file: '5h0ZlhGzBB0.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 }
 PHOTOS['book-table'] = { file: 'm0B-uK0GNAM.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 }
 
