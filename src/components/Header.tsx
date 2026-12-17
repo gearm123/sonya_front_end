@@ -160,12 +160,12 @@ export default function Header() {
     <header
       className={`sticky top-0 ${menuOpen ? 'z-[60]' : 'z-40'} border-b border-gray-200 bg-white transition-shadow ${scrolled ? 'shadow-sm' : ''}`}
     >
-      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-1 px-2 sm:gap-3 sm:px-4 xl:gap-4 xl:px-5">
-        <Link to={pathFor('home', locale)} className={`me-auto flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-sm leading-tight sm:gap-2.5 xl:me-0 ${fb}`}>
+      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-0 px-2 sm:gap-3 sm:px-4 xl:gap-4 xl:px-5">
+        <Link to={pathFor('home', locale)} className={`me-auto flex min-h-11 min-w-0 items-center gap-1 whitespace-nowrap rounded-sm leading-tight sm:gap-2.5 xl:me-0 ${fb}`}>
           <Logo variant="mark" className="h-10 w-auto min-[400px]:h-11 sm:h-[52px]" />
-          <span className="flex flex-col">
-          <span className="text-[12px] font-bold text-navy sm:text-[17px]">{LOGO[locale].name}</span>
-          <span className="text-[10px] text-navy/60 sm:text-xs">{LOGO[locale].sub}</span>
+          <span className="flex min-w-0 flex-col">
+          <span className="truncate text-[11px] min-[380px]:text-[12px] font-bold text-navy sm:text-[17px]">{LOGO[locale].name}</span>
+          <span className="truncate text-[10px] text-navy/60 sm:text-xs">{LOGO[locale].sub}</span>
           </span>
         </Link>
 

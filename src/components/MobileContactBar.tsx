@@ -5,14 +5,14 @@ import { pathFor } from '../routes'
 import WhatsAppIcon from './WhatsAppIcon'
 import { telHref, whatsappHref } from './links'
 
-const btn = 'flex min-h-16 flex-col items-center justify-center gap-0.5 py-1 text-xs leading-[1.15] font-medium text-center'
+const btn = 'flex min-h-16 flex-col items-center justify-center gap-0.5 px-1 py-1 text-[11px] min-[380px]:text-xs leading-[1.15] font-medium text-center [overflow-wrap:anywhere]'
 
 export default function MobileContactBar() {
   const { t, locale } = useLanguage()
   return (
     <nav
       aria-label={t.contactBar.aria}
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgba(0,0,0,0.12)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[repeat(3,minmax(0,1fr))] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgba(0,0,0,0.12)] md:hidden"
     >
       <a href={telHref(siteInfo.phones.mobile)} className={`${btn} text-navy`}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

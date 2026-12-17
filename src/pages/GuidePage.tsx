@@ -51,7 +51,7 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
           </nav>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-navy md:text-4xl">{c.h1}</h1>
           <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
-          <p className="mt-5 flex items-center gap-3 text-sm text-ink/70">
+          <div className="mt-5 flex items-center gap-3 text-sm text-ink/70">
             <SoniaPortrait avatar className="size-10 shrink-0" />
             <span>
             {ui.by}{' '}
@@ -61,7 +61,7 @@ export default function GuidePage({ slug }: { slug: GuideSlug }) {
             {' · '}
             {ui.updated} <time dateTime={guide.updated}>{updated}</time>
             </span>
-          </p>
+          </div>
           <p className="mt-5 max-w-3xl text-lg text-ink/80">{c.intro}</p>
           <div className="mt-8">
             <Photo

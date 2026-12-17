@@ -122,7 +122,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 text-xs text-offwhite/70">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 max-md:pr-20 py-2 text-xs text-offwhite/70">
           <span>{format(t.footer.rights, { year })}</span>
           <div className="flex gap-4">
             <Link className={a} to={pathFor('accessibility', locale)}>{t.footer.accessibility}</Link>
