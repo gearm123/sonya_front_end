@@ -2,7 +2,6 @@ import { ArrowRight, Mail, Phone } from 'lucide-react'
 import { Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ChatIllustration from '../components/ChatIllustration'
-import Logo from '../components/Logo'
 import SoniaPortrait from '../components/SoniaPortrait'
 import IntroVideo from '../components/IntroVideo'
 import HeroCards, { PayslipsCard } from '../components/HeroCards'
@@ -67,7 +66,6 @@ export default function Home() {
       <section className="relative isolate overflow-hidden bg-white pb-12 pt-6 md:py-20">
         <Container className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr] md:gap-10">
           <div>
-            <Logo variant="full" className="mb-6 h-auto w-[140px] md:mb-8 md:w-[180px]" />
             <p className="mb-3 text-sm text-ink/70">{h.hero.eyebrow}</p>
             <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">
               <span className="mb-2 block text-base font-medium text-gold-dark">{h.hero.kicker}</span>{' '}
