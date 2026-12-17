@@ -2,6 +2,8 @@ import { Clock, Mail, MapPin, Phone, Printer } from 'lucide-react'
 import Seo from '../components/Seo'
 import CtaBand from '../components/CtaBand'
 import PageHeader from '../components/PageHeader'
+import Photo from '../components/Photo'
+import { PAGE_PHOTO } from '../content/innerPhotos'
 import ServiceSelect from '../components/ServiceSelect'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { Field, NetlifyForm } from '../components/forms'
@@ -37,7 +39,7 @@ export default function Contact() {
   return (
     <>
       <Seo title={p.metaTitle} description={p.metaDescription} crumbs={[{ routeId: 'contact' }]} />
-      <PageHeader h1={p.h1} intro={p.intro} />
+      <PageHeader h1={p.h1} intro={p.intro} photo={<Photo name={PAGE_PHOTO.contact.name} alt={PAGE_PHOTO.contact.alt[locale]} sizes="(min-width: 1200px) 440px, 40vw" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-[0_8px_30px_rgba(1,35,80,0.12)]" />} />
 
       <Section title={t.footer.contactTitle}>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

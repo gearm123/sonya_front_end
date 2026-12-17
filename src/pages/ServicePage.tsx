@@ -11,6 +11,8 @@ import { SERVICES, type ServiceSlug } from '../content/services'
 import { PAPERLESS } from '../content/paperless'
 import { SERVICE_CONTENT } from '../content/services/index'
 import { useLanguage } from '../context/LanguageContext'
+import { SERVICE_PHOTO } from '../content/innerPhotos'
+import Photo from '../components/Photo'
 import { pathFor } from '../routes'
 
 function CheckList({ items }: { items: string[] }) {
@@ -56,6 +58,16 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-navy md:text-4xl">{content.h1}</h1>
           <span className="mt-5 block h-0.5 w-14 bg-gold" aria-hidden="true" />
           <p className="mt-5 max-w-3xl text-lg text-ink/80">{content.intro}</p>
+          <div className="mt-8 rounded-3xl shadow-[0_8px_30px_rgba(1,35,80,0.10)]">
+            <Photo
+              name={`${SERVICE_PHOTO[slug].name}-wide`}
+              mobile={SERVICE_PHOTO[slug].name}
+              alt={SERVICE_PHOTO[slug].alt[locale]}
+              sizes="(min-width: 1200px) 1152px, 100vw"
+              priority
+              className="aspect-[16/9] w-full rounded-3xl object-cover md:aspect-[21/9]"
+            />
+          </div>
           <div className="mt-8 hidden flex-wrap gap-3 md:flex">
             <LinkButton to={pathFor('book-meeting', locale)} variant="gold">{t.nav.bookMeeting}</LinkButton>
             <LinkButton href={whatsappHref(t.whatsapp.message)} external variant="outline">

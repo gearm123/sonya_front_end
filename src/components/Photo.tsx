@@ -7,17 +7,24 @@ export default function Photo({
   sizes,
   className = '',
   priority = false,
+  mobile,
 }: {
   name: PhotoName
   alt: string
   sizes: string
   className?: string
   priority?: boolean
+  /** Different file used below the md breakpoint. */
+  mobile?: PhotoName
 }) {
   const p = PHOTOS[name]
-  const set = (ext: string) => `/photos/${p.base}-800.${ext} ${p.w[0]}w, /photos/${p.base}-1600.${ext} ${p.w[1]}w`
+  const setOf = (d: (typeof PHOTOS)[PhotoName], ext: string) => `/photos/${d.base}-800.${ext} ${d.w[0]}w, /photos/${d.base}-1600.${ext} ${d.w[1]}w`
+  const set = (ext: string) => setOf(p, ext)
+  const m = mobile ? PHOTOS[mobile] : undefined
   return (
     <picture>
+      {m && <source media="(max-width: 767px)" type="image/avif" srcSet={setOf(m, 'avif')} sizes={sizes} />}
+      {m && <source media="(max-width: 767px)" type="image/webp" srcSet={setOf(m, 'webp')} sizes={sizes} />}
       <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
       <img

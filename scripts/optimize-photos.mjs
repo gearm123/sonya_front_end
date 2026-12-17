@@ -17,6 +17,26 @@ const PHOTOS = {
   'cta-owner': { file: 'zhz_mFM2ecc.jpg', ratio: 3 / 2, x: 0.5, y: 0.5 },
 }
 
+
+// Inner-page banners: each gets a 16:9 file (mobile, card thumbnails) and a 21:9 "-wide" file (desktop).
+const BANNERS = {
+  'svc-bookkeeping': { file: 'MGaFENpDCsw.jpg', y: 0.5 },
+  'svc-payroll': { file: 'Of_m3hMsoAA.jpg', y: 0.3 },
+  'svc-tax-refunds': { file: 'DQdilc0v6u8.jpg', y: 0.45 },
+  'svc-annual-reports': { file: '98nWslqK3Cg.jpg', x: 0.68, y: 0.4 },
+  'svc-financial-audit': { file: 'Qobkkql5olU.jpg', y: 0.5 },
+  'svc-internal-audit': { file: 'YyJNda7nsPo.jpg', y: 0.5 },
+  'svc-business-consulting': { file: '4Wvd0U9DYP4.jpg', y: 0.4 },
+  'area-sea': { file: 'cGp4gJAG2Fw.jpg', y: 0.5 },
+  'area-street': { file: 'UaGnwqb-Kqg.jpg', y: 0.55 },
+}
+for (const [name, b] of Object.entries(BANNERS)) {
+  PHOTOS[name] = { file: b.file, ratio: 16 / 9, x: b.x ?? 0.5, y: b.y }
+  PHOTOS[`${name}-wide`] = { file: b.file, ratio: 21 / 9, x: b.x ?? 0.5, y: b.y }
+}
+PHOTOS['contact-office'] = { file: '5h0ZlhGzBB0.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 }
+PHOTOS['book-table'] = { file: 'm0B-uK0GNAM.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 }
+
 for (const [name, p] of Object.entries(PHOTOS)) {
   const img = sharp(new URL(p.file, src).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
   const { width, height } = await img.metadata()

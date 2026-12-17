@@ -18,7 +18,7 @@ export default function ServicesIndex() {
           <p className="mt-5 max-w-3xl text-lg text-ink/80">{s.intro}</p>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((svc) => (
-              <li key={svc.slug}><ServiceCard service={svc} /></li>
+              <li key={svc.slug}><ServiceCard service={svc} thumb /></li>
             ))}
           </ul>
         </Container>
