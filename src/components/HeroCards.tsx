@@ -69,22 +69,3 @@ export default function HeroCards() {
     </div>
   )
 }
-
-/** The "payslips sent" card alone, floating over the corner of its parent (which must be relative). */
-export function PayslipsCard({ position }: { position: string }) {
-  const { locale } = useLanguage()
-  const ref = useRef<HTMLDivElement>(null)
-  useMotion(ref, animateCards, locale)
-  return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0">
-      <Card position={position}>
-        <p className="flex items-center gap-2">
-          {TEXT[locale].payslips}
-          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#0e7466] text-white">
-            <Check size={13} strokeWidth={3} />
-          </span>
-        </p>
-      </Card>
-    </div>
-  )
-}

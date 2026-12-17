@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import ChatIllustration from '../components/ChatIllustration'
 import SoniaPortrait from '../components/SoniaPortrait'
 import IntroVideo from '../components/IntroVideo'
-import HeroCards, { PayslipsCard } from '../components/HeroCards'
+import HeroCards from '../components/HeroCards'
 import Photo from '../components/Photo'
 import Seo from '../components/Seo'
 import { Container, LinkButton, Pill, Section } from '../components/ui'
@@ -193,7 +193,6 @@ export default function Home() {
           </ul>
           <div className="relative mx-auto w-full max-w-md">
             <Photo name="consultation" alt={who.consultAlt} sizes="(min-width: 768px) 440px, 90vw" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-gold/40" />
-            <PayslipsCard position="-start-3 bottom-8 md:-start-8" />
           </div>
         </div>
       </Section>
