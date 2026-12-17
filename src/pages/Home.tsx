@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import ChatIllustration from '../components/ChatIllustration'
 import SoniaPortrait from '../components/SoniaPortrait'
 import IntroVideo from '../components/IntroVideo'
-import HeroCards from '../components/HeroCards'
+import ClientFileDashboard from '../components/ClientFileDashboard'
 import Photo from '../components/Photo'
 import Seo from '../components/Seo'
 import { Container, LinkButton, Pill, Section } from '../components/ui'
@@ -18,7 +18,7 @@ import { telHref, whatsappHref } from '../components/links'
 import { FAQ_GROUPS, FAQ_PAGE, HOME_FAQ_IDS } from '../content/faq'
 import { SERVICES } from '../content/services'
 import { LABELS } from '../content/labels'
-import { HERO_ALT, MEET_SONIA, TRUST, WHO_WE_HELP } from '../content/clients'
+import { MEET_SONIA, TRUST, WHO_WE_HELP } from '../content/clients'
 import { PAPERLESS } from '../content/paperless'
 import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
@@ -83,18 +83,8 @@ export default function Home() {
               </LinkButton>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-md">
-            {/* One soft, blurred gold shape behind the photo. */}
-            <span aria-hidden="true" className="pointer-events-none absolute -end-10 -top-10 -z-10 size-64 rounded-full bg-gold/30 blur-3xl md:size-80" />
-            <Photo
-              name="hero-owner"
-              mobile="hero-owner-43"
-              alt={HERO_ALT[locale]}
-              sizes="(min-width: 768px) 448px, 100vw"
-              priority
-              className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl md:aspect-[4/5]"
-            />
-            <HeroCards />
+          <div className="mb-12 md:mb-8">
+            <ClientFileDashboard />
           </div>
         </Container>
       </section>

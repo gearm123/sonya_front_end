@@ -11,8 +11,6 @@ const HOME = {
   family: { base: 'couple-home', w: [800, 1600], ratio: [4, 3] },
   consultation: { base: 'consultation', w: [800, 832], ratio: [4, 5] },
   cta: { base: 'cta-owner', w: [800, 1600], ratio: [3, 2] },
-  'hero-owner': { base: 'hero-owner', w: [800, 1066], ratio: [4, 5] },
-  'hero-owner-43': { base: 'hero-owner-43', w: [800, 1600], ratio: [4, 3] },
   'about-table': { base: 'about-table', w: [800, 1066], ratio: [4, 5] },
   'contact-office': { base: 'contact-office', w: [800, 1600], ratio: [4, 3] },
   'book-table': { base: 'book-table', w: [800, 1600], ratio: [4, 3] },

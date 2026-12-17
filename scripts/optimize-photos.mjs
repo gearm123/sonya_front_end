@@ -34,8 +34,6 @@ for (const [name, b] of Object.entries(BANNERS)) {
   PHOTOS[name] = { file: b.file, ratio: 16 / 9, x: b.x ?? 0.5, y: b.y }
   PHOTOS[`${name}-wide`] = { file: b.file, ratio: 21 / 9, x: b.x ?? 0.5, y: b.y }
 }
-PHOTOS['hero-owner'] = { file: 'px4473399.jpg', ratio: 4 / 5, x: 0.74, y: 0.5 }
-PHOTOS['hero-owner-43'] = { file: 'px4473399.jpg', ratio: 4 / 3, x: 0.7, y: 0.5 }
 PHOTOS['about-table'] = { file: 'Lo6OIm82gTs.jpg', ratio: 4 / 5, x: 0.5, y: 0.5 }
 PHOTOS['contact-office'] = { file: '5h0ZlhGzBB0.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 }
 PHOTOS['book-table'] = { file: 'm0B-uK0GNAM.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 }

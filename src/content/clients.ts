@@ -76,11 +76,6 @@ export const TRUST: Record<Locale, { title: string; text: string }[]> = {
   ],
 }
 
-export const HERO_ALT: Record<Locale, string> = {
-  he: 'בעלת עסק מחייכת בחנות שלה',
-  en: 'A smiling small-business owner in her shop',
-  ru: 'Улыбающаяся владелица небольшого магазина',
-}
 
 /** Service-page sidebar. */
 export const SIDEBAR: Record<Locale, { title: string }> = {
