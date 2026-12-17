@@ -1,0 +1,35 @@
+// Crops and optimizes the Home page photos: AVIF + WebP at 800px and 1600px wide.
+// Originals live in photos-src/ (not committed; see public/photos/CREDITS.md for sources).
+//   node scripts/optimize-photos.mjs
+import sharp from 'sharp'
+import { mkdirSync } from 'node:fs'
+
+const src = new URL('../photos-src/', import.meta.url)
+const out = new URL('../public/photos/', import.meta.url)
+mkdirSync(out, { recursive: true })
+
+// name -> source file, aspect ratio (w/h) of the crop, focal point (0-1) the crop is centred on.
+const PHOTOS = {
+  'freelancer-cafe': { file: '98nWslqK3Cg.jpg', ratio: 4 / 3, x: 0.68, y: 0.5 },
+  'business-owner': { file: 'o0WJ8AlIPJE.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 },
+  'couple-home': { file: 'DQdilc0v6u8.jpg', ratio: 4 / 3, x: 0.5, y: 0.5 },
+  'consultation': { file: 'W3Jl3jREpDY.jpg', ratio: 4 / 5, x: 0.72, y: 0.4, scale: 0.78 },
+  'cta-owner': { file: 'zhz_mFM2ecc.jpg', ratio: 3 / 2, x: 0.5, y: 0.5 },
+}
+
+for (const [name, p] of Object.entries(PHOTOS)) {
+  const img = sharp(new URL(p.file, src).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
+  const { width, height } = await img.metadata()
+  let cw = Math.round(Math.min(width, height * p.ratio) * (p.scale ?? 1))
+  let ch = Math.round(cw / p.ratio)
+  const left = Math.max(0, Math.min(width - cw, Math.round(p.x * width - cw / 2)))
+  const top = Math.max(0, Math.min(height - ch, Math.round(p.y * height - ch / 2)))
+  const cropped = await img.extract({ left, top, width: cw, height: ch }).toBuffer()
+  for (const w of [800, 1600]) {
+    const base = sharp(cropped).resize({ width: w, withoutEnlargement: true })
+    const h = Math.round(Math.min(w, cw) / p.ratio)
+    await base.clone().avif({ quality: 55 }).toFile(new URL(`${name}-${w}.avif`, out).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
+    await base.clone().webp({ quality: 78 }).toFile(new URL(`${name}-${w}.webp`, out).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
+    console.log(name, w, `${Math.min(w, cw)}x${h}`)
+  }
+}

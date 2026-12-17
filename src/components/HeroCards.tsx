@@ -43,13 +43,13 @@ export default function HeroCards() {
 
   return (
     <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0">
-      <Card position="-start-6 top-6">
+      <Card position="-start-6 top-6 hidden md:block">
         <p>{t.report}</p>
         <span className="mt-2 block h-1.5 w-full overflow-hidden rounded-full bg-navy/10">
           <span className="block h-full w-3/5 rounded-full bg-gold" />
         </span>
       </Card>
-      <Card position="-end-6 bottom-12">
+      <Card position="-end-3 -bottom-4 md:-end-6 md:bottom-12">
         <p className="flex items-center gap-2">
           {t.payslips}
           <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#0e7466] text-white">
@@ -57,13 +57,32 @@ export default function HeroCards() {
           </span>
         </p>
       </Card>
-      <Card position="-start-4 -bottom-5">
+      <Card position="-start-4 -bottom-5 hidden md:block">
         <p className="flex items-center gap-2">
           <span className="relative me-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0e7466] text-white">
             <WhatsAppIcon size={16} />
             <span className="absolute -end-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-navy">3</span>
           </span>
           {t.documents}
+        </p>
+      </Card>
+    </div>
+  )
+}
+
+/** The "payslips sent" card alone, floating over the corner of its parent (which must be relative). */
+export function PayslipsCard({ position }: { position: string }) {
+  const { locale } = useLanguage()
+  const ref = useRef<HTMLDivElement>(null)
+  useMotion(ref, animateCards, locale)
+  return (
+    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <Card position={position}>
+        <p className="flex items-center gap-2">
+          {TEXT[locale].payslips}
+          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#0e7466] text-white">
+            <Check size={13} strokeWidth={3} />
+          </span>
         </p>
       </Card>
     </div>

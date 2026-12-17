@@ -1,0 +1,48 @@
+import type { Locale } from '../i18n/types'
+import type { ServiceSlug } from './services'
+import type { PhotoName } from './photos'
+
+export interface ClientCard {
+  photo: PhotoName
+  service: ServiceSlug
+  title: string
+  text: string
+  alt: string
+}
+
+/** "Who we help" section on Home. */
+export const WHO_WE_HELP: Record<Locale, { label: string; title: string; cards: ClientCard[]; consultAlt: string; ctaAlt: string }> = {
+  he: {
+    label: 'הלקוחות שלנו',
+    title: 'למי אנחנו עוזרים',
+    cards: [
+      { photo: 'freelancer', service: 'bookkeeping', title: 'עצמאים ופרילנסרים', text: 'הנהלת חשבונות פשוטה, כדי שתעבדו בראש שקט.', alt: 'פרילנסרית עובדת עם מחשב נייד בבית קפה' },
+      { photo: 'business', service: 'business-consulting', title: 'עסקים קטנים', text: 'ייעוץ וליווי שוטף שעוזרים לעסק לצמוח.', alt: 'בעל עסק מחייך' },
+      { photo: 'family', service: 'tax-refunds', title: 'שכירים ומשפחות', text: 'בדיקת זכאות והחזרי מס, בלי כאב ראש.', alt: 'זוג עובר על מסמכים בבית' },
+    ],
+    consultAlt: 'פגישת ייעוץ ידידותית ליד שולחן',
+    ctaAlt: 'בעל עסק מחייך בחוץ',
+  },
+  en: {
+    label: 'Our clients',
+    title: 'Who we help',
+    cards: [
+      { photo: 'freelancer', service: 'bookkeeping', title: 'Self-employed and freelancers', text: 'Simple bookkeeping so you can work with peace of mind.', alt: 'A freelancer working on a laptop in a café' },
+      { photo: 'business', service: 'business-consulting', title: 'Small businesses', text: 'Ongoing advice and support that helps your business grow.', alt: 'A smiling business owner' },
+      { photo: 'family', service: 'tax-refunds', title: 'Employees and families', text: 'Checking your eligibility and claiming tax refunds, hassle-free.', alt: 'A couple going over papers at home' },
+    ],
+    consultAlt: 'A friendly consultation at a table',
+    ctaAlt: 'A smiling business owner outdoors',
+  },
+  ru: {
+    label: 'Наши клиенты',
+    title: 'Кому мы помогаем',
+    cards: [
+      { photo: 'freelancer', service: 'bookkeeping', title: 'Самозанятые и фрилансеры', text: 'Простой бухучёт, чтобы вы работали спокойно.', alt: 'Фрилансер с ноутбуком в кафе' },
+      { photo: 'business', service: 'business-consulting', title: 'Малый бизнес', text: 'Постоянные консультации и поддержка для роста вашего бизнеса.', alt: 'Улыбающийся владелец бизнеса' },
+      { photo: 'family', service: 'tax-refunds', title: 'Наёмные работники и семьи', text: 'Проверим право на возврат налога и оформим его без хлопот.', alt: 'Пара разбирает документы дома' },
+    ],
+    consultAlt: 'Дружеская консультация за столом',
+    ctaAlt: 'Улыбающийся владелец бизнеса на улице',
+  },
+}

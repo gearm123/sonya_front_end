@@ -1,7 +1,9 @@
 import { ArrowRight, FileText, Mail, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import ChatIllustration from '../components/ChatIllustration'
 import Logo from '../components/Logo'
-import HeroCards from '../components/HeroCards'
+import HeroCards, { PayslipsCard } from '../components/HeroCards'
+import Photo from '../components/Photo'
 import Seo from '../components/Seo'
 import { Container, LinkButton, Pill, Section } from '../components/ui'
 import CtaBand from '../components/CtaBand'
@@ -14,6 +16,7 @@ import { telHref, whatsappHref } from '../components/links'
 import { FAQ_GROUPS, FAQ_PAGE, HOME_FAQ_IDS } from '../content/faq'
 import { SERVICES } from '../content/services'
 import { LABELS } from '../content/labels'
+import { WHO_WE_HELP } from '../content/clients'
 import { PAPERLESS } from '../content/paperless'
 import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
@@ -25,6 +28,7 @@ export default function Home() {
   const { t, locale, format } = useLanguage()
   const h = t.home
   const labels = LABELS[locale]
+  const who = WHO_WE_HELP[locale]
   const paperless = PAPERLESS[locale]
   const book = pathFor('book-meeting', locale)
   const wa = whatsappHref(t.whatsapp.message)
@@ -37,7 +41,7 @@ export default function Home() {
       <section className="relative isolate overflow-hidden bg-offwhite py-6 md:py-24">
         {/* Faint grid, fading out toward the edges. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(1_35_80/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(1_35_80/0.04)_1px,transparent_1px)] bg-size-[40px_40px] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
-        <Container className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+        <Container className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr] md:gap-10">
           <div>
             <p className="mb-3 text-sm text-ink/70">{h.hero.eyebrow}</p>
             <h1 className="text-3xl font-bold leading-tight text-navy md:text-5xl">
@@ -56,16 +60,16 @@ export default function Home() {
               </LinkButton>
             </div>
           </div>
-          {/* TODO(real-data): replace with her photo. When it arrives, show it on mobile as a small round avatar (~72px) next to the H1; the card below is desktop-only (hidden below md). */}
-          <div className="relative mx-auto hidden w-full max-w-xs md:block">
+          {/* TODO(real-data): replace with her photo; until then the logo card shows on every screen size. */}
+          <div className="relative mx-auto w-[70%] max-w-xs md:w-full">
             {/* Soft gold and navy glow behind the logo card. */}
             <span aria-hidden="true" className="pointer-events-none absolute -inset-32 -z-10 bg-[radial-gradient(circle_closest-side_at_42%_42%,rgb(195_146_46/0.18),transparent),radial-gradient(circle_closest-side_at_60%_60%,rgb(1_35_80/0.10),transparent)]" />
             <div
               role="img"
               aria-label={h.hero.portraitAlt}
-              className="mx-auto hidden md:flex aspect-[4/5] w-full max-w-[10rem] items-center justify-center rounded-2xl sm:max-w-xs bg-white shadow-xl ring-1 ring-gold/40"
+              className="mx-auto flex aspect-[5/3] w-full items-center justify-center rounded-2xl bg-white shadow-xl ring-1 ring-gold/40 md:aspect-[4/5] md:max-w-xs"
             >
-              <Logo variant="full" className="h-auto w-[80%]" />
+              <Logo variant="full" className="h-auto w-[55%] md:w-[80%]" />
             </div>
             <HeroCards />
           </div>
@@ -92,6 +96,29 @@ export default function Home() {
           </ul>
         </Container>
       </section>
+
+      {/* Who we help */}
+      <Section label={who.label} title={who.title} tone="offwhite">
+        <ul className="grid gap-6 md:grid-cols-3 md:gap-8">
+          {who.cards.map((card) => (
+            <li key={card.photo}>
+              <Link to={pathFor(`service-${card.service}` as const, locale)} className="group block h-full overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgba(1,35,80,0.08)] ring-1 ring-navy/5 transition duration-200 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+                <div className="overflow-hidden">
+                  <Photo name={card.photo} alt={card.alt} sizes="(min-width: 1200px) 384px, (min-width: 768px) 33vw, 100vw" className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold text-navy">{card.title}</h3>
+                  <p className="mt-2 text-ink/80">{card.text}</p>
+                  <span className="mt-4 flex items-center gap-1.5 text-sm font-medium text-gold-dark">
+                    {labels.readMore}
+                    <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       {/* Paperless service */}
       <section className="bg-offwhite py-16 md:py-24">
@@ -137,15 +164,21 @@ export default function Home() {
 
       {/* Why */}
       <Section title={h.why.title} tone="navy">
-        <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {h.why.items.map((item, i) => (
-            <li key={i}>
-              <span className="mb-3 block h-[3px] w-11 bg-gold" aria-hidden="true" />
-              <h3 className="mb-2 text-lg font-bold text-white">{item.title}</h3>
-              <p className="text-white/80">{item.text}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="grid items-center gap-12 md:grid-cols-[1.1fr_1fr] md:gap-16">
+          <ul className="flex flex-col gap-10">
+            {h.why.items.map((item, i) => (
+              <li key={i}>
+                <span className="mb-3 block h-[3px] w-11 bg-gold" aria-hidden="true" />
+                <h3 className="mb-2 text-lg font-bold text-white">{item.title}</h3>
+                <p className="text-white/80">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="relative mx-auto w-full max-w-md">
+            <Photo name="consultation" alt={who.consultAlt} sizes="(min-width: 768px) 440px, 90vw" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-gold/40" />
+            <PayslipsCard position="-start-3 bottom-8 md:-start-8" />
+          </div>
+        </div>
       </Section>
 
       {/* FAQ preview */}
@@ -158,7 +191,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <CtaBand label={labels.cta} />
+      <CtaBand label={labels.cta} photo />
     </>
   )
 }
