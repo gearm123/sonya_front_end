@@ -94,7 +94,7 @@ const en = {
       book: 'Book a meeting',
       call: 'Call',
       whatsapp: 'WhatsApp',
-      portraitAlt: 'Portrait placeholder',
+      portraitAlt: 'Sonia Balkind Atias, CPA',
     },
     trust: {
       aria: 'Why clients trust us',
@@ -250,7 +250,7 @@ const he: TranslationTree = {
       book: 'קביעת פגישה',
       call: 'התקשרו',
       whatsapp: 'וואטסאפ',
-      portraitAlt: 'מקום לתמונה',
+      portraitAlt: 'סוניה בלקינד אטיאס, רואת חשבון',
     },
     trust: {
       aria: 'למה לקוחות סומכים עלינו',
@@ -401,7 +401,7 @@ const ruPatch = {
       book: 'Записаться на встречу',
       call: 'Позвонить',
       whatsapp: 'WhatsApp',
-      portraitAlt: 'Место для фотографии',
+      portraitAlt: 'Соня Балкинд-Атиас, бухгалтер-аудитор',
     },
     trust: {
       aria: 'Почему нам доверяют',

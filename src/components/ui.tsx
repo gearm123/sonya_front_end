@@ -19,6 +19,7 @@ export function Section({
   title,
   subtitle,
   tone = 'white',
+  tight = false,
   children,
 }: {
   /** Pill above the heading; it replaces the gold underline. */
@@ -26,10 +27,12 @@ export function Section({
   title: string
   subtitle?: string
   tone?: 'white' | 'offwhite' | 'navy'
+  /** Smaller bottom padding, for a section followed directly by the closing CTA. */
+  tight?: boolean
   children: ReactNode
 }) {
   return (
-    <section className={`py-16 md:py-24 ${{ white: 'bg-white', offwhite: 'bg-offwhite', navy: 'bg-navy' }[tone]}`}>
+    <section className={`pt-16 md:pt-24 ${tight ? 'pb-8 md:pb-12' : 'pb-16 md:pb-24'} ${{ white: 'bg-white', offwhite: 'bg-offwhite', navy: 'bg-navy' }[tone]}`}>
       <Container>
         {label && <div><Pill>{label}</Pill></div>}
         <h2 className={`font-bold ${tone === 'navy' ? 'text-3xl text-white md:text-4xl' : 'text-2xl text-navy md:text-3xl'}`}>{title}</h2>

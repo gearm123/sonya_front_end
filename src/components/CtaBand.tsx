@@ -7,12 +7,12 @@ import { useLanguage } from '../context/LanguageContext'
 import { pathFor } from '../routes'
 
 /** Closing call-to-action band, shared by Home and the service pages. */
-export default function CtaBand({ label, photo = false }: { label?: string; photo?: boolean }) {
+export default function CtaBand({ label, photo = false, flush = false }: { label?: string; photo?: boolean; flush?: boolean }) {
   const { t, locale } = useLanguage()
   const c = t.home.cta
   const ctaAlt = WHO_WE_HELP[locale].ctaAlt
   return (
-    <section className="py-12 md:py-20">
+    <section className={flush ? 'pb-12 md:pb-20' : 'py-12 md:py-20'}>
       <Container>
         <div className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-navy to-[#000d24] px-6 py-12 text-center text-offwhite md:px-12 md:py-16">
           {photo && (

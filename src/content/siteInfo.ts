@@ -58,6 +58,12 @@ export const siteInfo = {
   // TODO(real-data): replace with the real CPA license number
   cpaLicenseNumber: '00000',
 
+  // TODO(real-data): set to her photo path (e.g. '/sonia.jpg'); the "Meet Sonia" section stays hidden while this is null.
+  sonjaPhoto: null as string | null,
+
+  // Flip each to true once the real value is in place. Unconfirmed stub data is never shown publicly.
+  confirmed: { bio: false, license: false, years: false },
+
   // TODO(real-data): replace with the real bio
   bio: {
     he: 'זהו טקסט זמני על סוניה. הוא יוחלף בתיאור האמיתי.',

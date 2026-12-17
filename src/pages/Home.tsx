@@ -2,6 +2,7 @@ import { ArrowRight, FileText, Mail, Phone } from 'lucide-react'
 import { Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ChatIllustration from '../components/ChatIllustration'
+import Logo from '../components/Logo'
 import SoniaPortrait from '../components/SoniaPortrait'
 import IntroVideo from '../components/IntroVideo'
 import HeroCards, { PayslipsCard } from '../components/HeroCards'
@@ -18,7 +19,7 @@ import { telHref, whatsappHref } from '../components/links'
 import { FAQ_GROUPS, FAQ_PAGE, HOME_FAQ_IDS } from '../content/faq'
 import { SERVICES } from '../content/services'
 import { LABELS } from '../content/labels'
-import { MEET_SONIA, WHO_WE_HELP } from '../content/clients'
+import { HERO_ALT, MEET_SONIA, TRUST, WHO_WE_HELP } from '../content/clients'
 import { PAPERLESS } from '../content/paperless'
 import { siteInfo } from '../content/siteInfo'
 import { useLanguage } from '../context/LanguageContext'
@@ -27,11 +28,13 @@ import { pathFor } from '../routes'
 const previewFaqs = HOME_FAQ_IDS.map((id) => FAQ_GROUPS.flatMap((g) => g.items).find((i) => i.id === id)!)
 
 export default function Home() {
-  const { t, locale, format } = useLanguage()
+  const { t, locale } = useLanguage()
   const h = t.home
   const labels = LABELS[locale]
   const who = WHO_WE_HELP[locale]
   const meet = MEET_SONIA[locale]
+  // Stub data must never show publicly: wait for her real photo and a confirmed bio.
+  const showMeet = Boolean(siteInfo.sonjaPhoto) && siteInfo.confirmed.bio
   const paperless = PAPERLESS[locale]
   const book = pathFor('book-meeting', locale)
   const wa = whatsappHref(t.whatsapp.message)
@@ -41,9 +44,7 @@ export default function Home() {
       <Seo title={h.metaTitle} description={h.metaDescription} />
 
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-offwhite py-6 md:py-24">
-        {/* Faint grid, fading out toward the edges. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(1_35_80/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(1_35_80/0.04)_1px,transparent_1px)] bg-size-[40px_40px] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
+      <section className="relative isolate overflow-hidden bg-white py-6 md:py-20">
         <Container className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr] md:gap-10">
           <div>
             <p className="mb-3 text-sm text-ink/70">{h.hero.eyebrow}</p>
@@ -63,29 +64,38 @@ export default function Home() {
               </LinkButton>
             </div>
           </div>
-          {/* TODO(real-data): replace with her photo; until then the logo card shows on every screen size. */}
-          <div className="relative mx-auto w-[70%] max-w-xs md:w-full">
-            {/* Soft gold and navy glow behind the logo card. */}
-            <span aria-hidden="true" className="pointer-events-none absolute -inset-32 -z-10 bg-[radial-gradient(circle_closest-side_at_42%_42%,rgb(195_146_46/0.18),transparent),radial-gradient(circle_closest-side_at_60%_60%,rgb(1_35_80/0.10),transparent)]" />
-            <SoniaPortrait alt={h.hero.portraitAlt} className="mx-auto aspect-[5/3] w-full md:aspect-[4/5] md:max-w-xs" />
+          <div className="relative mx-auto w-full max-w-md">
+            {/* One soft, blurred gold shape behind the photo. */}
+            <span aria-hidden="true" className="pointer-events-none absolute -end-10 -top-10 -z-10 size-64 rounded-full bg-gold/30 blur-3xl md:size-80" />
+            <Photo
+              name="hero-owner"
+              mobile="hero-owner-43"
+              alt={HERO_ALT[locale]}
+              sizes="(min-width: 768px) 448px, 100vw"
+              priority
+              className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl md:aspect-[4/5]"
+            />
+            {/* Her logo stays in the hero as a small badge. */}
+            <div className="absolute end-3 top-3 w-[6.5rem] rounded-xl bg-white p-2 shadow-lg ring-1 ring-gold/40 md:end-4 md:top-4 md:w-[8.75rem]">
+              <Logo variant="full" className="h-auto w-full" />
+            </div>
             <HeroCards />
           </div>
         </Container>
       </section>
 
       {/* Trust strip */}
-      <section className="border-y border-navy/10 bg-white py-8 md:py-10" aria-label={h.trust.aria}>
+      <section className="border-y border-navy/10 bg-offwhite py-8 md:py-10" aria-label={h.trust.aria}>
         <Container>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {h.trust.items.map((item, i) => {
+            {TRUST[locale].map((item, i) => {
               const Icon = TRUST_ICONS[i]
-              const params = { license: siteInfo.cpaLicenseNumber, years: siteInfo.yearsExperience }
               return (
                 <li key={i} className="flex items-start gap-3">
                   <Icon className="mt-0.5 shrink-0 text-gold" size={28} aria-hidden="true" />
                   <div>
-                    <p className="font-bold text-navy">{format(item.title, params)}</p>
-                    <p className="text-sm text-ink/70">{format(item.text, params)}</p>
+                    <p className="font-bold text-navy">{item.title}</p>
+                    <p className="text-sm text-ink/70">{item.text}</p>
                   </div>
                 </li>
               )
@@ -95,7 +105,7 @@ export default function Home() {
       </section>
 
       {/* Who we help */}
-      <Section label={who.label} title={who.title} tone="offwhite">
+      <Section label={who.label} title={who.title} tone="white">
         <ul className="grid gap-6 md:grid-cols-3 md:gap-8">
           {who.cards.map((card) => (
             <li key={card.photo}>
@@ -118,13 +128,13 @@ export default function Home() {
       </Section>
 
       {/* Paperless service */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-offwhite py-16 md:py-24">
         <Container className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <ChatIllustration />
           <div className="flex flex-col items-start gap-6">
             <span className="relative flex size-20 shrink-0 items-center justify-center rounded-2xl bg-white text-navy" aria-hidden="true">
               <FileText size={40} />
-              <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-white">
+              <span className="absolute -bottom-2 -end-2 flex size-9 items-center justify-center rounded-full bg-[#0e7466] text-white ring-4 ring-offwhite">
                 <WhatsAppIcon size={18} />
               </span>
             </span>
@@ -146,7 +156,7 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <Section label={labels.services} title={h.services.title} subtitle={h.services.subtitle} tone="offwhite">
+      <Section label={labels.services} title={h.services.title} subtitle={h.services.subtitle} tone="white">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((svc) => (
             <li key={svc.slug}><ServiceCard service={svc} /></li>
@@ -179,6 +189,7 @@ export default function Home() {
       </Section>
 
       {/* Meet Sonia */}
+      {showMeet && (
       <Section title={meet.title} tone="white">
         <div className="grid items-center gap-10 md:grid-cols-[1fr_1.6fr] md:gap-14">
           <SoniaPortrait alt={h.hero.portraitAlt} className="mx-auto aspect-[5/3] w-full max-w-xs md:aspect-[4/5]" />
@@ -201,9 +212,10 @@ export default function Home() {
           </div>
         </div>
       </Section>
+      )}
 
       {/* FAQ preview */}
-      <Section label={labels.faq} title={FAQ_PAGE[locale].previewTitle} tone="offwhite">
+      <Section label={labels.faq} title={FAQ_PAGE[locale].previewTitle} tone="offwhite" tight>
         <FaqAccordion faqs={toAccordionFaqs(previewFaqs, locale, t)} />
         <div className="mt-8">
           <LinkButton to={pathFor('faq', locale)} variant="outline">
@@ -212,7 +224,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <CtaBand label={labels.cta} photo />
+      <CtaBand label={labels.cta} photo flush />
     </>
   )
 }

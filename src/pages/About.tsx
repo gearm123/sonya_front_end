@@ -24,13 +24,16 @@ export default function About() {
           {/* TODO(real-data): replace with her photo */}
           <SoniaPortrait alt={p.portraitAlt} className="mx-auto aspect-[4/5] w-full max-w-xs" logoClass="w-[80%]" />
           <div>
-            <h2 className="text-2xl font-bold text-navy">{p.bioTitle}</h2>
-            <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />
-            {/* TODO(real-data): the bio text comes from siteInfo.bio (stub) */}
-            <p className="mt-5 text-lg text-ink/80">{siteInfo.bio[locale]}</p>
+            {siteInfo.confirmed.bio && (
+              <>
+                <h2 className="text-2xl font-bold text-navy">{p.bioTitle}</h2>
+                <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />
+                <p className="mt-5 text-lg text-ink/80">{siteInfo.bio[locale]}</p>
+              </>
+            )}
             <IntroVideo />
 
-            <h2 className="mt-10 text-2xl font-bold text-navy">{p.qualificationsTitle}</h2>
+            <h2 className={`${siteInfo.confirmed.bio ? 'mt-10 ' : ''}text-2xl font-bold text-navy`}>{p.qualificationsTitle}</h2>
             <span className="mt-3 block h-0.5 w-14 bg-gold" aria-hidden="true" />
             <ul className="mt-5 space-y-3 text-lg text-ink/80">
               {siteInfo.credentials.map((c) => (
@@ -41,13 +44,15 @@ export default function About() {
               ))}
             </ul>
 
-            <div className="mt-8 flex items-start gap-4 rounded-2xl border border-gold/50 bg-offwhite p-5">
-              <BadgeCheck className="shrink-0 text-gold" size={32} aria-hidden="true" />
-              <div>
-                <p className="font-bold text-navy">{p.licenseTitle}</p>
-                <p className="text-ink/80">{format(p.licenseText, { license: siteInfo.cpaLicenseNumber })}</p>
+            {siteInfo.confirmed.license && (
+              <div className="mt-8 flex items-start gap-4 rounded-2xl border border-gold/50 bg-offwhite p-5">
+                <BadgeCheck className="shrink-0 text-gold" size={32} aria-hidden="true" />
+                <div>
+                  <p className="font-bold text-navy">{p.licenseTitle}</p>
+                  <p className="text-ink/80">{format(p.licenseText, { license: siteInfo.cpaLicenseNumber })}</p>
+                </div>
               </div>
-            </div>
+            )}
             <div className="mt-6">
               <LinkButton to={pathFor('certificates', locale)} variant="outline">
                 {p.certificatesLink} <ArrowRight size={18} className="rtl:-scale-x-100" aria-hidden="true" />

@@ -25,7 +25,7 @@ export default function Certificates() {
   return (
     <>
       <Seo title={p.metaTitle} description={p.metaDescription} crumbs={[{ routeId: 'certificates' }]} />
-      <PageHeader h1={p.h1} intro={p.intro} />
+      <PageHeader h1={p.h1} intro={CERTIFICATES.some((c) => c.image) ? p.intro : undefined} />
       <Section title={p.h1} tone="white">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CERTIFICATES.map((cert, i) => (
@@ -34,9 +34,8 @@ export default function Certificates() {
                 {cert.image ? (
                   <img src={cert.image} alt={cert.alt?.[locale] ?? p.items[i]} loading="lazy" className="aspect-[3/4] w-full rounded-md object-contain" />
                 ) : (
-                  <div className="flex aspect-[3/4] flex-col items-center justify-center gap-3 rounded-md border-2 border-dashed border-gold/60 bg-offwhite text-center text-ink/70">
+                  <div className="flex aspect-[3/2] items-center justify-center rounded-md bg-offwhite">
                     <FileText size={48} className="text-gold" aria-hidden="true" />
-                    <span className="px-4 text-sm">{p.placeholderNote}</span>
                   </div>
                 )}
                 <figcaption className="mt-3 text-center font-medium text-navy">{p.items[i]}</figcaption>

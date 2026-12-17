@@ -117,7 +117,7 @@ export const PAGES: Record<Locale, PagesText> = {
       licenseText: 'רישיון מס׳ {license}',
       certificatesLink: 'לתעודות ולרישיונות',
       qualificationsTitle: 'השכלה וניסיון מקצועי',
-      portraitAlt: 'מקום לתמונה',
+      portraitAlt: 'סוניה בלקינד אטיאס, רואת חשבון',
     },
     certificates: {
       metaTitle: 'תעודות ורישיונות | סוניה בלקינד אטיאס, רואת חשבון',
@@ -260,7 +260,7 @@ export const PAGES: Record<Locale, PagesText> = {
       licenseText: 'License no. {license}',
       certificatesLink: 'View certificates and licenses',
       qualificationsTitle: 'Qualifications & experience',
-      portraitAlt: 'Portrait placeholder',
+      portraitAlt: 'Sonia Balkind Atias, CPA',
     },
     certificates: {
       metaTitle: 'Certificates and Licenses | Sonia Balkind Atias, CPA',
@@ -403,7 +403,7 @@ export const PAGES: Record<Locale, PagesText> = {
       licenseText: 'Лицензия № {license}',
       certificatesLink: 'Сертификаты и лицензии',
       qualificationsTitle: 'Квалификация и опыт',
-      portraitAlt: 'Место для фотографии',
+      portraitAlt: 'Соня Балкинд-Атиас, бухгалтер-аудитор',
     },
     certificates: {
       metaTitle: 'Сертификаты и лицензии | Соня Балкинд Атиас, CPA',
